@@ -7,7 +7,7 @@ Web application to teach Ecuadorian Sign Language (LSEC) through microlearning. 
 
 ## Current state (update as phases complete)
 
-- Phases 0–2 done. JavaScript, React 17, Vite 8, pnpm, Node 26, React Router 5, React Query 3, Tailwind 3 + twin.macro, Vitest + Testing Library, Cypress 9.
+- Phases 0–3 done. JavaScript, React 17, Vite 8, pnpm, Node 26, React Router 5, React Query 3, Tailwind 3 + twin.macro, Vitest + Testing Library, Cypress 9.
 - **It does not work yet against API `v3.0.0`**: phase 4 of the plan adapts it.
 - Target: Node 26, pnpm, Vite, Docker, React 19, TanStack Query, Tailwind 4 without MUI or twin.macro, zod, Vitest, Biome, TypeScript (strict).
 - Phase order: 0 baseline → 1 pnpm + cleanup → 2 Vite + Vitest → 3 Docker → 4 API 3.0 → 5 libraries → 6 TypeScript → 7 quality + release. Do not jump ahead.
@@ -22,7 +22,12 @@ pnpm build             # production build into ./dist
 pnpm preview           # serve ./dist on port 3000
 pnpm test:run          # Vitest, single run (pnpm test = watch mode)
 pnpm cypress:open      # E2E tests; they need the API on localhost:5000 with NODE_ENV=test
+
+docker compose up --build web                          # dev server with hot reload on :3000
+docker compose --profile prod up --build web-prod      # nginx production image on :8080
 ```
+
+The API runs from its own repository. Its local `.env` uses `PORT=3000`, which clashes with the frontend: start it with `PORT=5000 docker compose up -d`.
 
 Packages with install scripts must be declared in `allowBuilds` (`pnpm-workspace.yaml`).
 
@@ -63,6 +68,7 @@ Domain: `Module` → has `Lesson`s → each lesson has `Microlearning`s (learnin
 
 ## Known pitfalls
 
+- `VITE_API_URL` is embedded at build time: the production image needs `--build-arg VITE_API_URL=...` and a rebuild to change it.
 - Files with JSX must use the `.jsx` extension; Vite does not parse JSX in `.js`.
 - The package is ESM (`"type": "module"`), so CommonJS config files use `.cjs` (`tailwind.config.cjs`, `postcss.config.cjs`, `cypress/plugins/index.cjs`).
 - `twin.macro` runs through `@rolldown/plugin-babel` with Babel 7 and `babel-plugin-macros`, configured in `vite.config.ts` (it does not read `.babelrc`). It goes away in phase 5.
