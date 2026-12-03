@@ -126,15 +126,22 @@ Node 26 en `engines` y `.nvmrc`, igual que la API.
 
 ## Fase 3 — Docker
 
-- [ ] `Dockerfile` multi-stage:
+- [x] `Dockerfile` multi-stage:
   - `dev`: Vite con todas las dependencias.
   - `build`: compila con `VITE_API_URL` como `ARG`, porque Vite lo incrusta al compilar.
   - `prod`: `nginx` sin privilegios sirviendo `dist/`, con fallback a `index.html` para las rutas del cliente, compresión y caché de los assets.
-- [ ] `docker-compose.yml` con el servicio `web`, hot reload y `host: true` en Vite. La API se levanta desde su propio repositorio y se accede en `localhost:5000`.
-- [ ] `.dockerignore`.
-- [ ] Probar la imagen de producción: recargar una ruta interna como `/learn/progress` no debe dar 404.
+- [x] `docker-compose.yml` con el servicio `web`, hot reload y `host: true` en Vite. La API se levanta desde su propio repositorio y se accede en `localhost:5000`.
+- [x] `.dockerignore`.
+- [x] Probar la imagen de producción: recargar una ruta interna como `/learn/progress` no debe dar 404.
 
 **Nota:** con la imagen de producción, cambiar la URL de la API requiere recompilar.
+
+### Resultado
+- `dev` y `build` parten de una etapa `base` con `node:26-alpine`, pnpm 12 y usuario `node`. El binario de Cypress no se instala en la imagen.
+- `dev` arranca con `pnpm dev --host 0.0.0.0` en lugar de fijar `host: true` en `vite.config.ts`, para que fuera de Docker el servidor no se exponga a la red. El hot reload funciona con `src/`, `public/` e `index.html` montados.
+- `prod` usa `nginxinc/nginx-unprivileged:1.30-alpine` (usuario 101, puerto 8080, 93 MB) con `nginx.conf`: fallback a `index.html`, gzip, caché inmutable en `/assets/`, `no-cache` en `index.html`, 404 para assets que no existen y `server_tokens off`.
+- `docker-compose.yml` tiene el servicio `web` (puerto 3000) y `web-prod` en el perfil `prod` (puerto 8080).
+- Comprobado: `/learn/progress` y `/admin/dashboard` responden 200 en la imagen de producción, y `--build-arg VITE_API_URL` cambia la URL incrustada.
 
 ## Fase 4 — Adaptación a la API 3.0
 

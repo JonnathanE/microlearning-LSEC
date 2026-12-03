@@ -61,6 +61,20 @@ Start the development server
   
 
 
+## Run with Docker
+
+The API runs from its own repository and must be reachable at `http://localhost:5000`.
+
+```bash
+  # Development server with hot reload on http://localhost:3000
+  docker compose up --build web
+
+  # Production image (nginx) on http://localhost:8080
+  docker compose --profile prod up --build web-prod
+```
+
+`VITE_API_URL` defaults to `http://localhost:5000/api`. For the production image it is a build argument, so changing it requires rebuilding.
+
 ## Available Scripts
 
 In the project directory, you can run:
