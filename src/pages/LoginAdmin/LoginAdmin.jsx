@@ -50,21 +50,14 @@ const LoginAdmin = () => {
         setError(false);
         setLoading(true);
         try {
-            const res = await loginAdmin(data)
-            if (res.role) {
-                if (res.role[0] === 'admin') {
-                    setLoading(false);
-                    auth.login(res);
-                    auth.role(1);
-                    history.push(previusObjectUrl || '/admin/dashboard')
-                }
-            } else {
-                setLoading(false);
-                setError('No admitido');
-            }
+            // the API answers 403 when the user is not an administrator
+            const res = await loginAdmin(data);
+            setLoading(false);
+            auth.loginAdmin(res);
+            history.push(previusObjectUrl || '/admin/dashboard');
         } catch (error) {
             setLoading(false);
-            setError("El correo electrónico o la contraseña no coinciden");
+            setError(error.response?.data?.error || 'No se pudo iniciar sesión. Intente de nuevo.');
         }
     };
 

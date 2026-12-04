@@ -3,7 +3,6 @@ import { NavLink } from 'react-router-dom';
 import { useQuery } from 'react-query';
 import tw, { styled } from 'twin.macro';
 import { getModulesHome, getCompleteLearn } from '../../api/apiCallsUser';
-import useAuth from '../../auth/useAuth';
 import Navbar from '../../components/Navbar/Navbar';
 import Alert from '../../components/Alert/Alert';
 
@@ -11,8 +10,6 @@ import { FaGraduationCap } from "react-icons/fa";
 import starIcon from '../../img/star.svg';
 import Backdrops from '../../components/Backdrops/BackdropTW';
 import Section from '../../components/Section/Section';
-import Swal from 'sweetalert2';
-import withReactContent from 'sweetalert2-react-content';
 
 const Content = styled.div`
     ${tw`
@@ -24,8 +21,6 @@ const Content = styled.div`
 
 const Home = () => {
 
-    const auth = useAuth();
-    const MySwal = withReactContent(Swal);
 
     const [completeLearn, setCompleteLearn] = useState([]);
 
@@ -33,23 +28,10 @@ const Home = () => {
 
     const loadCompleteLearn = async () => {
         try {
-            const res = await getCompleteLearn(auth.user.token);
+            const res = await getCompleteLearn();
             setCompleteLearn(res.lesson);
-        } catch (error) {
-            console.log(error)
-            if (error.response?.status === 401) {
-                MySwal.fire({
-                    title: 'Sesión Acabada',
-                    icon: 'info',
-                    showCloseButton: true,
-                    text: 'Usted puede seguir navegando en la página, pero su progreso no se guardarán. Le recomendamos iniciar sesión.',
-                    confirmButtonText: 'Iniciar Sesión'
-                }).then(response => {
-                    if (response.isConfirmed) {
-                        auth.logout();
-                    }
-                })
-            }
+        } catch {
+            // an expired session (401) is handled by the API client
         }
     }
 
