@@ -164,17 +164,17 @@ Local: `VITE_API_URL=http://localhost:5000/api` y `CORS_ORIGINS=http://localhost
 ### Autenticación centralizada
 Hoy `requestMethods.js` lee el token una sola vez, al cargar el módulo, así que tras iniciar sesión puede quedar desactualizado hasta recargar. Además, cuatro pantallas pasan `auth.user.token` a mano y repiten el manejo del 401.
 
-- [ ] Un solo cliente HTTP con un interceptor que lee el token en cada petición.
-- [ ] Un interceptor que, ante un 401, cierra la sesión y redirige, reemplazando el código repetido.
-- [ ] Quitar el parámetro `token` de `getCompleteLearn` y `addCompleteLearn`.
-- [ ] Un único módulo de sesión para leer y guardar el token. Cuando llegue el refresh token (plan de evolución), solo cambiará este módulo.
-- [ ] Sigue en `localStorage` durante este plan. La cookie llega con el plan de evolución.
+- [x] Un solo cliente HTTP con un interceptor que lee el token en cada petición.
+- [x] Un interceptor que, ante un 401, cierra la sesión y redirige, reemplazando el código repetido.
+- [x] Quitar el parámetro `token` de `getCompleteLearn` y `addCompleteLearn`.
+- [x] Un único módulo de sesión para leer y guardar el token. Cuando llegue el refresh token (plan de evolución), solo cambiará este módulo.
+- [x] Sigue en `localStorage` durante este plan. La cookie llega con el plan de evolución.
 
 ### Respuestas aleatorias
 Hoy `PracticeAll` siempre muestra la respuesta correcta primero.
 
-- [ ] Mezclar las respuestas con Fisher-Yates, una vez por tarjeta (`useMemo`), para que no cambien de lugar al seleccionar.
-- [ ] Es la solución inmediata. La corrección en el servidor está en el plan de evolución.
+- [x] Mezclar las respuestas con Fisher-Yates, una vez por tarjeta (`useMemo`), para que no cambien de lugar al seleccionar.
+- [x] Es la solución inmediata. La corrección en el servidor está en el plan de evolución.
 
 ### Cypress como red de seguridad
 - [ ] Actualizar a la última versión: `cypress.json` → `cypress.config.ts` e `integration/*.spec.js` → `e2e/*.cy.js`.
@@ -184,6 +184,17 @@ Hoy `PracticeAll` siempre muestra la respuesta correcta primero.
 - [ ] Cloudinary: decidir entre credenciales de prueba o simular la subida en el entorno de test de la API.
 
 **Criterio de cierre:** los flujos de estudiante y administrador funcionan contra la API 3.0, y los 6 specs pasan.
+
+### Resultado (parcial: falta Cypress)
+- `src/auth/session.js` es el único módulo que lee y escribe la sesión. `requestMethods.js` exporta un solo cliente, `apiClient`, que lee el token en cada petición.
+- Un 401 en una petición **con token** cierra la sesión y los guardas de ruta redirigen al inicio de sesión, con un aviso de sesión expirada. Un 401 sin token (contraseña incorrecta) lo maneja la pantalla.
+- `src/api/errors.js` (`apiErrorMessage`) muestra `data.error` en todas las pantallas, con un mensaje propio para un 413 sin cuerpo. `LoginAdmin` muestra el 403 de la API.
+- `src/utils/imageFile.js` valida tipo y tamaño de los archivos con los mismos límites que la API (ícono: 1.000.000 bytes; resto: 10 MiB) y limita `accept` a PNG, JPEG, GIF y WEBP.
+- Errores previos corregidos: `UpdateModule` mostraba "¡Guardado!" cuando fallaba y `AddLesson` mostraba los datos del formulario como error.
+- No había comprobaciones de `data.error` en respuestas correctas que quitar. El front no usa los endpoints paginados, así que una lección sin contenido responde `[]` y se ve el estado vacío.
+- `UpdateIcon` recarga la lección tras guardar, para mostrar el nuevo `icon_url`.
+- Tests: 20 de 32 suites pasan (las 4 nuevas y `UpdateIcon`, que dejó de romperse sin lección); los 18 tests que fallan son de la línea base.
+- Comprobado con Playwright contra la API `v3.0.0`: registro y validación de contraseña, error de correo duplicado, completar una lección justo después de registrarse, progreso, respuestas mezcladas, token expirado, 403 de `LoginAdmin`, 409 al crear un módulo duplicado y al borrar uno con lecciones, e íconos desde `icon_url`.
 
 ## Fase 5 — Actualizar librerías
 
