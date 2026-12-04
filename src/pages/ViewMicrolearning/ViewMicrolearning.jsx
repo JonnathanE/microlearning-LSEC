@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { NavLink, useParams } from 'react-router-dom';
 import { getMicrolearningById } from '../../api/apiCallsAdmin';
+import { apiErrorMessage } from '../../api/errors';
 import ShowImage from '../../components/ShowImage/ShowImage';
 import Swal from 'sweetalert2';
 import withReactContent from 'sweetalert2-react-content';
@@ -34,7 +35,7 @@ const ViewMicrolearning = () => {
             MySwal.fire({
                 icon: 'error',
                 title: 'Oops...',
-                text: 'Hubo un error al cargar los datos. Intente de nuevo.'
+                text: apiErrorMessage(error, 'Hubo un error al cargar los datos. Intente de nuevo.')
             })
         }
     }

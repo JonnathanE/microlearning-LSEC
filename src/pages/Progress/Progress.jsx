@@ -2,11 +2,8 @@ import { useState, useEffect } from 'react';
 import { getLessons } from '../../api/apiCallsAdmin';
 import { getCompleteLearn } from '../../api/apiCallsUser';
 import tw, { styled } from 'twin.macro';
-import useAuth from '../../auth/useAuth';
 import Navbar from '../../components/Navbar/Navbar';
 import { Doughnut } from 'react-chartjs-2';
-import Swal from 'sweetalert2';
-import withReactContent from 'sweetalert2-react-content';
 import { FaCheckCircle, FaTimesCircle } from "react-icons/fa";
 
 const Content = styled.div`
@@ -28,8 +25,6 @@ const TableTd = styled.td`
 
 const Progress = () => {
 
-    const auth = useAuth();
-    const MySwal = withReactContent(Swal);
 
     const [lessons, setLessons] = useState([]);
     const [completeLesson, setCopleteLesson] = useState([]);
@@ -46,22 +41,10 @@ const Progress = () => {
 
     const loadCompleteLearn = async () => {
         try {
-            const res = await getCompleteLearn(auth.user.token);
+            const res = await getCompleteLearn();
             setCopleteLesson(res.lesson);
-        } catch (error) {
-            if (error.response?.status === 401) {
-                MySwal.fire({
-                    title: 'Sesión Acabada',
-                    icon: 'info',
-                    showCloseButton: true,
-                    text: 'Usted puede seguir navegando en la página, pero su progreso no se guardarán. Le recomendamos iniciar sesión.',
-                    confirmButtonText: 'Iniciar Sesión'
-                }).then(response => {
-                    if (response.isConfirmed) {
-                        auth.logout();
-                    }
-                })
-            }
+        } catch {
+            // an expired session (401) is handled by the API client
         }
     }
 

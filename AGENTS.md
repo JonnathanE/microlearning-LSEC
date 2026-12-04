@@ -7,8 +7,7 @@ Web application to teach Ecuadorian Sign Language (LSEC) through microlearning. 
 
 ## Current state (update as phases complete)
 
-- Phases 0–3 done. JavaScript, React 17, Vite 8, pnpm, Node 26, React Router 5, React Query 3, Tailwind 3 + twin.macro, Vitest + Testing Library, Cypress 9.
-- **It does not work yet against API `v3.0.0`**: phase 4 of the plan adapts it.
+- Phases 0–4 done. JavaScript, React 17, Vite 8, pnpm, Node 26, React Router 5, React Query 3, Tailwind 3 + twin.macro, Vitest + Testing Library, Cypress 16. Works against API `v3.0.0`.
 - Target: Node 26, pnpm, Vite, Docker, React 19, TanStack Query, Tailwind 4 without MUI or twin.macro, zod, Vitest, Biome, TypeScript (strict).
 - Phase order: 0 baseline → 1 pnpm + cleanup → 2 Vite + Vitest → 3 Docker → 4 API 3.0 → 5 libraries → 6 TypeScript → 7 quality + release. Do not jump ahead.
 - Out of scope: refresh token, cookies, API versioning and gamification, which belong to `docs/PLAN-EVOLUCION.md` in the API repo.
@@ -21,11 +20,25 @@ pnpm dev               # Vite dev server (port 3000)
 pnpm build             # production build into ./dist
 pnpm preview           # serve ./dist on port 3000
 pnpm test:run          # Vitest, single run (pnpm test = watch mode)
-pnpm cypress:open      # E2E tests; they need the API on localhost:5000 with NODE_ENV=test
+pnpm cypress:run       # E2E tests (headless); cypress:open for the UI. See "E2E tests" below
 
 docker compose up --build web                          # dev server with hot reload on :3000
 docker compose --profile prod up --build web-prod      # nginx production image on :8080
 ```
+
+### E2E tests
+
+They need the API with `NODE_ENV=test` (it exposes `/api/testing/reset` and `/api/testing/admin` and fakes Cloudinary) and the production build of the frontend:
+
+```bash
+# in the API repository
+NODE_ENV=test PORT=5000 docker compose up -d
+# here
+pnpm build && pnpm preview   # in another terminal
+pnpm cypress:run
+```
+
+Run them against `pnpm preview`, not `pnpm dev`: with the dev server the browser stops loading pages after about 10 tests in the same spec. Shared commands (`setupAdmin`, `createLesson`, `createContent`...) are in `cypress/support/commands.js`; `apiUrl` is read with `Cypress.expose()` (Cypress 16 removed `Cypress.env()`).
 
 The API runs from its own repository. Its local `.env` uses `PORT=3000`, which clashes with the frontend: start it with `PORT=5000 docker compose up -d`.
 
@@ -40,12 +53,13 @@ Environment variables: `VITE_API_URL` (`<server>/api`, see `.env.example`), read
 ```
 src/index.jsx      entry point (loaded from /index.html): QueryClient, AuthProvider and Routes
 src/routes/        Routes.jsx and guards (Private/Public + Student/Admin)
-src/auth/          AuthProvider and useAuth; the session lives in localStorage ('user', 'auth')
-src/api/           requestMethods (axios clients), apiCallsUser, apiCallsAdmin
+src/auth/          session.js (only module that touches localStorage 'user'/'auth'), AuthProvider, useAuth
+src/api/           requestMethods (apiClient + interceptors), errors (apiErrorMessage), apiCallsUser, apiCallsAdmin
+src/utils/         imageFile (yup rule with the API upload limits), shuffle
 src/pages/         one folder per screen, with its test
 src/components/    shared components, with their tests
 src/hook/          useDarkMode
-cypress/           E2E specs and commands
+cypress/           e2e/*.cy.js specs, support/commands.js, fixtures
 docs/              modernization plan
 ```
 
@@ -54,7 +68,9 @@ Domain: `Module` → has `Lesson`s → each lesson has `Microlearning`s (learnin
 ## Conventions
 
 - **User-facing text in Spanish**; code comments and identifiers in English.
-- API errors have the form `{ error, code, details? }`: show `error.response.data.error` rather than hardcoding messages.
+- API errors have the form `{ error, code, details? }`: show them with `apiErrorMessage(error, fallback)` from `src/api/errors.js` rather than hardcoding messages.
+- Pages do not handle 401: the `apiClient` interceptor ends the session and the route guards redirect.
+- File inputs use `imageFile(...)` and `IMAGE_ACCEPT` from `src/utils/imageFile.js`.
 - All API calls go through `src/api/`; pages do not call axios directly.
 - Match the style of the surrounding file (4-space indentation).
 
@@ -72,7 +88,6 @@ Domain: `Module` → has `Lesson`s → each lesson has `Microlearning`s (learnin
 - Files with JSX must use the `.jsx` extension; Vite does not parse JSX in `.js`.
 - The package is ESM (`"type": "module"`), so CommonJS config files use `.cjs` (`tailwind.config.cjs`, `postcss.config.cjs`, `cypress/plugins/index.cjs`).
 - `twin.macro` runs through `@rolldown/plugin-babel` with Babel 7 and `babel-plugin-macros`, configured in `vite.config.ts` (it does not read `.babelrc`). It goes away in phase 5.
-- `src/api/requestMethods.js` reads the token once, when the module loads, so `userRequest` can use a stale token until the page reloads. Fix scheduled for phase 4.
 - The `auth` flag in `localStorage` only controls what the UI shows; the API is what enforces permissions.
 - `chart.js` is not imported directly, but `react-chartjs-2` requires it.
-- Cypress specs create admins through `signup` with `roles`, which API `v3.0.0` no longer allows. See phase 4.
+- Cypress needs the API's `/api/testing/admin` route (API branch `feature/e2e-testing`, not in `v3.0.0`): the public signup only creates students.

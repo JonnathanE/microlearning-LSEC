@@ -1,10 +1,12 @@
 import { useState, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import * as yup from 'yup';
+import { imageFile, IMAGE_ACCEPT, MAX_ICON_SIZE } from '../../utils/imageFile';
 import { yupResolver } from '@hookform/resolvers/yup';
 import tw from 'twin.macro';
 // import { NavLink } from 'react-router-dom';
 import { addLesson, getModules } from '../../api/apiCallsAdmin';
+import { apiErrorMessage } from '../../api/errors';
 import LayoutAdmin from '../LayoutAdmin/LayoutAdmin';
 import Spinner from '../../components/Spinner/Spinner';
 import Swal from 'sweetalert2';
@@ -37,10 +39,7 @@ const AddLesson = () => {
     const schema = yup.object().shape({
         name: yup.string().required('El nombre de la lección es requerido'),
         module: yup.string().ensure().required('Debe de elegir un módulo'),
-        icon: yup.mixed().test("fileSize", "El icono debe ser 1MB", (value) => {
-            if (value.length === 0) return false;
-            return value[0].size <= 1000000;
-        })
+        icon: imageFile('el ícono', MAX_ICON_SIZE)
     });
 
     // initialize the React Hook Form methods
@@ -69,7 +68,7 @@ const AddLesson = () => {
             MySwal.fire({
                 icon: 'error',
                 title: 'Oops...',
-                text: data.error
+                text: apiErrorMessage(error, 'Hubo un error al crear la lección. Intente de nuevo.')
             })
         }
     };
@@ -82,7 +81,7 @@ const AddLesson = () => {
             MySwal.fire({
                 icon: 'error',
                 title: 'Oops...',
-                text: 'No se cargaron los módulos. Intente de nuevo.'
+                text: apiErrorMessage(error, 'No se cargaron los módulos. Intente de nuevo.')
             })
         }
     }
@@ -102,7 +101,7 @@ const AddLesson = () => {
             <FormGroup>
                 <label htmlFor="iconFile">Icono
                 </label>
-                <input type='file' accept='image/*' {...register('icon')} id='iconFile' className='' data-testid='inputFileIcon' />
+                <input type='file' accept={IMAGE_ACCEPT} {...register('icon')} id='iconFile' className='' data-testid='inputFileIcon' />
                 {errors.icon && errorValidator(errors.icon.message)}
             </FormGroup>
             <FormGroup>

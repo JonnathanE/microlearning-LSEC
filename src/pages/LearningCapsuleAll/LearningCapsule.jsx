@@ -2,14 +2,13 @@ import { useState, Suspense, lazy } from 'react';
 import { NavLink, useParams, Redirect } from 'react-router-dom';
 import { useQuery } from 'react-query';
 import { getAllLearnContent, addCompleteLearn } from '../../api/apiCallsUser';
-import useAuth from '../../auth/useAuth';
+import { apiErrorMessage } from '../../api/errors';
 import Alert from '../../components/Alert/Alert';
 import Backdrops from '../../components/Backdrops/BackdropTW';
 import { FaAngleRight, FaAngleLeft, FaGraduationCap } from "react-icons/fa";
 import { AiOutlineClose } from "react-icons/ai";
-
 import Swal from 'sweetalert2';
-import withReactContent from 'sweetalert2-react-content';
+
 import LinearProgress, { linearProgressClasses } from '@mui/material/LinearProgress';
 import { styled } from '@mui/material/styles';
 const ShowImage = lazy(() => import('../../components/ShowImage/ShowImage'));
@@ -29,8 +28,6 @@ const BorderLinearProgress = styled(LinearProgress)(({ theme }) => ({
 const LearningCapsule = () => {
 
     const { lessonId } = useParams();
-    const auth = useAuth();
-    const MySwal = withReactContent(Swal);
 
     const [redirectToReferrer, setRedirectToReferrer] = useState(false);
     const [currentSlide, setCurrentSlide] = useState(0)
@@ -55,21 +52,16 @@ const LearningCapsule = () => {
 
     const redirectLearnFinal = async () => {
         try {
-            await addCompleteLearn(lessonId, auth.user.token);
+            await addCompleteLearn(lessonId);
             setRedirectToReferrer(true);
         } catch (error) {
-            if (error.response?.status === 401) {
-                MySwal.fire({
-                    title: 'Sesión Acabada',
-                    icon: 'info',
-                    showCloseButton: true,
-                    text: 'Usted puede seguir navegando en la página, pero su progreso no se guardarán. Le recomendamos iniciar sesión.',
-                    confirmButtonText: 'Iniciar Sesión'
-                }).then(response => {
-                    if (response.isConfirmed) {
-                        auth.logout();
-                    }
-                })
+            // an expired session (401) is handled by the API client
+            if (error.response?.status !== 401) {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'No se pudo guardar el progreso',
+                    text: apiErrorMessage(error)
+                });
             }
         }
     }

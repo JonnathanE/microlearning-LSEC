@@ -4,6 +4,7 @@ import * as yup from 'yup';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useParams } from 'react-router-dom';
 import { updateCard, getLessons, getCardById } from '../../api/apiCallsAdmin';
+import { apiErrorMessage } from '../../api/errors';
 import Spinner from '../../components/Spinner/Spinner';
 import UpdateGifCard from '../../components/UpdateGifCard/UpdateGifCard';
 import Swal from 'sweetalert2';
@@ -70,7 +71,7 @@ const UpdateCard = () => {
                     MySwal.fire({
                         icon: 'error',
                         title: 'Oops...',
-                        text: error.response.data.error || 'Hubo un error al actualizar los datos. Intente de nuevo.'
+                        text: apiErrorMessage(error, 'Hubo un error al actualizar los datos. Intente de nuevo.')
                     })
                 }
             }
@@ -85,7 +86,7 @@ const UpdateCard = () => {
             MySwal.fire({
                 icon: 'error',
                 title: 'Oops...',
-                text: 'Hubo un error al cargar las lecciones. Intente de nuevo.'
+                text: apiErrorMessage(error, 'Hubo un error al cargar las lecciones. Intente de nuevo.')
             })
         }
     }
@@ -99,7 +100,7 @@ const UpdateCard = () => {
             MySwal.fire({
                 icon: 'error',
                 title: 'Oops...',
-                text: 'Hubo un error al cargar los datos. Intente de nuevo.'
+                text: apiErrorMessage(error, 'Hubo un error al cargar los datos. Intente de nuevo.')
             })
         }
     }

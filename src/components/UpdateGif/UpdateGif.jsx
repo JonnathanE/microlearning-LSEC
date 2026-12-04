@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import * as yup from 'yup';
+import { imageFile, IMAGE_ACCEPT } from '../../utils/imageFile';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { updateMicrolearningGif } from '../../api/apiCallsAdmin';
+import { apiErrorMessage } from '../../api/errors';
 import Spinner from '../Spinner/Spinner';
 import Swal from 'sweetalert2';
 import withReactContent from 'sweetalert2-react-content';
@@ -25,10 +27,7 @@ const UpdateImage = ({ content }) => {
 
     // yup schema to validate inputs
     const schema = yup.object().shape({
-        gif: yup.mixed().test("fileSize", "El gif debe ser 9MB", (value) => {
-            if (value.length === 0) return false;
-            return value[0].size <= 9000000;
-        })
+        gif: imageFile('el GIF')
     });
 
     // initialize the React Hook Form methods
@@ -59,7 +58,7 @@ const UpdateImage = ({ content }) => {
                     MySwal.fire({
                         icon: 'error',
                         title: 'Oops...',
-                        text: 'Hubo un error al actualizar el gif. Intente de nuevo.'
+                        text: apiErrorMessage(error, 'Hubo un error al actualizar el gif. Intente de nuevo.')
                     })
                 }
             }
@@ -76,7 +75,7 @@ const UpdateImage = ({ content }) => {
             <FormGroup>
                 <label htmlFor="gifFile">Gif de la lengua de señas
                 </label>
-                <input type='file' accept='image/*' {...register('gif')} id='gifFile' />
+                <input type='file' accept={IMAGE_ACCEPT} {...register('gif')} id='gifFile' />
                 {errors.gif && errorValidator(errors.gif.message)}
             </FormGroup>
             <input type='submit' className="w-40 p-3 rounded-xl bg-bookmark-cyan-500 hover:bg-bookmark-cyan-400 text-white font-bold cursor-pointer" value="Actualizar Gif" />

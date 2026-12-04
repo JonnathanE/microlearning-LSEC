@@ -1,10 +1,11 @@
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import * as yup from 'yup';
+import { imageFile, IMAGE_ACCEPT, MAX_ICON_SIZE } from '../../utils/imageFile';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { updateLessonIcon } from '../../api/apiCallsAdmin';
+import { apiErrorMessage } from '../../api/errors';
 import ShowImage from '../ShowImage/ShowImage';
-import { API } from '../../config';
 import Spinner from '../Spinner/Spinner';
 import Swal from 'sweetalert2';
 import withReactContent from 'sweetalert2-react-content';
@@ -18,7 +19,8 @@ const FormGroup = tw.div`
     w-full flex flex-col
 `;
 
-const UpdateIcon = ({ lesson }) => {
+// onUpdated reloads the lesson so the new icon_url is shown
+const UpdateIcon = ({ lesson, onUpdated }) => {
 
     const [loading, setLoading] = useState(false);
 
@@ -26,10 +28,7 @@ const UpdateIcon = ({ lesson }) => {
 
     // yup schema to validate inputs
     const schema = yup.object().shape({
-        icon: yup.mixed().test("fileSize", "El icono debe ser 1MB", (value) => {
-            if (value.length === 0) return false;
-            return value[0].size <= 1000000;
-        })
+        icon: imageFile('el ícono', MAX_ICON_SIZE)
     });
 
     // initialize the React Hook Form methods
@@ -55,12 +54,13 @@ const UpdateIcon = ({ lesson }) => {
                     reset({
                         icon: ''
                     });
+                    onUpdated?.();
                 } catch (error) {
                     setLoading(false);
                     MySwal.fire({
                         icon: 'error',
                         title: 'Oops...',
-                        text: 'Hubo un error al actualizar el icono. Intente de nuevo'
+                        text: apiErrorMessage(error, 'Hubo un error al actualizar el icono. Intente de nuevo')
                     })
                 }
             }
@@ -77,7 +77,7 @@ const UpdateIcon = ({ lesson }) => {
             <FormGroup>
                 <label htmlFor="iconFile">Actualizar icono
                 </label>
-                <input type='file' accept='image/*' {...register('icon')} id='iconFile' className='form-control' />
+                <input type='file' accept={IMAGE_ACCEPT} {...register('icon')} id='iconFile' className='form-control' />
                 {errors.icon && errorValidator(errors.icon.message)}
             </FormGroup>
             <input type='submit' className="w-40 p-3 rounded-xl bg-bookmark-cyan-500 hover:bg-bookmark-cyan-400 text-white font-bold cursor-pointer" value="Actualizar Icono" />
@@ -94,7 +94,7 @@ const UpdateIcon = ({ lesson }) => {
         <div className='w-full flex flex-col items-center'>
             {showLoading()}
             <div className='w-[72px] h-[72px] flex items-center justify-center rounded-full overflow-hidden object-cover bg-slate-400'>
-                <ShowImage url_buffer={`${API}/lesson/icon/${lesson._id}`} styles='w-[55px] h-[55px]' name='lesson icon' />
+                <ShowImage url={lesson?.icon_url?.url} styles='w-[55px] h-[55px]' name='lesson icon' />
             </div>
             {iconForm()}
         </div>

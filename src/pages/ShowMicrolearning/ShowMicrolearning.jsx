@@ -1,6 +1,7 @@
 import { useQuery, useQueryClient } from 'react-query';
 import { NavLink } from 'react-router-dom';
 import { getMicrolearnings, deleteMicrolearning } from '../../api/apiCallsAdmin';
+import { apiErrorMessage } from '../../api/errors';
 import LayoutAdmin from '../LayoutAdmin/LayoutAdmin';
 import Backdrops from '../../components/Backdrops/Backdrops';
 import Swal from 'sweetalert2';
@@ -67,7 +68,7 @@ const ShowMicrolearning = () => {
                     MySwal.fire({
                         icon: 'error',
                         title: 'Oops...',
-                        text: 'Hubo un error al eliminar el microcontenido. Intente de nuevo.'
+                        text: apiErrorMessage(error, 'Hubo un error al eliminar el microcontenido. Intente de nuevo.')
                     })
                 }
             }
