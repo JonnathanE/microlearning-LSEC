@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { NavLink, useParams } from 'react-router-dom';
 import { getLessonById } from '../../api/apiCallsAdmin';
+import { apiErrorMessage } from '../../api/errors';
 import { API } from '../../config';
 import ShowImage from '../../components/ShowImage/ShowImage';
 import Swal from 'sweetalert2'
@@ -35,7 +36,7 @@ const ViewLesson = () => {
             MySwal.fire({
                 icon: 'error',
                 title: 'Oops...',
-                text: 'No se encontraron los datos. Intente de nuevo.'
+                text: apiErrorMessage(error, 'No se encontraron los datos. Intente de nuevo.')
             })
         }
     }

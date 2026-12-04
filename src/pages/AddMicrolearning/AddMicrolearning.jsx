@@ -1,9 +1,11 @@
 import { useState, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import * as yup from 'yup';
+import { imageFile, IMAGE_ACCEPT } from '../../utils/imageFile';
 import { yupResolver } from '@hookform/resolvers/yup';
 // import { NavLink } from 'react-router-dom';
 import { addMicrolearning, getLessons } from '../../api/apiCallsAdmin';
+import { apiErrorMessage } from '../../api/errors';
 import tw from 'twin.macro';
 import LayoutAdmin from '../LayoutAdmin/LayoutAdmin';
 import Spinner from '../../components/Spinner/Spinner';
@@ -37,14 +39,8 @@ const AddMicrolearning = () => {
     const schema = yup.object().shape({
         title: yup.string().required('El nombre de la lección es requerido'),
         lesson: yup.string().ensure().required('Debe de elegir un módulo'),
-        image: yup.mixed().test("fileSize", "La imágen debe ser 9 MB", (value) => {
-            if (value.length === 0) return false;
-            return value[0].size <= 9000000;
-        }),
-        gif: yup.mixed().test("fileSize", "El gif debe ser 9 MB", (value) => {
-            if (value.length === 0) return false;
-            return value[0].size <= 9000000;
-        })
+        image: imageFile('La imagen'),
+        gif: imageFile('El GIF')
     });
 
     // initialize the React Hook Form methods
@@ -75,7 +71,7 @@ const AddMicrolearning = () => {
             MySwal.fire({
                 icon: 'error',
                 title: 'Oops...',
-                text: 'Hubo un error al crear el microcontenido. Intente de nuevo'
+                text: apiErrorMessage(error, 'Hubo un error al crear el microcontenido. Intente de nuevo')
             })
         }
     };
@@ -88,7 +84,7 @@ const AddMicrolearning = () => {
             MySwal.fire({
                 icon: 'error',
                 title: 'Oops...',
-                text: 'No se cargaron las lecciones. Intente de nuevo.'
+                text: apiErrorMessage(error, 'No se cargaron las lecciones. Intente de nuevo.')
             })
         }
     }
@@ -123,13 +119,13 @@ const AddMicrolearning = () => {
             <FormGroup>
                 <label htmlFor="imageFile">Imágen representativa
                 </label>
-                <input type='file' accept='image/*' {...register('image')} id='imageFile' className='dark:bg-gray-800' />
+                <input type='file' accept={IMAGE_ACCEPT} {...register('image')} id='imageFile' className='dark:bg-gray-800' />
                 {errors.image && errorValidator(errors.image.message)}
             </FormGroup>
             <FormGroup>
                 <label htmlFor="gifFile">Gif
                 </label>
-                <input type='file' accept='image/*' {...register('gif')} id='gifFile' className='dark:bg-gray-800' />
+                <input type='file' accept={IMAGE_ACCEPT} {...register('gif')} id='gifFile' className='dark:bg-gray-800' />
                 {errors.gif && errorValidator(errors.gif.message)}
             </FormGroup>
             {/* <NavLink to='/admin/dashboard'>

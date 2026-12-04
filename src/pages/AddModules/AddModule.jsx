@@ -4,6 +4,7 @@ import * as yup from 'yup';
 import { yupResolver } from '@hookform/resolvers/yup';
 // import { NavLink } from 'react-router-dom';
 import { addModule } from '../../api/apiCallsAdmin';
+import { apiErrorMessage } from '../../api/errors';
 import LayoutAdmin from '../LayoutAdmin/LayoutAdmin';
 import Spinner from '../../components/Spinner/Spinner';
 import Swal from 'sweetalert2';
@@ -42,19 +43,12 @@ const AddModule = () => {
                     MySwal.fire('¡Módulo creado con éxito!', '', 'success');
                 } catch (error) {
                     setLoading(false);
-                    if (error.response?.status === 400) {
-                        MySwal.fire({
-                            icon: 'error',
-                            title: 'Oops...',
-                            text: 'El módulo ya existe. Revise que el número o el nombre no sea repetido.'
-                        })
-                    } else {
-                        MySwal.fire({
-                            icon: 'error',
-                            title: 'Oops...',
-                            text: 'Hubo un error al crear el módulo. Intente de nuevo.'
-                        })
-                    }
+                    // a duplicated number or name answers 409 with its own message
+                    MySwal.fire({
+                        icon: 'error',
+                        title: 'Oops...',
+                        text: apiErrorMessage(error, 'Hubo un error al crear el módulo. Intente de nuevo.')
+                    })
                 }
             }
         })

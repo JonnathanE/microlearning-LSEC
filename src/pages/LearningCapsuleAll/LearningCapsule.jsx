@@ -2,6 +2,7 @@ import { useState, Suspense, lazy } from 'react';
 import { NavLink, useParams, Redirect } from 'react-router-dom';
 import { useQuery } from 'react-query';
 import { getAllLearnContent, addCompleteLearn } from '../../api/apiCallsUser';
+import { apiErrorMessage } from '../../api/errors';
 import Alert from '../../components/Alert/Alert';
 import Backdrops from '../../components/Backdrops/BackdropTW';
 import { FaAngleRight, FaAngleLeft, FaGraduationCap } from "react-icons/fa";
@@ -59,7 +60,7 @@ const LearningCapsule = () => {
                 Swal.fire({
                     icon: 'error',
                     title: 'No se pudo guardar el progreso',
-                    text: error.response?.data?.error || 'Intente de nuevo.'
+                    text: apiErrorMessage(error)
                 });
             }
         }

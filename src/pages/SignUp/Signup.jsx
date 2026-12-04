@@ -4,6 +4,7 @@ import * as yup from 'yup';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useHistory, useLocation, NavLink } from 'react-router-dom';
 import { signupUser } from '../../api/apiCallsUser';
+import { apiErrorMessage } from '../../api/errors';
 import tw from 'twin.macro';
 import useAuth from '../../auth/useAuth';
 import Loader from '../../components/Loader/Loader';
@@ -51,8 +52,12 @@ const Signup = () => {
     // yup schema to validate inputs
     const schema = yup.object().shape({
         email: yup.string().email('El correo electrónico debe ser un correo electrónico válido').required('El correo electrónico es un campo obligatorio'),
-        password: yup.string().required('La contraseña es un campo requerido'),
-        name: yup.string().required('El nombre es un campo obligatorio')
+        // same limits as the API
+        password: yup.string().required('La contraseña es un campo requerido')
+            .min(8, 'La contraseña debe tener al menos 8 caracteres')
+            .max(128, 'La contraseña no puede superar los 128 caracteres'),
+        name: yup.string().trim().required('El nombre es un campo obligatorio')
+            .max(32, 'El nombre no puede superar los 32 caracteres')
     });
 
     // initialize the React Hook Form methods
@@ -69,7 +74,7 @@ const Signup = () => {
             auth.login(res);
             history.push(previusObjectUrl || '/learn')
         } catch (error) {
-            setError(error.response?.data?.message);
+            setError(apiErrorMessage(error, 'No se pudo conectar con el servidor. Intente de nuevo.'));
             setLoading(false);
         }
     };

@@ -1,8 +1,10 @@
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import * as yup from 'yup';
+import { imageFile, IMAGE_ACCEPT, MAX_ICON_SIZE } from '../../utils/imageFile';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { updateLessonIcon } from '../../api/apiCallsAdmin';
+import { apiErrorMessage } from '../../api/errors';
 import ShowImage from '../ShowImage/ShowImage';
 import { API } from '../../config';
 import Spinner from '../Spinner/Spinner';
@@ -26,10 +28,7 @@ const UpdateIcon = ({ lesson }) => {
 
     // yup schema to validate inputs
     const schema = yup.object().shape({
-        icon: yup.mixed().test("fileSize", "El icono debe ser 1MB", (value) => {
-            if (value.length === 0) return false;
-            return value[0].size <= 1000000;
-        })
+        icon: imageFile('El ícono', MAX_ICON_SIZE)
     });
 
     // initialize the React Hook Form methods
@@ -60,7 +59,7 @@ const UpdateIcon = ({ lesson }) => {
                     MySwal.fire({
                         icon: 'error',
                         title: 'Oops...',
-                        text: 'Hubo un error al actualizar el icono. Intente de nuevo'
+                        text: apiErrorMessage(error, 'Hubo un error al actualizar el icono. Intente de nuevo')
                     })
                 }
             }
@@ -77,7 +76,7 @@ const UpdateIcon = ({ lesson }) => {
             <FormGroup>
                 <label htmlFor="iconFile">Actualizar icono
                 </label>
-                <input type='file' accept='image/*' {...register('icon')} id='iconFile' className='form-control' />
+                <input type='file' accept={IMAGE_ACCEPT} {...register('icon')} id='iconFile' className='form-control' />
                 {errors.icon && errorValidator(errors.icon.message)}
             </FormGroup>
             <input type='submit' className="w-40 p-3 rounded-xl bg-bookmark-cyan-500 hover:bg-bookmark-cyan-400 text-white font-bold cursor-pointer" value="Actualizar Icono" />

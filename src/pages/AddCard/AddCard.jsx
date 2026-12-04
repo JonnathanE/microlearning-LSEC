@@ -1,9 +1,11 @@
 import { useState, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import * as yup from 'yup';
+import { imageFile, IMAGE_ACCEPT } from '../../utils/imageFile';
 import { yupResolver } from '@hookform/resolvers/yup';
 // import { NavLink } from 'react-router-dom';
 import { getLessons, addCard } from '../../api/apiCallsAdmin';
+import { apiErrorMessage } from '../../api/errors';
 import tw from 'twin.macro';
 import LayoutAdmin from '../LayoutAdmin/LayoutAdmin';
 import Spinner from '../../components/Spinner/Spinner';
@@ -40,10 +42,7 @@ const AddCard = () => {
         lesson: yup.string().ensure().required('Debe de elegir la lección a la que pertenece'),
         correctAnswer: yup.string().ensure().required('Debe de ingresar la respuesta correcta a evaluar'),
         wrongAnswer: yup.string().ensure().required('Debe de ingresar una respuesta incorrecta o alterantiva'),
-        gif: yup.mixed().test("fileSize", "El gif debe ser 9 MB", (value) => {
-            if (value.length === 0) return false;
-            return value[0].size <= 9000000;
-        })
+        gif: imageFile('El GIF')
     });
 
     // initialize the React Hook Form methods
@@ -76,7 +75,7 @@ const AddCard = () => {
             MySwal.fire({
                 icon: 'error',
                 title: 'Oops...',
-                text: error.response.data.error
+                text: apiErrorMessage(error, 'Hubo un error al crear la tarjeta. Intente de nuevo.')
             })
         }
     };
@@ -89,7 +88,7 @@ const AddCard = () => {
             MySwal.fire({
                 icon: 'error',
                 title: 'Oops...',
-                text: error.response.data.error
+                text: apiErrorMessage(error, 'No se cargaron las lecciones. Intente de nuevo.')
             })
         }
     }
@@ -134,7 +133,7 @@ const AddCard = () => {
             <FormGroup>
                 <label htmlFor="gifFile">Gif
                 </label>
-                <input type='file' accept='image/*' {...register('gif')} id='gifFile' className='dark:bg-gray-800' />
+                <input type='file' accept={IMAGE_ACCEPT} {...register('gif')} id='gifFile' className='dark:bg-gray-800' />
                 {errors.gif && errorValidator(errors.gif.message)}
             </FormGroup>
             {/* <NavLink to='/admin/dashboard'>

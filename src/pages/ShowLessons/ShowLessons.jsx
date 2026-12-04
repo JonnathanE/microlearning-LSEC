@@ -1,5 +1,6 @@
 import { useQuery, useQueryClient } from 'react-query';
 import { getLessons, deleteLesson } from '../../api/apiCallsAdmin';
+import { apiErrorMessage } from '../../api/errors';
 import { NavLink } from 'react-router-dom';
 import LayoutAdmin from '../LayoutAdmin/LayoutAdmin';
 import Backdrops from '../../components/Backdrops/Backdrops';
@@ -40,7 +41,8 @@ const ShowLessons = () => {
                     MySwal.fire({
                         icon: 'error',
                         title: 'Oops...',
-                        text: 'Hubo un error al eliminar la lección.'
+                        // 409 when the lesson still has learning capsules or cards
+                        text: apiErrorMessage(error, 'Hubo un error al eliminar la lección.')
                     })
                 }
             }

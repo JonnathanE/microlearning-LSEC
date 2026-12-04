@@ -1,0 +1,19 @@
+import * as yup from 'yup';
+
+// same limits as the API (middlewares/upload.ts and routes/lesson.routes.ts)
+export const MAX_ICON_SIZE = 1000000;
+export const MAX_IMAGE_SIZE = 10 * 1024 * 1024;
+export const IMAGE_TYPES = ['image/png', 'image/jpeg', 'image/gif', 'image/webp'];
+export const IMAGE_ACCEPT = IMAGE_TYPES.join(',');
+
+/**
+ * Yup rule for a required image in a file input (a FileList)
+ * @param {string} label name of the field in the messages, e.g. 'El ícono'
+ * @param {number} maxSize maximum size in bytes
+ */
+export const imageFile = (label, maxSize = MAX_IMAGE_SIZE) => yup.mixed()
+    .test('required', `${label} es requerido`, value => value?.length > 0)
+    .test('fileType', `${label} debe ser PNG, JPEG, GIF o WEBP`,
+        value => !value?.length || IMAGE_TYPES.includes(value[0].type))
+    .test('fileSize', `${label} debe pesar ${maxSize === MAX_ICON_SIZE ? '1 MB' : '10 MB'} como máximo`,
+        value => !value?.length || value[0].size <= maxSize);

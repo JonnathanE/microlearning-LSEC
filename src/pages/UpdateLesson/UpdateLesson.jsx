@@ -4,6 +4,7 @@ import * as yup from 'yup';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useParams } from 'react-router-dom';
 import { getLessonById, updateLesson, getModules } from '../../api/apiCallsAdmin';
+import { apiErrorMessage } from '../../api/errors';
 import tw from 'twin.macro';
 import LayoutAdmin from '../LayoutAdmin/LayoutAdmin';
 import Spinner from '../../components/Spinner/Spinner';
@@ -68,7 +69,7 @@ const UpdateLesson = () => {
                     MySwal.fire({
                         icon: 'error',
                         title: 'Oops...',
-                        text: 'Hubo un error al actualizar los datos. Intente de nuevo.'
+                        text: apiErrorMessage(error, 'Hubo un error al actualizar los datos. Intente de nuevo.')
                     })
                 }
             }
@@ -83,7 +84,7 @@ const UpdateLesson = () => {
             MySwal.fire({
                 icon: 'error',
                 title: 'Oops...',
-                text: 'Hubo un error al cargar los módulos. Intente de nuevo.'
+                text: apiErrorMessage(error, 'Hubo un error al cargar los módulos. Intente de nuevo.')
             })
         }
     }
@@ -97,7 +98,7 @@ const UpdateLesson = () => {
             MySwal.fire({
                 icon: 'error',
                 title: 'Oops...',
-                text: 'No se cargaron los datos. Intente de nuevo.'
+                text: apiErrorMessage(error, 'No se cargaron los datos. Intente de nuevo.')
             })
         }
     }
