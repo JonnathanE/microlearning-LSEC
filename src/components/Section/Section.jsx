@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useHistory, useLocation } from 'react-router-dom';
 import { getLessonsHome } from '../../api/apiCallsUser';
-import { API } from '../../config';
 import tw, { styled } from 'twin.macro';
 
 const LessonWrapper = styled.div`
@@ -58,7 +57,7 @@ const Section = ({ moduleId, completeLesson }) => {
                         >
                             <ImageWrapper complete={completeLesson.find(e => e === lesson._id)}>
                                 <img
-                                    src={`${API}/lesson/icon/${lesson._id}`}
+                                    src={lesson.icon_url?.url}
                                     alt={lesson.name}
                                     className="w-[55px] h-[55px] object-cover"
                                 />

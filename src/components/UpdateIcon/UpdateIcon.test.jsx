@@ -10,7 +10,7 @@ beforeEach(() => {
 describe('<UpdateIcon />', () => {
 
     test('CP34 renders content', () => {
-        screen.getByText('Icono')
+        screen.getByLabelText('Actualizar icono')
     });
 
 });

@@ -7,7 +7,6 @@ import Backdrops from '../../components/Backdrops/Backdrops';
 import Swal from 'sweetalert2';
 import withReactContent from 'sweetalert2-react-content';
 import Alert from '../../components/Alert/Alert';
-import { API } from '../../config';
 import ShowImage from '../../components/ShowImage/ShowImage';
 
 const ShowLessons = () => {
@@ -74,7 +73,7 @@ const ShowLessons = () => {
                                         {lesson.module ? lesson.module.number : 'No asignado'}
                                     </th>
                                     <td className='flex items-center py-4 px-6 text-gray-900 whitespace-nowrap dark:text-white'>
-                                        <ShowImage styles="w-10 h-10 rounded-full" url={`${API}/lesson/icon/${lesson._id}`} name="Lesson icon" />
+                                        <ShowImage styles="w-10 h-10 rounded-full" url={lesson.icon_url?.url} name="Lesson icon" />
                                         <div className="pl-3">
                                             <div className="text-base font-semibold">{lesson.name}</div>
                                             <div className="font-normal text-gray-500">{lesson.module.name}</div>

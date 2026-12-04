@@ -6,7 +6,6 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import { updateLessonIcon } from '../../api/apiCallsAdmin';
 import { apiErrorMessage } from '../../api/errors';
 import ShowImage from '../ShowImage/ShowImage';
-import { API } from '../../config';
 import Spinner from '../Spinner/Spinner';
 import Swal from 'sweetalert2';
 import withReactContent from 'sweetalert2-react-content';
@@ -20,7 +19,8 @@ const FormGroup = tw.div`
     w-full flex flex-col
 `;
 
-const UpdateIcon = ({ lesson }) => {
+// onUpdated reloads the lesson so the new icon_url is shown
+const UpdateIcon = ({ lesson, onUpdated }) => {
 
     const [loading, setLoading] = useState(false);
 
@@ -54,6 +54,7 @@ const UpdateIcon = ({ lesson }) => {
                     reset({
                         icon: ''
                     });
+                    onUpdated?.();
                 } catch (error) {
                     setLoading(false);
                     MySwal.fire({
@@ -93,7 +94,7 @@ const UpdateIcon = ({ lesson }) => {
         <div className='w-full flex flex-col items-center'>
             {showLoading()}
             <div className='w-[72px] h-[72px] flex items-center justify-center rounded-full overflow-hidden object-cover bg-slate-400'>
-                <ShowImage url_buffer={`${API}/lesson/icon/${lesson._id}`} styles='w-[55px] h-[55px]' name='lesson icon' />
+                <ShowImage url={lesson?.icon_url?.url} styles='w-[55px] h-[55px]' name='lesson icon' />
             </div>
             {iconForm()}
         </div>

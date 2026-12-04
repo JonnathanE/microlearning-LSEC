@@ -153,7 +153,7 @@ const UpdateLesson = () => {
                 <div className='w-full p-3 bg-white dark:bg-gray-800 drop-shadow-lg dark:text-white flex flex-col sm:flex-row gap-2'>
                     {showLoading()}
                     <div className='flex-1 border p-2'>
-                        {<UpdateIcon lesson={lesson} />}
+                        {<UpdateIcon lesson={lesson} onUpdated={() => loadSingleLesson(lessonId)} />}
                     </div>
                     <div className='flex-[1] border p-2'>
                         {lessonForm()}
