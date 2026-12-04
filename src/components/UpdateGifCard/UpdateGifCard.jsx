@@ -27,7 +27,7 @@ const UpdateGifCard = ({ content }) => {
 
     // yup schema to validate inputs
     const schema = yup.object().shape({
-        gif: imageFile('El GIF')
+        gif: imageFile('el GIF')
     });
 
     // initialize the React Hook Form methods

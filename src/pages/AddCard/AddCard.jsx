@@ -42,7 +42,7 @@ const AddCard = () => {
         lesson: yup.string().ensure().required('Debe de elegir la lección a la que pertenece'),
         correctAnswer: yup.string().ensure().required('Debe de ingresar la respuesta correcta a evaluar'),
         wrongAnswer: yup.string().ensure().required('Debe de ingresar una respuesta incorrecta o alterantiva'),
-        gif: imageFile('El GIF')
+        gif: imageFile('el GIF')
     });
 
     // initialize the React Hook Form methods

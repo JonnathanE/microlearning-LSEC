@@ -39,7 +39,7 @@ const AddLesson = () => {
     const schema = yup.object().shape({
         name: yup.string().required('El nombre de la lección es requerido'),
         module: yup.string().ensure().required('Debe de elegir un módulo'),
-        icon: imageFile('El ícono', MAX_ICON_SIZE)
+        icon: imageFile('el ícono', MAX_ICON_SIZE)
     });
 
     // initialize the React Hook Form methods

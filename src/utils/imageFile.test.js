@@ -5,10 +5,10 @@ const fileList = (type, size) => [{ type, size }];
 const validate = (schema, value) => schema.validate(value).then(() => null, error => error.message);
 
 describe('imageFile', () => {
-    const icon = imageFile('El ícono', MAX_ICON_SIZE);
+    const icon = imageFile('el ícono', MAX_ICON_SIZE);
 
     test('requires a file', async () => {
-        expect(await validate(icon, [])).toBe('El ícono es requerido');
+        expect(await validate(icon, [])).toBe('Debe seleccionar el ícono');
     });
 
     test('accepts only PNG, JPEG, GIF and WEBP', async () => {
@@ -18,7 +18,7 @@ describe('imageFile', () => {
 
     test('limits the size', async () => {
         expect(await validate(icon, fileList('image/png', MAX_ICON_SIZE + 1))).toBe('El ícono debe pesar 1 MB como máximo');
-        expect(await validate(imageFile('El GIF'), fileList('image/gif', 9 * 1024 * 1024))).toBeNull();
+        expect(await validate(imageFile('el GIF'), fileList('image/gif', 9 * 1024 * 1024))).toBeNull();
     });
 
     test('works inside an object schema', async () => {

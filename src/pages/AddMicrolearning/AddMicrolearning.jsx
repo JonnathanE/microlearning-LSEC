@@ -39,8 +39,8 @@ const AddMicrolearning = () => {
     const schema = yup.object().shape({
         title: yup.string().required('El nombre de la lección es requerido'),
         lesson: yup.string().ensure().required('Debe de elegir un módulo'),
-        image: imageFile('La imagen'),
-        gif: imageFile('El GIF')
+        image: imageFile('la imagen'),
+        gif: imageFile('el GIF')
     });
 
     // initialize the React Hook Form methods

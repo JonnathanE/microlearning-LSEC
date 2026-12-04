@@ -28,7 +28,7 @@ const UpdateIcon = ({ lesson, onUpdated }) => {
 
     // yup schema to validate inputs
     const schema = yup.object().shape({
-        icon: imageFile('El ícono', MAX_ICON_SIZE)
+        icon: imageFile('el ícono', MAX_ICON_SIZE)
     });
 
     // initialize the React Hook Form methods

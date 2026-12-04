@@ -27,7 +27,7 @@ const UpdateImage = ({ content }) => {
 
     // yup schema to validate inputs
     const schema = yup.object().shape({
-        image: imageFile('La imagen')
+        image: imageFile('la imagen')
     });
 
     // initialize the React Hook Form methods
