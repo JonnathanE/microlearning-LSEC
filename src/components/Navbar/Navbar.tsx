@@ -13,10 +13,12 @@ import avatar from '../../img/user-avatar.png';
  * ! el el menu de hamburguesa al presionar click en home, no se cierra el menu
 */
 
-const navItemClass = (active) =>
+const navItemClass = (active: boolean) =>
     `group text-lg md:text-base lg:text-lg font-medium ${active ? 'text-bookmark-cyan-500' : ''}`;
 
-const Navbar = ({ activeMenu = "Home" }) => {
+type Menu = 'Home' | 'Learn' | 'Progress';
+
+const Navbar = ({ activeMenu = "Home" }: { activeMenu?: Menu }) => {
 
     const [sidebarOpen, setSidebarOpen] = useState(false);
 

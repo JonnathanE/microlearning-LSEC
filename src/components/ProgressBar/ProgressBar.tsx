@@ -1,8 +1,8 @@
 /**
  * Horizontal progress bar
- * @param {number} value percentage, from 0 to 100
+ * @param value percentage, from 0 to 100
  */
-const ProgressBar = ({ value }) => {
+const ProgressBar = ({ value }: { value: number }) => {
     const percent = Math.min(100, Math.max(0, value || 0));
 
     return (

@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
+import type { Lesson, Microlearning } from '../../types/api';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { imageFile, IMAGE_ACCEPT } from '../../utils/imageFile';
@@ -10,7 +11,7 @@ import Swal from 'sweetalert2';
 import withReactContent from 'sweetalert2-react-content';
 import ShowImage from '../ShowImage/ShowImage';
 
-const UpdateImage = ({ content }) => {
+const UpdateImage = ({ content }: { content: Pick<Microlearning<Lesson>, '_id' | 'gif_url'> }) => {
 
     const [loading, setLoading] = useState(false);
 
@@ -25,10 +26,11 @@ const UpdateImage = ({ content }) => {
     const { register, handleSubmit, reset, formState: { errors } } = useForm({
         resolver: zodResolver(schema)
     });
+    type FormValues = z.output<typeof schema>;
 
     // submit icon method
-    const clickSubmitIcon = data => {
-        let formData = new FormData();
+    const clickSubmitIcon = (data: FormValues) => {
+        const formData = new FormData();
         formData.append('gif', data.gif);
         MySwal.fire({
             title: <p>¿Quieres guardar los cambios?</p>,
@@ -41,9 +43,7 @@ const UpdateImage = ({ content }) => {
                     await updateMicrolearningGif(content._id, formData);
                     setLoading(false);
                     MySwal.fire('¡El Gif se actualizó correctamente!', '', 'success');
-                    reset({
-                        icon: ''
-                    });
+                    reset();
                 } catch (error) {
                     setLoading(false);
                     MySwal.fire({
@@ -57,7 +57,7 @@ const UpdateImage = ({ content }) => {
     };
 
     // shows the validation error of the inputs
-    const errorValidator = (messageError) => (
+    const errorValidator = (messageError: string | undefined) => (
         <p style={{ color: '#ff0000' }}>{messageError}</p>
     )
 
@@ -83,7 +83,7 @@ const UpdateImage = ({ content }) => {
         <div className='w-full flex flex-col items-center border p-3'>
             {showLoading()}
             <div className='w-[250px] h-[250px] flex items-center justify-center overflow-hidden object-cover bg-slate-400'>
-                <ShowImage url={content?.gif_url?.url} styles='w-[250px] h-[250px]' name='capsula gif' />
+                <ShowImage url={content.gif_url?.url} styles='w-[250px] h-[250px]' name='capsula gif' />
             </div>
             {imageForm()}
         </div>

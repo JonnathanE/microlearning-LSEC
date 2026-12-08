@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import type { Lesson, Module } from '../../types/api';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { imageFile, IMAGE_ACCEPT, MAX_ICON_SIZE } from '../../utils/imageFile';
@@ -11,7 +12,12 @@ import Swal from 'sweetalert2';
 import withReactContent from 'sweetalert2-react-content';
 
 // onUpdated reloads the lesson so the new icon_url is shown
-const UpdateIcon = ({ lesson, onUpdated }) => {
+interface UpdateIconProps {
+    lesson: Pick<Lesson<Module>, '_id' | 'icon_url'>;
+    onUpdated?: () => void;
+}
+
+const UpdateIcon = ({ lesson, onUpdated }: UpdateIconProps) => {
 
     const [loading, setLoading] = useState(false);
 
@@ -26,10 +32,11 @@ const UpdateIcon = ({ lesson, onUpdated }) => {
     const { register, handleSubmit, reset, formState: { errors } } = useForm({
         resolver: zodResolver(schema)
     });
+    type FormValues = z.output<typeof schema>;
 
     // submit icon method
-    const clickSubmitIcon = data => {
-        let formData = new FormData();
+    const clickSubmitIcon = (data: FormValues) => {
+        const formData = new FormData();
         formData.append('icon', data.icon);
         MySwal.fire({
             title: <p>¿Quieres guardar los cambios?</p>,
@@ -42,9 +49,7 @@ const UpdateIcon = ({ lesson, onUpdated }) => {
                     await updateLessonIcon(lesson._id, formData)
                     setLoading(false);
                     MySwal.fire('¡El icono se actualizó correctamente!', '', 'success');
-                    reset({
-                        icon: ''
-                    });
+                    reset();
                     onUpdated?.();
                 } catch (error) {
                     setLoading(false);
@@ -59,7 +64,7 @@ const UpdateIcon = ({ lesson, onUpdated }) => {
     };
 
     // shows the validation error of the inputs
-    const errorValidator = (messageError) => (
+    const errorValidator = (messageError: string | undefined) => (
         <p style={{ color: '#ff0000' }}>{messageError}</p>
     )
 
@@ -85,7 +90,7 @@ const UpdateIcon = ({ lesson, onUpdated }) => {
         <div className='w-full flex flex-col items-center'>
             {showLoading()}
             <div className='w-[72px] h-[72px] flex items-center justify-center rounded-full overflow-hidden object-cover bg-slate-400'>
-                <ShowImage url={lesson?.icon_url?.url} styles='w-[55px] h-[55px]' name='lesson icon' />
+                <ShowImage url={lesson.icon_url?.url} styles='w-[55px] h-[55px]' name='lesson icon' />
             </div>
             {iconForm()}
         </div>

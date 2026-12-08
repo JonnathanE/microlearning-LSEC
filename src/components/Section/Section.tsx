@@ -1,14 +1,21 @@
 import { useState, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router';
 import { getLessonsHome } from '../../api/apiCallsUser';
+import type { Lesson } from '../../types/api';
 
-const Section = ({ moduleId, completeLesson }) => {
+interface SectionProps {
+    moduleId: string;
+    /** ids of the lessons the student completed */
+    completeLesson: string[];
+}
 
-    const [lessons, setLessons] = useState(null);
+const Section = ({ moduleId, completeLesson }: SectionProps) => {
+
+    const [lessons, setLessons] = useState<Lesson[] | null>(null);
 
     const navigate = useNavigate();
     const location = useLocation();
-    const previusObjectUrl = location.state?.from;
+    const previusObjectUrl = (location.state as { from?: string } | null)?.from;
 
     const loadLessons = async () => {
         try {
@@ -19,11 +26,11 @@ const Section = ({ moduleId, completeLesson }) => {
         }
     }
 
-    const clicKLesson = (lessonId) => {
+    const clicKLesson = (lessonId: string) => {
         navigate(previusObjectUrl || `/learn/${lessonId}`)
     }
 
-    const clicKPractice = (lessonId) => {
+    const clicKPractice = (lessonId: string) => {
         navigate(previusObjectUrl || `/learn/practice/${lessonId}`)
     }
 
@@ -38,7 +45,7 @@ const Section = ({ moduleId, completeLesson }) => {
                     <div key={lesson._id} className='w-32 mb-10 flex flex-col items-center gap-1'>
                         <div
                             className='w-28 h-32 flex flex-col items-center justify-center'
-                            onClick={(e) => clicKLesson(lesson._id, e)}
+                            onClick={() => clicKLesson(lesson._id)}
                         >
                             <div className={`w-[72px] h-[72px] flex items-center justify-center rounded-full overflow-hidden object-cover ${completeLesson.includes(lesson._id) ? 'bg-green-600' : 'bg-gray-400'}`}>
                                 <img
@@ -51,15 +58,15 @@ const Section = ({ moduleId, completeLesson }) => {
                         </div>
                         <button
                             className='px-2 py-1 rounded-2xl text-white font-bold bg-bookmark-cyan-500 hover:bg-bookmark-cyan-400'
-                            onClick={(e) => clicKLesson(lesson._id, e)}
+                            onClick={() => clicKLesson(lesson._id)}
                             data-testid='btn-user-learn'>
                             Aprender
                         </button>
                         <button
-                            className={completeLesson.find(element => element === lesson._id)
+                            className={completeLesson.includes(lesson._id)
                                 ? `px-2 py-1 rounded-2xl text-white font-bold bg-green-600 hover:bg-green-500`
                                 : `px-2 py-1 rounded-2xl text-white font-bold bg-bookmark-cyan-500 hover:bg-bookmark-cyan-400`}
-                            onClick={(e) => clicKPractice(lesson._id, e)}
+                            onClick={() => clicKPractice(lesson._id)}
                             data-testid='btn-user-practice'>
                             Practicar
                         </button>

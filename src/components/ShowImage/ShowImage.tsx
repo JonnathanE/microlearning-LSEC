@@ -1,7 +1,18 @@
 import { useState } from 'react';
 import LoaderImage from '../../components/LoaderImage/LoaderImage';
 
-const ShowImage = ({ name, url, styles, alternative = 'Cargando recurso...', styleLazy = 'not' }) => {
+interface ShowImageProps {
+    name: string;
+    url: string | undefined;
+    /** classes of the image */
+    styles?: string;
+    /** text while it loads */
+    alternative?: string;
+    /** classes of the placeholder while it loads; 'not' uses the default size */
+    styleLazy?: string;
+}
+
+const ShowImage = ({ name, url, styles, alternative = 'Cargando recurso...', styleLazy = 'not' }: ShowImageProps) => {
 
     const [loaded, setLoaded] = useState(false);
 
