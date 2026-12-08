@@ -1,11 +1,9 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { NavLink } from 'react-router';
 import { getMicrolearnings, deleteMicrolearning } from '../../api/apiCallsAdmin';
-import { apiErrorMessage } from '../../api/errors';
+import { alertApiError, confirmDelete, alertDeleted } from '../../utils/alerts';
 import LayoutAdmin from '../LayoutAdmin/LayoutAdmin';
 import Backdrops from '../../components/Backdrops/Backdrops';
-import Swal from 'sweetalert2';
-import withReactContent from 'sweetalert2-react-content';
 import Alert from '../../components/Alert/Alert';
 import ShowImage from '../../components/ShowImage/ShowImage';
 
@@ -15,32 +13,15 @@ const ShowMicrolearning = () => {
 
     const { data, error, isFetching } = useQuery({ queryKey: ["microlearnings"], queryFn: getMicrolearnings });
 
-    const MySwal = withReactContent(Swal);
-
-    const btndeleteMicrolearning = (microId: string) => {
-        MySwal.fire({
-            title: '¿Estas seguro?',
-            text: "¡No podrás revertir esto!",
-            icon: 'warning',
-            showCancelButton: true,
-            confirmButtonColor: '#3085d6',
-            cancelButtonColor: '#d33',
-            confirmButtonText: '¡Sí, bórralo!'
-        }).then(async (result) => {
-            if (result.isConfirmed) {
-                try {
-                    await deleteMicrolearning(microId);
-                    queryClient.invalidateQueries({ queryKey: ['microlearnings'] });
-                    Swal.fire('¡Eliminado!', 'Su archivo ha sido eliminado', 'success')
-                } catch (error) {
-                    MySwal.fire({
-                        icon: 'error',
-                        title: 'Oops...',
-                        text: apiErrorMessage(error, 'Hubo un error al eliminar el microcontenido. Intente de nuevo.')
-                    })
-                }
-            }
-        })
+    const btndeleteMicrolearning = async (microId: string) => {
+        if (!(await confirmDelete())) return;
+        try {
+            await deleteMicrolearning(microId);
+            queryClient.invalidateQueries({ queryKey: ['microlearnings'] });
+            alertDeleted();
+        } catch (error) {
+            alertApiError(error, 'Hubo un error al eliminar el microcontenido. Intente de nuevo.');
+        }
     }
 
     return (

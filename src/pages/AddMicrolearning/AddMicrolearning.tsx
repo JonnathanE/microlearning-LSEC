@@ -7,18 +7,14 @@ import { imageFile, IMAGE_ACCEPT } from '../../utils/imageFile';
 import { zodResolver } from '@hookform/resolvers/zod';
 // import { NavLink } from 'react-router';
 import { addMicrolearning, getLessons } from '../../api/apiCallsAdmin';
-import { apiErrorMessage } from '../../api/errors';
+import { alertSuccess, alertApiError } from '../../utils/alerts';
 import LayoutAdmin from '../LayoutAdmin/LayoutAdmin';
 import Spinner from '../../components/Spinner/Spinner';
-import Swal from 'sweetalert2';
-import withReactContent from 'sweetalert2-react-content';
 
 const AddMicrolearning = () => {
 
     const [lessons, setLessons] = useState<Lesson<Module>[]>([]);
     const [loading, setLoading] = useState(false);
-
-    const MySwal = withReactContent(Swal)
 
     // zod schema to validate inputs
     const schema = z.object({
@@ -45,15 +41,11 @@ const AddMicrolearning = () => {
         try {
             await addMicrolearning(formData);
             setLoading(false);
-            MySwal.fire('¡Microcontenido creado con éxito!', '', 'success');
+            alertSuccess('¡Microcontenido creado con éxito!');
             reset();
         } catch (error) {
             setLoading(false);
-            MySwal.fire({
-                icon: 'error',
-                title: 'Oops...',
-                text: apiErrorMessage(error, 'Hubo un error al crear el microcontenido. Intente de nuevo')
-            })
+            alertApiError(error, 'Hubo un error al crear el microcontenido. Intente de nuevo');
         }
     };
 
@@ -62,11 +54,7 @@ const AddMicrolearning = () => {
             const res = await getLessons();
             setLessons(res);
         } catch (error) {
-            MySwal.fire({
-                icon: 'error',
-                title: 'Oops...',
-                text: apiErrorMessage(error, 'No se cargaron las lecciones. Intente de nuevo.')
-            })
+            alertApiError(error, 'No se cargaron las lecciones. Intente de nuevo.');
         }
     }
 

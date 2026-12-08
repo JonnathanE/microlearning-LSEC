@@ -1,11 +1,9 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { NavLink } from 'react-router';
 import { getModules, deleteModule } from '../../api/apiCallsAdmin';
-import { apiErrorMessage } from '../../api/errors';
+import { alertApiError, confirmDelete, alertDeleted } from '../../utils/alerts';
 import LayoutAdmin from '../LayoutAdmin/LayoutAdmin';
 import Backdrops from '../../components/Backdrops/Backdrops';
-import Swal from 'sweetalert2';
-import withReactContent from 'sweetalert2-react-content';
 import Alert from '../../components/Alert/Alert';
 
 const ShowModules = () => {
@@ -14,38 +12,16 @@ const ShowModules = () => {
 
     const { data, error, isFetching } = useQuery({ queryKey: ["modules"], queryFn: getModules, refetchOnWindowFocus: false });
 
-    const MySwal = withReactContent(Swal);
-
-    const btndeleteModule = (moduleId: string) => {
-        MySwal.fire({
-            title: '¿Estas seguro?',
-            text: "¡No podrás revertir esto!",
-            icon: 'warning',
-            showCancelButton: true,
-            confirmButtonColor: '#3085d6',
-            cancelButtonColor: '#d33',
-            cancelButtonText: 'Cancelar',
-            confirmButtonText: '¡Sí, bórralo!'
-        }).then(async (result) => {
-            if (result.isConfirmed) {
-                try {
-                    await deleteModule(moduleId);
-                    queryClient.invalidateQueries({ queryKey: ['modules'] });
-                    Swal.fire(
-                        '¡Eliminado!',
-                        'Su archivo ha sido eliminado',
-                        'success'
-                    )
-                } catch (error) {
-                    MySwal.fire({
-                        icon: 'error',
-                        title: 'Oops...',
-                        // 409 when the module still has lessons
-                        text: apiErrorMessage(error, 'No se pudo eliminar el módulo')
-                    })
-                }
-            }
-        })
+    const btndeleteModule = async (moduleId: string) => {
+        if (!(await confirmDelete())) return;
+        try {
+            await deleteModule(moduleId);
+            queryClient.invalidateQueries({ queryKey: ['modules'] });
+            alertDeleted();
+        } catch (error) {
+            // 409 when the module still has lessons
+            alertApiError(error, 'No se pudo eliminar el módulo');
+        }
     }
 
     return (

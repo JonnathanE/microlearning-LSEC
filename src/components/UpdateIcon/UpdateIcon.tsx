@@ -5,11 +5,9 @@ import { z } from 'zod';
 import { imageFile, IMAGE_ACCEPT, MAX_ICON_SIZE } from '../../utils/imageFile';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { updateLessonIcon } from '../../api/apiCallsAdmin';
-import { apiErrorMessage } from '../../api/errors';
+import { alertSuccess, alertApiError, confirmSave } from '../../utils/alerts';
 import ShowImage from '../ShowImage/ShowImage';
 import Spinner from '../Spinner/Spinner';
-import Swal from 'sweetalert2';
-import withReactContent from 'sweetalert2-react-content';
 
 // onUpdated reloads the lesson so the new icon_url is shown
 interface UpdateIconProps {
@@ -20,8 +18,6 @@ interface UpdateIconProps {
 const UpdateIcon = ({ lesson, onUpdated }: UpdateIconProps) => {
 
     const [loading, setLoading] = useState(false);
-
-    const MySwal = withReactContent(Swal)
 
     // zod schema to validate inputs
     const schema = z.object({
@@ -35,32 +31,21 @@ const UpdateIcon = ({ lesson, onUpdated }: UpdateIconProps) => {
     type FormValues = z.output<typeof schema>;
 
     // submit icon method
-    const clickSubmitIcon = (data: FormValues) => {
+    const clickSubmitIcon = async (data: FormValues) => {
         const formData = new FormData();
         formData.append('icon', data.icon);
-        MySwal.fire({
-            title: <p>¿Quieres guardar los cambios?</p>,
-            showCancelButton: true,
-            confirmButtonText: `Guardar cambios`,
-        }).then(async (result) => {
-            if (result.isConfirmed) {
-                setLoading(true);
-                try {
-                    await updateLessonIcon(lesson._id, formData)
-                    setLoading(false);
-                    MySwal.fire('¡El icono se actualizó correctamente!', '', 'success');
-                    reset();
-                    onUpdated?.();
-                } catch (error) {
-                    setLoading(false);
-                    MySwal.fire({
-                        icon: 'error',
-                        title: 'Oops...',
-                        text: apiErrorMessage(error, 'Hubo un error al actualizar el icono. Intente de nuevo')
-                    })
-                }
-            }
-        })
+        if (!(await confirmSave())) return;
+        setLoading(true);
+        try {
+            await updateLessonIcon(lesson._id, formData)
+            setLoading(false);
+            alertSuccess('¡El icono se actualizó correctamente!');
+            reset();
+            onUpdated?.();
+        } catch (error) {
+            setLoading(false);
+            alertApiError(error, 'Hubo un error al actualizar el icono. Intente de nuevo');
+        }
     };
 
     // shows the validation error of the inputs

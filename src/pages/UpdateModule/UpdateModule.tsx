@@ -6,11 +6,9 @@ import { requiredString, positiveInteger } from '../../utils/validation';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useParams } from 'react-router';
 import { updateModule, getModuleById } from '../../api/apiCallsAdmin';
-import { apiErrorMessage } from '../../api/errors';
+import { alertSuccess, alertApiError, confirmSave } from '../../utils/alerts';
 import LayoutAdmin from '../LayoutAdmin/LayoutAdmin';
 import Spinner from '../../components/Spinner/Spinner';
-import Swal from 'sweetalert2';
-import withReactContent from 'sweetalert2-react-content';
 
 const UpdateModule = () => {
 
@@ -19,8 +17,6 @@ const UpdateModule = () => {
 
     // get param moduleId for url
     const { moduleId } = useParams();
-
-    const MySwal = withReactContent(Swal)
 
     // zod schema to validate inputs
     const schema = z.object({
@@ -40,11 +36,7 @@ const UpdateModule = () => {
             const res = await getModuleById(moduelId);
             setModule(res);
         } catch (error) {
-            MySwal.fire({
-                icon: 'error',
-                title: 'Oops...',
-                text: apiErrorMessage(error, 'Lo sentimos, no se pudieron encontrar los datos')
-            })
+            alertApiError(error, 'Lo sentimos, no se pudieron encontrar los datos');
         }
     }
 
@@ -53,32 +45,21 @@ const UpdateModule = () => {
     }, [])
 
     // submit method
-    const clickSubmit = (data: FormValues) => {
+    const clickSubmit = async (data: FormValues) => {
         setLoading(false);
-        MySwal.fire({
-            title: <p>¿Quieres guardar los cambios?</p>,
-            showCancelButton: true,
-            confirmButtonText: `Guardar cambios`,
-        }).then(async (result) => {
-            if (result.isConfirmed) {
-                setLoading(true);
-                try {
-                    if (!module) return;
-                    await updateModule(module._id, data)
-                    setLoading(false);
-                    MySwal.fire('¡Módulo actualizado con éxito!', '', 'success');
-                } catch (error) {
-                    setLoading(false);
-                    // a duplicated number or name answers 409 with its own message
-                    MySwal.fire({
-                        icon: 'error',
-                        title: 'Oops...',
-                        text: apiErrorMessage(error, 'Hubo un error al actualizar el módulo. Intente de nuevo.')
-                    });
-                    loadSingleModule(moduleId!);
-                }
-            }
-        })
+        if (!(await confirmSave())) return;
+        setLoading(true);
+        try {
+            if (!module) return;
+            await updateModule(module._id, data)
+            setLoading(false);
+            alertSuccess('¡Módulo actualizado con éxito!');
+        } catch (error) {
+            setLoading(false);
+            // a duplicated number or name answers 409 with its own message
+            alertApiError(error, 'Hubo un error al actualizar el módulo. Intente de nuevo.');
+            loadSingleModule(moduleId!);
+        }
     };
 
     // shows the validation error of the inputs

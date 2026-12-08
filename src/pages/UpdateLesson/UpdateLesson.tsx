@@ -6,12 +6,10 @@ import { requiredString } from '../../utils/validation';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useParams } from 'react-router';
 import { getLessonById, updateLesson, getModules } from '../../api/apiCallsAdmin';
-import { apiErrorMessage } from '../../api/errors';
+import { alertSuccess, alertApiError, confirmSave } from '../../utils/alerts';
 import LayoutAdmin from '../LayoutAdmin/LayoutAdmin';
 import Spinner from '../../components/Spinner/Spinner';
 import UpdateIcon from '../../components/UpdateIcon/UpdateIcon';
-import Swal from 'sweetalert2';
-import withReactContent from 'sweetalert2-react-content';
 
 const UpdateLesson = () => {
 
@@ -22,8 +20,6 @@ const UpdateLesson = () => {
 
     // get param moduleId for url
     const { lessonId } = useParams();
-
-    const MySwal = withReactContent(Swal)
 
     // zod schema to validate inputs
     const schema = z.object({
@@ -38,29 +34,18 @@ const UpdateLesson = () => {
     type FormValues = z.output<typeof schema>;
 
     // submit method
-    const clickSubmit = (data: FormValues) => {
-        MySwal.fire({
-            title: <p>¿Quieres guardar los cambios?</p>,
-            showCancelButton: true,
-            confirmButtonText: `Guardar cambios`,
-        }).then(async (result) => {
-            if (result.isConfirmed) {
-                setLoading(true);
-                try {
-                    if (!lesson) return;
-                    await updateLesson(lesson._id, data);
-                    setLoading(false);
-                    MySwal.fire('¡La lección se actualizó correctamente!', '', 'success');
-                } catch (error) {
-                    setLoading(false);
-                    MySwal.fire({
-                        icon: 'error',
-                        title: 'Oops...',
-                        text: apiErrorMessage(error, 'Hubo un error al actualizar los datos. Intente de nuevo.')
-                    })
-                }
-            }
-        })
+    const clickSubmit = async (data: FormValues) => {
+        if (!(await confirmSave())) return;
+        setLoading(true);
+        try {
+            if (!lesson) return;
+            await updateLesson(lesson._id, data);
+            setLoading(false);
+            alertSuccess('¡La lección se actualizó correctamente!');
+        } catch (error) {
+            setLoading(false);
+            alertApiError(error, 'Hubo un error al actualizar los datos. Intente de nuevo.');
+        }
     }
 
     const allModules = async () => {
@@ -68,11 +53,7 @@ const UpdateLesson = () => {
             const res = await getModules();
             setModules(res);
         } catch (error) {
-            MySwal.fire({
-                icon: 'error',
-                title: 'Oops...',
-                text: apiErrorMessage(error, 'Hubo un error al cargar los módulos. Intente de nuevo.')
-            })
+            alertApiError(error, 'Hubo un error al cargar los módulos. Intente de nuevo.');
         }
     }
 
@@ -82,11 +63,7 @@ const UpdateLesson = () => {
             setLesson(res);
             setSingleModule(res.module);
         } catch (error) {
-            MySwal.fire({
-                icon: 'error',
-                title: 'Oops...',
-                text: apiErrorMessage(error, 'No se cargaron los datos. Intente de nuevo.')
-            })
+            alertApiError(error, 'No se cargaron los datos. Intente de nuevo.');
         }
     }
 

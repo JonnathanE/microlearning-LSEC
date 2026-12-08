@@ -5,17 +5,13 @@ import { requiredString, positiveInteger } from '../../utils/validation';
 import { zodResolver } from '@hookform/resolvers/zod';
 // import { NavLink } from 'react-router';
 import { addModule } from '../../api/apiCallsAdmin';
-import { apiErrorMessage } from '../../api/errors';
+import { alertSuccess, alertApiError, confirmAction } from '../../utils/alerts';
 import LayoutAdmin from '../LayoutAdmin/LayoutAdmin';
 import Spinner from '../../components/Spinner/Spinner';
-import Swal from 'sweetalert2';
-import withReactContent from 'sweetalert2-react-content';
 
 const AddModule = () => {
 
     const [loading, setLoading] = useState(false);
-
-    const MySwal = withReactContent(Swal)
 
     // zod schema to validate inputs
     const schema = z.object({
@@ -30,30 +26,19 @@ const AddModule = () => {
     type FormValues = z.output<typeof schema>;
 
     // submit method
-    const clickSubmit = (data: FormValues) => {
+    const clickSubmit = async (data: FormValues) => {
         setLoading(false);
-        MySwal.fire({
-            title: <p>¿Quieres Crear el nuevo módulo?</p>,
-            showCancelButton: true,
-            confirmButtonText: `Crear`,
-        }).then(async (result) => {
-            if (result.isConfirmed) {
-                setLoading(true);
-                try {
-                    await addModule(data);
-                    setLoading(false);
-                    MySwal.fire('¡Módulo creado con éxito!', '', 'success');
-                } catch (error) {
-                    setLoading(false);
-                    // a duplicated number or name answers 409 with its own message
-                    MySwal.fire({
-                        icon: 'error',
-                        title: 'Oops...',
-                        text: apiErrorMessage(error, 'Hubo un error al crear el módulo. Intente de nuevo.')
-                    })
-                }
-            }
-        })
+        if (!(await confirmAction({ title: '¿Quieres Crear el nuevo módulo?', confirmButtonText: 'Crear' }))) return;
+        setLoading(true);
+        try {
+            await addModule(data);
+            setLoading(false);
+            alertSuccess('¡Módulo creado con éxito!');
+        } catch (error) {
+            setLoading(false);
+            // a duplicated number or name answers 409 with its own message
+            alertApiError(error, 'Hubo un error al crear el módulo. Intente de nuevo.');
+        }
     };
 
     // shows the validation error of the inputs

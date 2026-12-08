@@ -3,11 +3,11 @@ import { NavLink, useParams, Navigate } from 'react-router';
 import { useQuery, keepPreviousData } from '@tanstack/react-query';
 import { getAllLearnContent, addCompleteLearn } from '../../api/apiCallsUser';
 import { apiErrorMessage, errorStatus } from '../../api/errors';
+import { alertError } from '../../utils/alerts';
 import Alert from '../../components/Alert/Alert';
 import Backdrops from '../../components/Backdrops/BackdropTW';
 import { FaAngleRight, FaAngleLeft, FaGraduationCap } from "react-icons/fa";
 import { AiOutlineClose } from "react-icons/ai";
-import Swal from 'sweetalert2';
 
 import ProgressBar from '../../components/ProgressBar/ProgressBar';
 const ShowImage = lazy(() => import('../../components/ShowImage/ShowImage'));
@@ -47,11 +47,7 @@ const LearningCapsule = () => {
         } catch (error) {
             // an expired session (401) is handled by the API client
             if (errorStatus(error) !== 401) {
-                Swal.fire({
-                    icon: 'error',
-                    title: 'No se pudo guardar el progreso',
-                    text: apiErrorMessage(error)
-                });
+                alertError(apiErrorMessage(error), 'No se pudo guardar el progreso');
             }
         }
     }
@@ -103,8 +99,6 @@ const LearningCapsule = () => {
             </div>
         </Alert>
     )
-
-
 
     return (
         <div id='works' className='w-screen h-screen relative flex flex-col overflow-x-hidden font-sans text-gray-900 dark:bg-gray-800 dark:text-white'>
@@ -172,6 +166,5 @@ const LearningCapsule = () => {
         </div>
     )
 }
-
 
 export default LearningCapsule;

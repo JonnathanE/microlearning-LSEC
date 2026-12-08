@@ -7,18 +7,14 @@ import { imageFile, IMAGE_ACCEPT, MAX_ICON_SIZE } from '../../utils/imageFile';
 import { zodResolver } from '@hookform/resolvers/zod';
 // import { NavLink } from 'react-router';
 import { addLesson, getModules } from '../../api/apiCallsAdmin';
-import { apiErrorMessage } from '../../api/errors';
+import { alertSuccess, alertApiError } from '../../utils/alerts';
 import LayoutAdmin from '../LayoutAdmin/LayoutAdmin';
 import Spinner from '../../components/Spinner/Spinner';
-import Swal from 'sweetalert2';
-import withReactContent from 'sweetalert2-react-content';
 
 const AddLesson = () => {
 
     const [modules, setModules] = useState<Module[]>([]);
     const [loading, setLoading] = useState(false);
-
-    const MySwal = withReactContent(Swal)
 
     // zod schema to validate inputs
     const schema = z.object({
@@ -43,15 +39,11 @@ const AddLesson = () => {
         try {
             await addLesson(formData);
             setLoading(false);
-            MySwal.fire('¡Lección creado con éxito!', '', 'success');
+            alertSuccess('¡Lección creado con éxito!');
             reset();
         } catch (error) {
             setLoading(false);
-            MySwal.fire({
-                icon: 'error',
-                title: 'Oops...',
-                text: apiErrorMessage(error, 'Hubo un error al crear la lección. Intente de nuevo.')
-            })
+            alertApiError(error, 'Hubo un error al crear la lección. Intente de nuevo.');
         }
     };
 
@@ -60,11 +52,7 @@ const AddLesson = () => {
             const res = await getModules();
             setModules(res);
         } catch (error) {
-            MySwal.fire({
-                icon: 'error',
-                title: 'Oops...',
-                text: apiErrorMessage(error, 'No se cargaron los módulos. Intente de nuevo.')
-            })
+            alertApiError(error, 'No se cargaron los módulos. Intente de nuevo.');
         }
     }
 
