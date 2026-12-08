@@ -1,7 +1,8 @@
 import { useState, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
-import * as yup from 'yup';
-import { yupResolver } from '@hookform/resolvers/yup';
+import { z } from 'zod';
+import { requiredString } from '../../utils/validation';
+import { zodResolver } from '@hookform/resolvers/zod';
 import { useParams } from 'react-router';
 import { updateCard, getLessons, getCardById } from '../../api/apiCallsAdmin';
 import { apiErrorMessage } from '../../api/errors';
@@ -23,17 +24,17 @@ const UpdateCard = () => {
 
     const MySwal = withReactContent(Swal)
 
-    // yup schema to validate inputs
-    const schema = yup.object().shape({
-        question: yup.string().required('Requiere ingresar una pregunta'),
-        lesson: yup.string().ensure().required('Debe de elegir una lección'),
-        correctAnswer: yup.string().ensure().required('Requiere ingresar la respuesta correcta a evaluar'),
-        wrongAnswer: yup.string().ensure().required('Requiere ingresar la respuesta incorrecta a evaluar'),
+    // zod schema to validate inputs
+    const schema = z.object({
+        question: requiredString('Requiere ingresar una pregunta'),
+        lesson: requiredString('Debe de elegir una lección'),
+        correctAnswer: requiredString('Requiere ingresar la respuesta correcta a evaluar'),
+        wrongAnswer: requiredString('Requiere ingresar la respuesta incorrecta a evaluar'),
     });
 
     // initialize the React Hook Form methods
     const { register, handleSubmit, formState: { errors } } = useForm({
-        resolver: yupResolver(schema)
+        resolver: zodResolver(schema)
     });
 
     // submit method

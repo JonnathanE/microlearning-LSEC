@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
-import * as yup from 'yup';
+import { z } from 'zod';
 import { imageFile, IMAGE_ACCEPT } from '../../utils/imageFile';
-import { yupResolver } from '@hookform/resolvers/yup';
+import { zodResolver } from '@hookform/resolvers/zod';
 import { updateCardGif } from '../../api/apiCallsAdmin';
 import { apiErrorMessage } from '../../api/errors';
 import Spinner from '../Spinner/Spinner';
@@ -16,14 +16,14 @@ const UpdateGifCard = ({ content }) => {
 
     const MySwal = withReactContent(Swal)
 
-    // yup schema to validate inputs
-    const schema = yup.object().shape({
+    // zod schema to validate inputs
+    const schema = z.object({
         gif: imageFile('el GIF')
     });
 
     // initialize the React Hook Form methods
     const { register, handleSubmit, reset, formState: { errors } } = useForm({
-        resolver: yupResolver(schema)
+        resolver: zodResolver(schema)
     });
 
     // submit icon method

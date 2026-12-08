@@ -19,7 +19,7 @@ describe('Module', () => {
         cy.visit('/admin/module/create')
         cy.get('input').eq(1).type('Modulo Uno')
         cy.get('input[value="Crear"]').click()
-        cy.contains('number must be a `number` type, but the final value was: `NaN` (cast from the value `""`')
+        cy.contains('Requiere que ingrese un número para el módulo')
     });
 
     it('CP16 create module fails because it does not enter a name in input', () => {

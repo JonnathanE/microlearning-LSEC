@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { useNavigate, useLocation } from 'react-router';
 import { useForm } from 'react-hook-form';
-import * as yup from 'yup';
-import { yupResolver } from '@hookform/resolvers/yup';
+import { z } from 'zod';
+import { requiredString, requiredEmail } from '../../utils/validation';
+import { zodResolver } from '@hookform/resolvers/zod';
 import { loginAdmin } from '../../api/apiCallsAdmin.js';
 import useAuth from '../../auth/useAuth';
 import Loader from '../../components/Loader/Loader';
@@ -21,15 +22,15 @@ const LoginAdmin = () => {
     const location = useLocation();
     const previusObjectUrl = location.state?.from;
 
-    // yup schema to validate inputs
-    const schema = yup.object().shape({
-        email: yup.string().email().required("El correo electrónico es requerido"),
-        password: yup.string().required("La contraseña es un campo requerido"),
+    // zod schema to validate inputs
+    const schema = z.object({
+        email: requiredEmail('El correo electrónico es requerido', 'El correo electrónico debe ser un correo electrónico válido'),
+        password: requiredString('La contraseña es un campo requerido'),
     });
 
     // initialize the React Hook Form methods
     const { register, handleSubmit, formState: { errors } } = useForm({
-        resolver: yupResolver(schema)
+        resolver: zodResolver(schema)
     });
 
     // submit method

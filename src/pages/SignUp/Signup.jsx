@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
-import * as yup from 'yup';
-import { yupResolver } from '@hookform/resolvers/yup';
+import { z } from 'zod';
+import { requiredString, requiredEmail } from '../../utils/validation';
+import { zodResolver } from '@hookform/resolvers/zod';
 import { useNavigate, useLocation, NavLink } from 'react-router';
 import { signupUser } from '../../api/apiCallsUser';
 import { apiErrorMessage } from '../../api/errors';
@@ -36,20 +37,21 @@ const Signup = () => {
     };
     const { View } = useLottie(options);
 
-    // yup schema to validate inputs
-    const schema = yup.object().shape({
-        email: yup.string().email('El correo electrónico debe ser un correo electrónico válido').required('El correo electrónico es un campo obligatorio'),
+    // zod schema to validate inputs
+    const schema = z.object({
+        email: requiredEmail('El correo electrónico es un campo obligatorio', 'El correo electrónico debe ser un correo electrónico válido'),
         // same limits as the API
-        password: yup.string().required('La contraseña es un campo requerido')
+        password: requiredString('La contraseña es un campo requerido')
             .min(8, 'La contraseña debe tener al menos 8 caracteres')
             .max(128, 'La contraseña no puede superar los 128 caracteres'),
-        name: yup.string().trim().required('El nombre es un campo obligatorio')
+        name: z.string({ error: 'El nombre es un campo obligatorio' }).trim()
+            .min(1, 'El nombre es un campo obligatorio')
             .max(32, 'El nombre no puede superar los 32 caracteres')
     });
 
     // initialize the React Hook Form methods
     const { register, handleSubmit, formState: { errors } } = useForm({
-        resolver: yupResolver(schema)
+        resolver: zodResolver(schema)
     });
 
     // submit method

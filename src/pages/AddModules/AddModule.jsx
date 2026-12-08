@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
-import * as yup from 'yup';
-import { yupResolver } from '@hookform/resolvers/yup';
+import { z } from 'zod';
+import { requiredString, positiveInteger } from '../../utils/validation';
+import { zodResolver } from '@hookform/resolvers/zod';
 // import { NavLink } from 'react-router';
 import { addModule } from '../../api/apiCallsAdmin';
 import { apiErrorMessage } from '../../api/errors';
@@ -16,15 +17,15 @@ const AddModule = () => {
 
     const MySwal = withReactContent(Swal)
 
-    // yup schema to validate inputs
-    const schema = yup.object().shape({
-        number: yup.number().positive().integer().required('Requiere que ingrese un número para el módulo'),
-        name: yup.string().required('Requiere que ingrese un nombre para el módulo'),
+    // zod schema to validate inputs
+    const schema = z.object({
+        number: positiveInteger('Requiere que ingrese un número para el módulo'),
+        name: requiredString('Requiere que ingrese un nombre para el módulo'),
     });
 
     // initialize the React Hook Form methods
     const { register, handleSubmit, formState: { errors } } = useForm({
-        resolver: yupResolver(schema)
+        resolver: zodResolver(schema)
     });
 
     // submit method

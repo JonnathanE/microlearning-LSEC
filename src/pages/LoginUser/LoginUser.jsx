@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
-import * as yup from 'yup';
-import { yupResolver } from '@hookform/resolvers/yup';
+import { z } from 'zod';
+import { requiredString, requiredEmail } from '../../utils/validation';
+import { zodResolver } from '@hookform/resolvers/zod';
 import { useNavigate, useLocation, NavLink } from 'react-router';
 import useAuth from '../../auth/useAuth';
 import { loginUser } from '../../api/apiCallsUser';
@@ -34,15 +35,15 @@ const LoginUser = () => {
     };
     const { View } = useLottie(options);
 
-    // yup schema to validate inputs
-    const schema = yup.object().shape({
-        email: yup.string().email('El correo electrónico debe ser un correo electrónico válido').required('El correo electrónico es un campo obligatorio'),
-        password: yup.string().required('La contraseña es un campo requerido'),
+    // zod schema to validate inputs
+    const schema = z.object({
+        email: requiredEmail('El correo electrónico es un campo obligatorio', 'El correo electrónico debe ser un correo electrónico válido'),
+        password: requiredString('La contraseña es un campo requerido'),
     });
 
     // initialize the React Hook Form methods
     const { register, handleSubmit, formState: { errors } } = useForm({
-        resolver: yupResolver(schema)
+        resolver: zodResolver(schema)
     });
 
     // submit method

@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
-import * as yup from 'yup';
+import { z } from 'zod';
 import { imageFile, IMAGE_ACCEPT, MAX_ICON_SIZE } from '../../utils/imageFile';
-import { yupResolver } from '@hookform/resolvers/yup';
+import { zodResolver } from '@hookform/resolvers/zod';
 import { updateLessonIcon } from '../../api/apiCallsAdmin';
 import { apiErrorMessage } from '../../api/errors';
 import ShowImage from '../ShowImage/ShowImage';
@@ -17,14 +17,14 @@ const UpdateIcon = ({ lesson, onUpdated }) => {
 
     const MySwal = withReactContent(Swal)
 
-    // yup schema to validate inputs
-    const schema = yup.object().shape({
+    // zod schema to validate inputs
+    const schema = z.object({
         icon: imageFile('el ícono', MAX_ICON_SIZE)
     });
 
     // initialize the React Hook Form methods
     const { register, handleSubmit, reset, formState: { errors } } = useForm({
-        resolver: yupResolver(schema)
+        resolver: zodResolver(schema)
     });
 
     // submit icon method

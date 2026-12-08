@@ -1,8 +1,9 @@
 import { useState, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
-import * as yup from 'yup';
+import { z } from 'zod';
+import { requiredString } from '../../utils/validation';
 import { imageFile, IMAGE_ACCEPT } from '../../utils/imageFile';
-import { yupResolver } from '@hookform/resolvers/yup';
+import { zodResolver } from '@hookform/resolvers/zod';
 // import { NavLink } from 'react-router';
 import { getLessons, addCard } from '../../api/apiCallsAdmin';
 import { apiErrorMessage } from '../../api/errors';
@@ -19,18 +20,18 @@ const AddCard = () => {
 
     const MySwal = withReactContent(Swal)
 
-    // yup schema to validate inputs
-    const schema = yup.object().shape({
-        question: yup.string().required('Necesita ingrear una pregunta de la tarjeta'),
-        lesson: yup.string().ensure().required('Debe de elegir la lección a la que pertenece'),
-        correctAnswer: yup.string().ensure().required('Debe de ingresar la respuesta correcta a evaluar'),
-        wrongAnswer: yup.string().ensure().required('Debe de ingresar una respuesta incorrecta o alterantiva'),
+    // zod schema to validate inputs
+    const schema = z.object({
+        question: requiredString('Necesita ingrear una pregunta de la tarjeta'),
+        lesson: requiredString('Debe de elegir la lección a la que pertenece'),
+        correctAnswer: requiredString('Debe de ingresar la respuesta correcta a evaluar'),
+        wrongAnswer: requiredString('Debe de ingresar una respuesta incorrecta o alterantiva'),
         gif: imageFile('el GIF')
     });
 
     // initialize the React Hook Form methods
     const { register, handleSubmit, reset, formState: { errors } } = useForm({
-        resolver: yupResolver(schema)
+        resolver: zodResolver(schema)
     });
 
     // submit method

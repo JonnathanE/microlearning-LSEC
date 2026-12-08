@@ -7,7 +7,7 @@ Web application to teach Ecuadorian Sign Language (LSEC) through microlearning. 
 
 ## Current state (update as phases complete)
 
-- Phases 0–4 done; phase 5 in progress (`twin.macro` and MUI removed, Tailwind 4). JavaScript, React 19, Vite 8, pnpm, Node 26, React Router 8 (declarative mode), TanStack Query 5, Tailwind 4 (`@tailwindcss/vite`), Vitest + Testing Library, Cypress 16. Works against API `v3.0.0`.
+- Phases 0–4 done; phase 5 in progress: done up to zod; the remaining libraries are next. JavaScript, React 19, Vite 8, pnpm, Node 26, React Router 8 (declarative mode), TanStack Query 5, Tailwind 4 (`@tailwindcss/vite`), react-hook-form + zod 4, Vitest + Testing Library, Cypress 16. Works against API `v3.0.0`.
 - Target: Node 26, pnpm, Vite, Docker, React 19, TanStack Query, Tailwind 4 without MUI or twin.macro, zod, Vitest, Biome, TypeScript (strict).
 - Phase order: 0 baseline → 1 pnpm + cleanup → 2 Vite + Vitest → 3 Docker → 4 API 3.0 → 5 libraries → 6 TypeScript → 7 quality + release. Do not jump ahead.
 - Out of scope: refresh token, cookies, API versioning and gamification, which belong to `docs/PLAN-EVOLUCION.md` in the API repo.
@@ -55,7 +55,7 @@ src/index.jsx      entry point (loaded from /index.html): QueryClient, AuthProvi
 src/routes/        Routes.jsx and guards (Private/Public + Student/Admin) that wrap the page element
 src/auth/          session.js (only module that touches localStorage 'user'/'auth'), AuthProvider, useAuth
 src/api/           requestMethods (apiClient + interceptors), errors (apiErrorMessage), apiCallsUser, apiCallsAdmin
-src/utils/         imageFile (yup rule with the API upload limits), shuffle
+src/utils/         validation (zod helpers for required fields), imageFile (zod rule with the API upload limits), shuffle
 src/pages/         one folder per screen, with its test
 src/components/    shared components, with their tests
 src/hook/          useDarkMode
@@ -70,7 +70,7 @@ Domain: `Module` → has `Lesson`s → each lesson has `Microlearning`s (learnin
 - **User-facing text in Spanish**; code comments and identifiers in English.
 - API errors have the form `{ error, code, details? }`: show them with `apiErrorMessage(error, fallback)` from `src/api/errors.js` rather than hardcoding messages.
 - Pages do not handle 401: the `apiClient` interceptor ends the session and the route guards redirect.
-- File inputs use `imageFile(...)` and `IMAGE_ACCEPT` from `src/utils/imageFile.js`.
+- Forms validate with zod and `zodResolver`. Use the helpers in `src/utils/validation.js` for required fields, and `imageFile(...)` with `IMAGE_ACCEPT` from `src/utils/imageFile.js` for file inputs.
 - All API calls go through `src/api/`; pages do not call axios directly.
 - Match the style of the surrounding file (4-space indentation).
 

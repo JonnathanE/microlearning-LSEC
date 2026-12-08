@@ -1,8 +1,9 @@
 import { useState, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
-import * as yup from 'yup';
+import { z } from 'zod';
+import { requiredString } from '../../utils/validation';
 import { imageFile, IMAGE_ACCEPT } from '../../utils/imageFile';
-import { yupResolver } from '@hookform/resolvers/yup';
+import { zodResolver } from '@hookform/resolvers/zod';
 // import { NavLink } from 'react-router';
 import { addMicrolearning, getLessons } from '../../api/apiCallsAdmin';
 import { apiErrorMessage } from '../../api/errors';
@@ -18,17 +19,17 @@ const AddMicrolearning = () => {
 
     const MySwal = withReactContent(Swal)
 
-    // yup schema to validate inputs
-    const schema = yup.object().shape({
-        title: yup.string().required('El nombre de la lección es requerido'),
-        lesson: yup.string().ensure().required('Debe de elegir un módulo'),
+    // zod schema to validate inputs
+    const schema = z.object({
+        title: requiredString('El nombre de la lección es requerido'),
+        lesson: requiredString('Debe de elegir un módulo'),
         image: imageFile('la imagen'),
         gif: imageFile('el GIF')
     });
 
     // initialize the React Hook Form methods
     const { register, handleSubmit, reset, formState: { errors } } = useForm({
-        resolver: yupResolver(schema)
+        resolver: zodResolver(schema)
     });
 
     // submit method
