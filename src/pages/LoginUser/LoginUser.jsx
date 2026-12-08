@@ -73,7 +73,7 @@ const LoginUser = () => {
                     <div className='flex justify-center items-center pl-6'>
                         <img src={emailIcon} alt='correo icono' className='w-6 h-6 pointer-events-none' />
                     </div>
-                    <input type="email" {...register('email')} className='px-4 py-4.5 w-full focus:outline-none font-light border-0 focus:ring-0 dark:bg-gray-800' aria-label='email' />
+                    <input type="email" {...register('email')} className='px-4 py-4.5 w-full focus:outline-hidden font-light border-0 focus:ring-0 dark:bg-gray-800' aria-label='email' />
                 </div>
                 {errors.email && errorValidator(errors.email.message)}
             </div>
@@ -83,13 +83,13 @@ const LoginUser = () => {
                     <div className='flex justify-center items-center pl-6'>
                         <img src={lockIcon} alt='contraseña icono' className='w-6 h-6 pointer-events-none' />
                     </div>
-                    <input type="password" {...register('password')} className='px-4 py-4.5 w-full focus:outline-none font-light border-0 focus:ring-0 dark:bg-gray-800' aria-label='password' />
+                    <input type="password" {...register('password')} className='px-4 py-4.5 w-full focus:outline-hidden font-light border-0 focus:ring-0 dark:bg-gray-800' aria-label='password' />
                 </div>
                 {errors.password && errorValidator(errors.password.message)}
             </div>
 
             <div className='pt-8'>
-                <input type='submit' className="py-4 px-8 w-full text-white bg-bookmark-cyan-500 rounded-lg shadow-lg hover:bg-bookmark-cyan-400 focus:ring-4 focus:ring-cyan-100 focus:outline-none" value='Iniciar sesión' aria-label='iniciar sesion' data-testid='form-login-button' />
+                <input type='submit' className="py-4 px-8 w-full text-white bg-bookmark-cyan-500 rounded-lg shadow-lg hover:bg-bookmark-cyan-400 focus:ring-4 focus:ring-cyan-100 focus:outline-hidden" value='Iniciar sesión' aria-label='iniciar sesion' data-testid='form-login-button' />
             </div>
         </form>
     )

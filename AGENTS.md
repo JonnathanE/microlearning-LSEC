@@ -7,7 +7,7 @@ Web application to teach Ecuadorian Sign Language (LSEC) through microlearning. 
 
 ## Current state (update as phases complete)
 
-- Phases 0–4 done; phase 5 in progress (`twin.macro` removed). JavaScript, React 17, Vite 8, pnpm, Node 26, React Router 5, React Query 3, Tailwind 3, Vitest + Testing Library, Cypress 16. Works against API `v3.0.0`.
+- Phases 0–4 done; phase 5 in progress (`twin.macro` removed, Tailwind 4). JavaScript, React 17, Vite 8, pnpm, Node 26, React Router 5, React Query 3, Tailwind 4 (`@tailwindcss/vite`), Vitest + Testing Library, Cypress 16. Works against API `v3.0.0`.
 - Target: Node 26, pnpm, Vite, Docker, React 19, TanStack Query, Tailwind 4 without MUI or twin.macro, zod, Vitest, Biome, TypeScript (strict).
 - Phase order: 0 baseline → 1 pnpm + cleanup → 2 Vite + Vitest → 3 Docker → 4 API 3.0 → 5 libraries → 6 TypeScript → 7 quality + release. Do not jump ahead.
 - Out of scope: refresh token, cookies, API versioning and gamification, which belong to `docs/PLAN-EVOLUCION.md` in the API repo.
@@ -86,7 +86,9 @@ Domain: `Module` → has `Lesson`s → each lesson has `Microlearning`s (learnin
 
 - `VITE_API_URL` is embedded at build time: the production image needs `--build-arg VITE_API_URL=...` and a rebuild to change it.
 - Files with JSX must use the `.jsx` extension; Vite does not parse JSX in `.js`.
-- The package is ESM (`"type": "module"`), so CommonJS config files use `.cjs` (`tailwind.config.cjs`, `postcss.config.cjs`, `cypress/plugins/index.cjs`).
+- The package is ESM (`"type": "module"`): a CommonJS config file must use `.cjs`.
+- Tailwind 4 is configured in CSS (`src/index.css`: `@theme`, `@plugin`, the `dark` variant by class); there is no `tailwind.config` or PostCSS config.
+- Plain CSS outside a layer beats every Tailwind utility in Tailwind 4. Put global or component CSS inside `@layer base` or `@layer components` (see `notFoundPage.css` and the loaders).
 - Styles are plain Tailwind classes in `className`. Variants that depend on props go in a class map or a small function that returns the class string (see `Alert.jsx`, `Practice.jsx`). Keep conflicting utilities (two backgrounds, two text colors) in separate branches of the condition rather than in the same string, because the order in the CSS decides which one wins, not the order in `className`.
 - The `auth` flag in `localStorage` only controls what the UI shows; the API is what enforces permissions.
 - `chart.js` is not imported directly, but `react-chartjs-2` requires it.

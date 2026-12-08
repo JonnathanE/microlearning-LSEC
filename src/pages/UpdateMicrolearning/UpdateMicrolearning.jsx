@@ -141,7 +141,7 @@ const UpdateMicrolearning = () => {
                         <UpdateImage content={microlearning} />
                         <UpdateGif content={microlearning} />
                     </div>
-                    <div className='flex-[1] border p-2'>
+                    <div className='flex-1 border p-2'>
                         {lessonForm()}
                     </div>
                 </div>

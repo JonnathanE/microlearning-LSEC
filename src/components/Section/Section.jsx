@@ -47,7 +47,7 @@ const Section = ({ moduleId, completeLesson }) => {
                                     className="w-[55px] h-[55px] object-cover"
                                 />
                             </div>
-                            <p className='break-words font-bold text-center dark:text-white'>{lesson.name}</p>
+                            <p className='wrap-break-word font-bold text-center dark:text-white'>{lesson.name}</p>
                         </div>
                         <button
                             className='px-2 py-1 rounded-2xl text-white font-bold bg-bookmark-cyan-500 hover:bg-bookmark-cyan-400'

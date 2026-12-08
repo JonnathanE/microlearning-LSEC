@@ -80,7 +80,7 @@ const Signup = () => {
                     <div className='flex justify-center items-center pl-6'>
                         <AiOutlineUser className='w-6 h-6 pointer-events-none text-gray-500' />
                     </div>
-                    <input type="text" {...register('name')} className='px-4 py-4.5 w-full focus:outline-none font-light border-0 focus:ring-0 dark:bg-gray-800' data-testid='name' />
+                    <input type="text" {...register('name')} className='px-4 py-4.5 w-full focus:outline-hidden font-light border-0 focus:ring-0 dark:bg-gray-800' data-testid='name' />
                 </div>
                 {errors.name && errorValidator(errors.name.message)}
             </div>
@@ -90,7 +90,7 @@ const Signup = () => {
                     <div className='flex justify-center items-center pl-6'>
                         <img src={emailIcon} alt='correo icono' className='w-6 h-6 pointer-events-none' />
                     </div>
-                    <input type="email" {...register('email')} className='px-4 py-4.5 w-full focus:outline-none font-light border-0 focus:ring-0 dark:bg-gray-800' data-testid='email' />
+                    <input type="email" {...register('email')} className='px-4 py-4.5 w-full focus:outline-hidden font-light border-0 focus:ring-0 dark:bg-gray-800' data-testid='email' />
                 </div>
                 {errors.email && errorValidator(errors.email.message)}
             </div>
@@ -100,12 +100,12 @@ const Signup = () => {
                     <div className='flex justify-center items-center pl-6'>
                         <img src={lockIcon} alt='contraseña icono' className='w-6 h-6 pointer-events-none' />
                     </div>
-                    <input type="password" {...register('password')} className='px-4 py-4.5 w-full focus:outline-none font-light border-0 focus:ring-0 dark:bg-gray-800' data-testid='password' />
+                    <input type="password" {...register('password')} className='px-4 py-4.5 w-full focus:outline-hidden font-light border-0 focus:ring-0 dark:bg-gray-800' data-testid='password' />
                 </div>
                 {errors.password && errorValidator(errors.password.message)}
             </div>
             <div className='pt-8'>
-                <input type='submit' className="py-4 px-8 w-full text-white bg-bookmark-cyan-500 rounded-lg shadow-lg hover:bg-bookmark-cyan-400 focus:ring-4 focus:ring-cyan-100 focus:outline-none" value='Regístrate' data-testid='btnSubmit' />
+                <input type='submit' className="py-4 px-8 w-full text-white bg-bookmark-cyan-500 rounded-lg shadow-lg hover:bg-bookmark-cyan-400 focus:ring-4 focus:ring-cyan-100 focus:outline-hidden" value='Regístrate' data-testid='btnSubmit' />
             </div>
         </form>
     )

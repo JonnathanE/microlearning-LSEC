@@ -14,7 +14,7 @@ const SEVERITY_STYLES = {
 const Alert = ({ severity = 'info', children }) => {
     return (
         <div className={`flex p-4 mb-4 text-sm rounded-lg ${SEVERITY_STYLES[severity] ?? ''}`}>
-            <IconContext.Provider value={{ className: "inline flex-shrink-0 mr-3 w-5 h-5" }}>
+            <IconContext.Provider value={{ className: "inline shrink-0 mr-3 w-5 h-5" }}>
                 {severity === 'info' && <MdInfoOutline />}
                 {severity === 'error' && <MdErrorOutline />}
                 {severity === 'success' && <IoMdCheckmarkCircleOutline />}

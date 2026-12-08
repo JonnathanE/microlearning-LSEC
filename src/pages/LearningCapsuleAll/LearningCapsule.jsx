@@ -117,12 +117,12 @@ const LearningCapsule = () => {
 
 
     return (
-        <div id='works' className='w-[100vw] h-screen relative flex flex-col overflow-x-hidden font-sans text-gray-900 dark:bg-gray-800 dark:text-white'>
+        <div id='works' className='w-screen h-screen relative flex flex-col overflow-x-hidden font-sans text-gray-900 dark:bg-gray-800 dark:text-white'>
 
             {redirectUser()}
             {isFetching && <Backdrops />}
 
-            <div className='w-screen py-3 px-6 mx-auto max-w-screen-xl sm:px-8 md:px-12 lg:px-16 xl:px-24 '>
+            <div className='w-screen py-3 px-6 mx-auto max-w-(--breakpoint-xl) sm:px-8 md:px-12 lg:px-16 xl:px-24 '>
                 {data?.length === 0 && showMessageNoContent()}
                 {error && showError()}
                 {progress()}
@@ -134,12 +134,12 @@ const LearningCapsule = () => {
                     {data?.length > 0 &&
                         <>
                             {data.map((d, i) => (
-                                <div key={i} className='w-[100vw] flex items-center justify-center'>
-                                    <div id='item' className='w-[100vw] h-full flex flex-col items-center'>
+                                <div key={i} className='w-screen flex items-center justify-center'>
+                                    <div id='item' className='w-screen h-full flex flex-col items-center'>
                                         <h2 className='text-center font-bold text-3xl'>
                                             {d.title}
                                         </h2>
-                                        <div className='w-full flex flex-col sm:flex-row items-center justify-center sm:justify-around gap-2  sm:gap-8 py-3 px-6 mx-auto max-w-screen-xl sm:px-8 md:px-12 lg:px-16 xl:px-24'>
+                                        <div className='w-full flex flex-col sm:flex-row items-center justify-center sm:justify-around gap-2  sm:gap-8 py-3 px-6 mx-auto max-w-(--breakpoint-xl) sm:px-8 md:px-12 lg:px-16 xl:px-24'>
                                             <Suspense fallback={<div>Loading...</div>}>
                                                 <ShowImage styles='w-32 h-32 sm:w-72 sm:h-72 rounded-lg' name={d.title} url={d.image_url?.url} alternative="Cargando Imagen ..." />
                                             </Suspense>

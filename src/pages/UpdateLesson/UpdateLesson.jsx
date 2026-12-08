@@ -138,7 +138,7 @@ const UpdateLesson = () => {
                     <div className='flex-1 border p-2'>
                         {<UpdateIcon lesson={lesson} onUpdated={() => loadSingleLesson(lessonId)} />}
                     </div>
-                    <div className='flex-[1] border p-2'>
+                    <div className='flex-1 border p-2'>
                         {lessonForm()}
                     </div>
                 </div>

@@ -1,3 +1,5 @@
+/* In a layer so that Tailwind's utilities win over these rules, as in Tailwind 3 */
+@layer components {
 .loader {
     animation: rotate 1s infinite;
     height   : 50px;
@@ -76,4 +78,5 @@
         box-shadow: 30px 0 0 #fff;
         margin-top: 0;
     }
+}
 }

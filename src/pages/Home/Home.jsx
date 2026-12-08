@@ -50,7 +50,7 @@ const Home = () => {
             {isFetching && <Backdrops />}
             {error && showError()}
 
-            <div className='flex flex-wrap-reverse gap-y-24 justify-between py-12 px-6 mx-auto max-w-screen-xl sm:px-8 md:px-12 lg:px-16 xl:px-24'>
+            <div className='flex flex-wrap-reverse gap-y-24 justify-between py-12 px-6 mx-auto max-w-(--breakpoint-xl) sm:px-8 md:px-12 lg:px-16 xl:px-24'>
 
                 <div className='relative z-10 w-full md:w-3/4'>
 

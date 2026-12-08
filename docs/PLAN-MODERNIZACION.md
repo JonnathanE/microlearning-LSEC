@@ -223,7 +223,7 @@ Una librería por commit, con tests y Cypress en verde entre cada una. Las versi
 Orden sugerido: quitar `twin.macro` → Tailwind 4 → quitar MUI → React 19 → React Router → TanStack Query → zod → el resto.
 
 - [x] Quitar `twin.macro`, `babel-plugin-macros`, `@rolldown/plugin-babel` y `@babel/core`. Vite ya no pasa `src/` por Babel.
-- [ ] Tailwind 4.
+- [x] Tailwind 4, con `@tailwindcss/vite` y la configuración en `src/index.css`.
 - [ ] Quitar MUI y `@emotion/*`.
 - [ ] React 19.
 - [ ] React Router.
@@ -232,6 +232,15 @@ Orden sugerido: quitar `twin.macro` → Tailwind 4 → quitar MUI → React 19 �
 - [ ] El resto (`react-hook-form`, `chart.js`, `axios`, `sweetalert2`, `react-icons`, `lottie-react`, Testing Library).
 
 **`twin.macro`:** los 77 componentes `tw.tag` se reemplazaron por el elemento con su `className`, y los 14 `styled` con props por mapas de clases o funciones que devuelven la clase. Se comparó el estilo computado de todos los elementos en 22 rutas (escritorio y móvil, claro y oscuro) contra `develop`: es idéntico salvo dos cambios. `shadow-md` en `ShowMicrolearning` ahora usa los valores del Tailwind del proyecto y no los del Tailwind interno de twin, y el menú móvil ahora tiene el fondo `bg-white/70` que pretendía (la clase tenía una errata, `bg-withe/70`).
+
+**Tailwind 4:** se usó `@tailwindcss/upgrade` (renombra clases como `shadow-sm` → `shadow-xs` y `flex-shrink-0` → `shrink-0`, y pasa `tailwind.config.cjs` a `@theme`) y se cambió PostCSS por `@tailwindcss/vite`. Ajustes a mano, comprobados con la misma comparación de estilos contra el commit anterior:
+
+- El CSS sin capa le gana a cualquier utilidad en Tailwind 4. El reset `*` de `index.css` se quitó (preflight ya lo hace) y `notFoundPage.css` y los loaders pasaron a `@layer base` y `@layer components`. Las reglas globales de `notFoundPage.css` siguen aplicando a toda la app, como antes.
+- De `notFoundPage.css` se quitaron los márgenes de `body` y `h2`: en Tailwind 3 el preflight siempre los anulaba, y en Tailwind 4 empezarían a aplicarse.
+- El preflight de Tailwind 4 quita el estilo del botón de `input[type=file]` y pone `cursor: default` en los botones: se restauraron los dos en `index.css`.
+- `ring-opacity-5` → `ring-black/5`.
+
+Diferencias que quedan: la paleta de Tailwind 4 está en `oklch` y cambia los colores de forma casi imperceptible, el botón de archivo mide 2 px menos, y los `select` (que tenían `type='text'` por error) ahora reservan el espacio de la flecha, porque el plugin de formularios usa `:where()`.
 
 ## Fase 6 — TypeScript
 

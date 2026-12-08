@@ -73,7 +73,7 @@ const Progress = () => {
 
             <Navbar activeMenu="Progress" />
 
-            <div className='flex flex-wrap-reverse gap-y-24 justify-between py-12 px-6 mx-auto max-w-screen-xl sm:px-8 md:px-12 lg:px-16 xl:px-24 dark:text-white'>
+            <div className='flex flex-wrap-reverse gap-y-24 justify-between py-12 px-6 mx-auto max-w-(--breakpoint-xl) sm:px-8 md:px-12 lg:px-16 xl:px-24 dark:text-white'>
 
                 <div className='w-full flex flex-col gap-9'>
 

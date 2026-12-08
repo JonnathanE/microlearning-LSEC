@@ -15,7 +15,7 @@ const LandingPage = () => {
     <div className="w-full min-h-screen font-sans text-gray-900 dark:bg-gray-800">
       <Navbar activeMenu="Home" />
 
-      <div className="flex flex-wrap-reverse gap-y-24 justify-between py-12 px-6 mx-auto max-w-screen-xl sm:px-8 md:px-12 lg:px-16 xl:px-24">
+      <div className="flex flex-wrap-reverse gap-y-24 justify-between py-12 px-6 mx-auto max-w-(--breakpoint-xl) sm:px-8 md:px-12 lg:px-16 xl:px-24">
         <div className="relative z-10 md:w-1/2 w-full">
           <span className="font-medium px-1 text-xl text-bookmark-cyan-500">
             Ahora de aprender algo nuevo

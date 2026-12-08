@@ -62,7 +62,7 @@ const LoginAdmin = () => {
                     <div className='flex justify-center items-center pl-6'>
                         <img src={emailIcon} alt='correo icono' className='w-6 h-6 pointer-events-none' />
                     </div>
-                    <input type="email" {...register('email')} className='px-4 py-4.5 w-full focus:outline-none font-light border-0 focus:ring-0 dark:bg-gray-800' aria-label='email' />
+                    <input type="email" {...register('email')} className='px-4 py-4.5 w-full focus:outline-hidden font-light border-0 focus:ring-0 dark:bg-gray-800' aria-label='email' />
                 </div>
                 {errors.email && errorValidator(errors.email.message)}
             </div>
@@ -72,12 +72,12 @@ const LoginAdmin = () => {
                     <div className='flex justify-center items-center pl-6'>
                         <img src={lockIcon} alt='contraseña icono' className='w-6 h-6 pointer-events-none' />
                     </div>
-                    <input type="password" {...register('password')} className='px-4 py-4.5 w-full focus:outline-none font-light border-0 focus:ring-0 dark:bg-gray-800' aria-label='password' />
+                    <input type="password" {...register('password')} className='px-4 py-4.5 w-full focus:outline-hidden font-light border-0 focus:ring-0 dark:bg-gray-800' aria-label='password' />
                 </div>
                 {errors.password && errorValidator(errors.password.message)}
             </div>
             <div className='pt-8'>
-                <input type='submit' className="py-4 px-8 w-full text-white bg-bookmark-cyan-500 rounded-lg shadow-lg hover:bg-bookmark-cyan-400 focus:ring-4 focus:ring-cyan-100 focus:outline-none" value='Iniciar sesión' aria-label='iniciar sesion' data-testid='form-login-admin-button' />
+                <input type='submit' className="py-4 px-8 w-full text-white bg-bookmark-cyan-500 rounded-lg shadow-lg hover:bg-bookmark-cyan-400 focus:ring-4 focus:ring-cyan-100 focus:outline-hidden" value='Iniciar sesión' aria-label='iniciar sesion' data-testid='form-login-admin-button' />
             </div>
         </form>
     )
@@ -93,7 +93,7 @@ const LoginAdmin = () => {
     return (
         <>
             <div className="w-full min-h-screen font-sans text-gray-900 dark:bg-gray-800">
-                <div className='flex flex-col items-center py-5 px-6 mx-auto max-w-screen-xl sm:px-8 md:px-12 lg:px-16 xl:px-24'>
+                <div className='flex flex-col items-center py-5 px-6 mx-auto max-w-(--breakpoint-xl) sm:px-8 md:px-12 lg:px-16 xl:px-24'>
                     <h1 className="my-5 font-bold text-xl text-center dark:text-white">Inicio de sesión para administrador</h1>
                     {error && <div className='pt-1'><Alert severity='error'>{error}</Alert></div>}
                     {showLoading()}

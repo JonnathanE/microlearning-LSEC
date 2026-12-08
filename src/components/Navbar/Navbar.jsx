@@ -23,7 +23,7 @@ const Navbar = ({ activeMenu = "Home" }) => {
     const auth = useAuth();
 
     return (
-        <nav className='flex justify-between items-center py-8 px-6 mx-auto max-w-screen-xl md:px-12 lg:px-16 xl:px-24 '>
+        <nav className='flex justify-between items-center py-8 px-6 mx-auto max-w-(--breakpoint-xl) md:px-12 lg:px-16 xl:px-24 '>
             <NavLink exact to='/learn' className='text-3xl md:text-4xl font-bold tracking-wide dark:text-white'>
                 LS<span className='text-bookmark-cyan-500'>EC</span>
             </NavLink>

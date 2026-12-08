@@ -150,7 +150,7 @@ const UpdateCard = () => {
                     <div className='flex-1 flex-col'>
                         <UpdateGifCard content={card} />
                     </div>
-                    <div className='flex-[1] border p-2'>
+                    <div className='flex-1 border p-2'>
                         {cardForm()}
                     </div>
                 </div>

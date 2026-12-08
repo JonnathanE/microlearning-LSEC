@@ -120,7 +120,7 @@ const Practice = () => {
 
     const showFinish = () => (
         <>
-            <div className='w-screen h-full py-3 px-6 mx-auto max-w-screen-xl sm:px-8 md:px-12 lg:px-16 xl:px-24 flex items-center justify-center'>
+            <div className='w-screen h-full py-3 px-6 mx-auto max-w-(--breakpoint-xl) sm:px-8 md:px-12 lg:px-16 xl:px-24 flex items-center justify-center'>
                 <div className='flex flex-col gap-10'>
                     <h2 className='font-bold text-center text-3xl'>Obtuviste <span className='text-bookmark-cyan-500'>{score}</span> de <span className='text-bookmark-cyan-500'>{data.length}</span> respuestas correctas.</h2>
                     <span>Buen trabajo, sigue así</span>
@@ -161,7 +161,7 @@ const Practice = () => {
 
     return (
         <>
-            <div className='w-[100vw] h-screen flex flex-col overflow-x-hidden font-sans text-gray-900 dark:bg-gray-800 dark:text-white'>
+            <div className='w-screen h-screen flex flex-col overflow-x-hidden font-sans text-gray-900 dark:bg-gray-800 dark:text-white'>
 
                 {isFetching && <Backdrops />}
                 {data?.length === 0 && showMessageNoContent()}
@@ -171,7 +171,7 @@ const Practice = () => {
                 {isFinish
                     ? showFinish()
                     : <>
-                        <div className='w-screen py-3 px-6 mx-auto max-w-screen-xl sm:px-8 md:px-12 lg:px-16 xl:px-24 '>
+                        <div className='w-screen py-3 px-6 mx-auto max-w-(--breakpoint-xl) sm:px-8 md:px-12 lg:px-16 xl:px-24 '>
                             {progress()}
                         </div>
                         <div className='relative h-screen'>
@@ -180,12 +180,12 @@ const Practice = () => {
                                 {data?.length > 0 &&
                                     <>
                                         {data.map((d, i) => (
-                                            <div key={i} className='w-[100vw] flex items-center justify-center'>
-                                                <div id='item' className='w-[100vw] h-full flex flex-col items-center'>
+                                            <div key={i} className='w-screen flex items-center justify-center'>
+                                                <div id='item' className='w-screen h-full flex flex-col items-center'>
                                                     <h2 className='text-center font-bold text-3xl'>
                                                         {d.question}
                                                     </h2>
-                                                    <div className='w-full flex flex-col items-center justify-center sm:justify-around gap-2  sm:gap-8 py-3 px-6 mx-auto max-w-screen-xl sm:px-8 md:px-12 lg:px-16 xl:px-24'>
+                                                    <div className='w-full flex flex-col items-center justify-center sm:justify-around gap-2  sm:gap-8 py-3 px-6 mx-auto max-w-(--breakpoint-xl) sm:px-8 md:px-12 lg:px-16 xl:px-24'>
                                                         <Suspense fallback={<div>Loading...</div>}>
                                                             <ShowImage styles='w-60 h-60 sm:w-72 sm:h-72' name={d.title} url={d.gif_url?.url} alternative="Cargando Gif ..." />
                                                         </Suspense>
@@ -193,7 +193,7 @@ const Practice = () => {
 
                                                             {answers[i]?.map(answer => (
                                                                 <label key={answer} className='flex justify-center items-center gap-2 w-full sm:w-72 h-13 px-8 cursor-pointer bg-bookmark-cyan-500 font-medium text-white rounded-xl whitespace-nowrap hover:shadow-primary transition-shadow duration-300'>
-                                                                    <input type="radio" name='answer' value={answer} onChange={onChangeValue} className="w-5 h-5 text-orange-500 bg-white rounded border border-gray-400 focus:outline-none focus:ring-orange-500" />
+                                                                    <input type="radio" name='answer' value={answer} onChange={onChangeValue} className="w-5 h-5 text-orange-500 bg-white rounded-sm border border-gray-400 focus:outline-hidden focus:ring-orange-500" />
                                                                     {answer}
                                                                 </label>
                                                             ))}
