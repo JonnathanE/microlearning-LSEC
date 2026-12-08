@@ -7,19 +7,14 @@ import { imageFile, IMAGE_ACCEPT } from '../../utils/imageFile';
 import { zodResolver } from '@hookform/resolvers/zod';
 // import { NavLink } from 'react-router';
 import { getLessons, addCard } from '../../api/apiCallsAdmin';
-import { apiErrorMessage } from '../../api/errors';
+import { alertSuccess, alertApiError } from '../../utils/alerts';
 import LayoutAdmin from '../LayoutAdmin/LayoutAdmin';
 import Spinner from '../../components/Spinner/Spinner';
-import Swal from 'sweetalert2';
-import withReactContent from 'sweetalert2-react-content';
 
 const AddCard = () => {
 
     const [lessons, setLessons] = useState<Lesson<Module>[]>([]);
     const [loading, setLoading] = useState(false);
-
-
-    const MySwal = withReactContent(Swal)
 
     // zod schema to validate inputs
     const schema = z.object({
@@ -48,15 +43,11 @@ const AddCard = () => {
         try {
             await addCard(formData);
             setLoading(false);
-            MySwal.fire('¡Tarjeta creada con éxito!', '', 'success');
+            alertSuccess('¡Tarjeta creada con éxito!');
             reset();
         } catch (error) {
             setLoading(false);
-            MySwal.fire({
-                icon: 'error',
-                title: 'Oops...',
-                text: apiErrorMessage(error, 'Hubo un error al crear la tarjeta. Intente de nuevo.')
-            })
+            alertApiError(error, 'Hubo un error al crear la tarjeta. Intente de nuevo.');
         }
     };
 
@@ -65,11 +56,7 @@ const AddCard = () => {
             const res = await getLessons();
             setLessons(res);
         } catch (error) {
-            MySwal.fire({
-                icon: 'error',
-                title: 'Oops...',
-                text: apiErrorMessage(error, 'No se cargaron las lecciones. Intente de nuevo.')
-            })
+            alertApiError(error, 'No se cargaron las lecciones. Intente de nuevo.');
         }
     }
 

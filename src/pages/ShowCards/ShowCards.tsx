@@ -1,11 +1,9 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { NavLink } from 'react-router';
 import { getCards, deleteCard } from '../../api/apiCallsAdmin';
-import { apiErrorMessage } from '../../api/errors';
+import { alertApiError, confirmDelete, alertDeleted } from '../../utils/alerts';
 import LayoutAdmin from '../LayoutAdmin/LayoutAdmin';
 import Backdrops from '../../components/Backdrops/Backdrops';
-import Swal from 'sweetalert2';
-import withReactContent from 'sweetalert2-react-content';
 import Alert from '../../components/Alert/Alert';
 
 const ShowCards = () => {
@@ -13,32 +11,15 @@ const ShowCards = () => {
 
     const { data, error, isFetching } = useQuery({ queryKey: ["cards"], queryFn: getCards });
 
-    const MySwal = withReactContent(Swal);
-
-    const btndeleteCard = (cardId: string) => {
-        MySwal.fire({
-            title: '¿Estas seguro?',
-            text: "¡No podrás revertir esto!",
-            icon: 'warning',
-            showCancelButton: true,
-            confirmButtonColor: '#3085d6',
-            cancelButtonColor: '#d33',
-            confirmButtonText: '¡Sí, bórralo!'
-        }).then(async (result) => {
-            if (result.isConfirmed) {
-                try {
-                    await deleteCard(cardId);
-                    queryClient.invalidateQueries({ queryKey: ['cards'] });
-                    Swal.fire('¡Eliminado!', 'Su archivo ha sido eliminado', 'success')
-                } catch (error) {
-                    MySwal.fire({
-                        icon: 'error',
-                        title: 'Oops...',
-                        text: apiErrorMessage(error, 'Hubo un error al eliminar la Carta de conocimiento. Intente de nuevo')
-                    })
-                }
-            }
-        })
+    const btndeleteCard = async (cardId: string) => {
+        if (!(await confirmDelete())) return;
+        try {
+            await deleteCard(cardId);
+            queryClient.invalidateQueries({ queryKey: ['cards'] });
+            alertDeleted();
+        } catch (error) {
+            alertApiError(error, 'Hubo un error al eliminar la Carta de conocimiento. Intente de nuevo');
+        }
     }
 
     return (

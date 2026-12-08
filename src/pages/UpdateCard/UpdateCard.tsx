@@ -6,11 +6,9 @@ import { requiredString } from '../../utils/validation';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useParams } from 'react-router';
 import { updateCard, getLessons, getCardById } from '../../api/apiCallsAdmin';
-import { apiErrorMessage } from '../../api/errors';
+import { alertSuccess, alertApiError, confirmSave } from '../../utils/alerts';
 import Spinner from '../../components/Spinner/Spinner';
 import UpdateGifCard from '../../components/UpdateGifCard/UpdateGifCard';
-import Swal from 'sweetalert2';
-import withReactContent from 'sweetalert2-react-content';
 import LayoutAdmin from '../LayoutAdmin/LayoutAdmin';
 
 const UpdateCard = () => {
@@ -22,8 +20,6 @@ const UpdateCard = () => {
 
     // get param moduleId for url
     const { cardId } = useParams();
-
-    const MySwal = withReactContent(Swal)
 
     // zod schema to validate inputs
     const schema = z.object({
@@ -40,29 +36,18 @@ const UpdateCard = () => {
     type FormValues = z.output<typeof schema>;
 
     // submit method
-    const clickSubmit = (data: FormValues) => {
-        MySwal.fire({
-            title: <p>¿Quieres guardar los cambios?</p>,
-            showCancelButton: true,
-            confirmButtonText: `Guardar cambios`,
-        }).then(async (result) => {
-            if (result.isConfirmed) {
-                setLoading(true);
-                try {
-                    if (!card) return;
-                    await updateCard(card._id, data);
-                    setLoading(false);
-                    MySwal.fire('¡La tarjeta se actualizó correctamente!', '', 'success');
-                } catch (error) {
-                    setLoading(false);
-                    MySwal.fire({
-                        icon: 'error',
-                        title: 'Oops...',
-                        text: apiErrorMessage(error, 'Hubo un error al actualizar los datos. Intente de nuevo.')
-                    })
-                }
-            }
-        })
+    const clickSubmit = async (data: FormValues) => {
+        if (!(await confirmSave())) return;
+        setLoading(true);
+        try {
+            if (!card) return;
+            await updateCard(card._id, data);
+            setLoading(false);
+            alertSuccess('¡La tarjeta se actualizó correctamente!');
+        } catch (error) {
+            setLoading(false);
+            alertApiError(error, 'Hubo un error al actualizar los datos. Intente de nuevo.');
+        }
     }
 
     const allLesons = async () => {
@@ -70,11 +55,7 @@ const UpdateCard = () => {
             const res = await getLessons();
             setLessons(res);
         } catch (error) {
-            MySwal.fire({
-                icon: 'error',
-                title: 'Oops...',
-                text: apiErrorMessage(error, 'Hubo un error al cargar las lecciones. Intente de nuevo.')
-            })
+            alertApiError(error, 'Hubo un error al cargar las lecciones. Intente de nuevo.');
         }
     }
 
@@ -84,11 +65,7 @@ const UpdateCard = () => {
             setCard(res);
             setSingleLeson(res.lesson);
         } catch (error) {
-            MySwal.fire({
-                icon: 'error',
-                title: 'Oops...',
-                text: apiErrorMessage(error, 'Hubo un error al cargar los datos. Intente de nuevo.')
-            })
+            alertApiError(error, 'Hubo un error al cargar los datos. Intente de nuevo.');
         }
     }
 

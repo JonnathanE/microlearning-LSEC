@@ -1,7 +1,7 @@
 import { createContext, useEffect, useState, type ReactNode } from 'react';
-import Swal from 'sweetalert2';
 import type { Session } from '../types/api';
 import { clearSession, getUser, isAdminSession, onSessionEnd, saveAdmin, saveUser } from './session';
+import { alertInfo } from '../utils/alerts';
 
 export interface Auth {
     user: Session | null;
@@ -35,12 +35,7 @@ const AuthProvider = ({ children }: { children: ReactNode }) => {
         setUser(null);
         setAdmin(false);
         if (reason === 'expired') {
-            Swal.fire({
-                title: 'Sesión terminada',
-                icon: 'info',
-                text: 'Su sesión expiró. Inicie sesión de nuevo para continuar.',
-                confirmButtonText: 'Aceptar'
-            });
+            alertInfo('Sesión terminada', 'Su sesión expiró. Inicie sesión de nuevo para continuar.');
         }
     }), []);
 

@@ -5,17 +5,13 @@ import { z } from 'zod';
 import { imageFile, IMAGE_ACCEPT } from '../../utils/imageFile';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { updateMicrolearningImage } from '../../api/apiCallsAdmin';
-import { apiErrorMessage } from '../../api/errors';
+import { alertSuccess, alertApiError, confirmSave } from '../../utils/alerts';
 import Spinner from '../Spinner/Spinner';
-import Swal from 'sweetalert2';
-import withReactContent from 'sweetalert2-react-content';
 import ShowImage from '../ShowImage/ShowImage';
 
 const UpdateImage = ({ content }: { content: Pick<Microlearning<Lesson>, '_id' | 'image_url'> }) => {
 
     const [loading, setLoading] = useState(false);
-
-    const MySwal = withReactContent(Swal)
 
     // zod schema to validate inputs
     const schema = z.object({
@@ -29,31 +25,20 @@ const UpdateImage = ({ content }: { content: Pick<Microlearning<Lesson>, '_id' |
     type FormValues = z.output<typeof schema>;
 
     // submit icon method
-    const clickSubmitIcon = (data: FormValues) => {
+    const clickSubmitIcon = async (data: FormValues) => {
         const formData = new FormData();
         formData.append('image', data.image);
-        MySwal.fire({
-            title: <p>¿Quieres guardar los cambios?</p>,
-            showCancelButton: true,
-            confirmButtonText: `Guardar cambios`,
-        }).then(async (result) => {
-            if (result.isConfirmed) {
-                setLoading(true);
-                try {
-                    await updateMicrolearningImage(content._id, formData)
-                    setLoading(false);
-                    MySwal.fire('¡La imágen se actualizó correctamente!', '', 'success');
-                    reset();
-                } catch (error) {
-                    setLoading(false);
-                    MySwal.fire({
-                        icon: 'error',
-                        title: 'Oops...',
-                        text: apiErrorMessage(error, 'Hubo un error al actualizar la imágen. Intente de nuevo.')
-                    })
-                }
-            }
-        })
+        if (!(await confirmSave())) return;
+        setLoading(true);
+        try {
+            await updateMicrolearningImage(content._id, formData)
+            setLoading(false);
+            alertSuccess('¡La imágen se actualizó correctamente!');
+            reset();
+        } catch (error) {
+            setLoading(false);
+            alertApiError(error, 'Hubo un error al actualizar la imágen. Intente de nuevo.');
+        }
     };
 
     // shows the validation error of the inputs

@@ -230,7 +230,7 @@ Orden sugerido: quitar `twin.macro` → Tailwind 4 → quitar MUI → React 19 �
 - [x] TanStack Query 5: `useQuery({ queryKey, queryFn })`, `invalidateQueries({ queryKey })` y `keepPreviousData` → `placeholderData: keepPreviousData`. `ShowUsers` usaba la clave `["modules"]`, la misma que `ShowModules`, y las dos listas compartían caché: ahora es `["users"]`.
 - [x] zod 4 en lugar de yup, con `@hookform/resolvers` 7. Ayudantes en `src/utils/validation.js` (`requiredString`, `requiredEmail`, `positiveInteger`) que imitan a yup: un campo vacío o sin elegir muestra el mensaje de requerido, y el formato del correo solo se revisa si hay texto. El número de módulo vacío mostraba el error en inglés de yup (`number must be a number type...`): ahora muestra el mensaje del campo. `LoginAdmin` también mostraba en inglés el error de correo inválido.
 - [x] El resto: `axios` 1, `sweetalert2` 11.26, `react-icons` 5 y `lottie-react` 3 (`react-hook-form`, `chart.js` y Testing Library se actualizaron con React 19). `lottie-react` 3 cambió el hook `useLottie` por el componente `<Lottie src autoplay loop>`; la animación ocupa la misma caja que antes. También se actualizaron dependencias transitivas viejas del lock (`cross-spawn` en Cypress y `@babel/runtime` en Testing Library): `pnpm audit` queda sin vulnerabilidades.
-- [ ] Centralizar `sweetalert2` en un helper de avisos: pendiente de la decisión de "Avisos" al final del plan. No bloquea la fase.
+- [x] Centralizar `sweetalert2` en `src/utils/alerts.ts` (se decidió mantenerlo; ver "Avisos" al final del plan). Las páginas ya no lo importan, y se quitó `sweetalert2-react-content`: los títulos con `<p>` pasaron a texto. Las confirmaciones muestran "Cancelar" en vez de "Cancel". Los tests de componentes con alertas ya no fallan por `sweetalert2-react-content`; siguen fallando por los botones "Regresar" comentados y otros textos que no se renderizan sin la API. `setupTests.ts` simula `window.matchMedia`, que jsdom no tiene y sweetalert2 usa para dibujar los iconos.
 
 **Resultado de la fase 5:** todas las librerías en su última versión, sin `twin.macro`, MUI, Babel, PostCSS ni yup. Los 58 specs de Cypress pasan después de cada paso. En Vitest siguen fallando los mismos 18 tests de la línea base, y se agregaron 9 tests nuevos (`ProgressBar`, `useClickAway`, `validation`). Un cambio de comportamiento que vale la pena revisar a mano: al cerrar sesión ahora se navega explícitamente a `/`.
 
@@ -271,7 +271,7 @@ En el frontend se puede migrar por partes, con `allowJs` activo durante la trans
 | Tema | Recomendación | Alternativa |
 |---|---|---|
 | E2E | Mantener Cypress, porque ya hay 6 specs | Migrar a Playwright |
-| Avisos (`sweetalert2`) | Mantenerlo y centralizarlo | Reemplazarlo por un sistema propio de toasts |
+| Avisos (`sweetalert2`) | Mantenerlo y centralizarlo (**decidido**, hecho en la fase 5) | Reemplazarlo por un sistema propio de toasts |
 | Estructura | Mantener `pages` y `components` en este plan | Organizar por funcionalidad, cuando la API pase a módulos |
 
 ## Criterios de terminado

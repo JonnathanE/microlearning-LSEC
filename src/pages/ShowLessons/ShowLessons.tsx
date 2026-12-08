@@ -1,11 +1,9 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { getLessons, deleteLesson } from '../../api/apiCallsAdmin';
-import { apiErrorMessage } from '../../api/errors';
+import { alertApiError, confirmDelete, alertDeleted } from '../../utils/alerts';
 import { NavLink } from 'react-router';
 import LayoutAdmin from '../LayoutAdmin/LayoutAdmin';
 import Backdrops from '../../components/Backdrops/Backdrops';
-import Swal from 'sweetalert2';
-import withReactContent from 'sweetalert2-react-content';
 import Alert from '../../components/Alert/Alert';
 import ShowImage from '../../components/ShowImage/ShowImage';
 
@@ -13,39 +11,18 @@ const ShowLessons = () => {
 
     const queryClient = useQueryClient();
 
-    const MySwal = withReactContent(Swal);
-
     const { data, error, isFetching } = useQuery({ queryKey: ["lessons"], queryFn: getLessons });
 
-    const btndeleteLesson = (lessonId: string) => {
-        MySwal.fire({
-            title: '¿Estas seguro?',
-            text: "¡No podrás revertir esto!",
-            icon: 'warning',
-            showCancelButton: true,
-            confirmButtonColor: '#3085d6',
-            cancelButtonColor: '#d33',
-            confirmButtonText: '¡Sí, bórralo!'
-        }).then(async (result) => {
-            if (result.isConfirmed) {
-                try {
-                    await deleteLesson(lessonId);
-                    queryClient.invalidateQueries({ queryKey: ['lessons'] });
-                    Swal.fire(
-                        '¡Eliminado!',
-                        'Su archivo ha sido eliminado',
-                        'success'
-                    )
-                } catch (error) {
-                    MySwal.fire({
-                        icon: 'error',
-                        title: 'Oops...',
-                        // 409 when the lesson still has learning capsules or cards
-                        text: apiErrorMessage(error, 'Hubo un error al eliminar la lección.')
-                    })
-                }
-            }
-        })
+    const btndeleteLesson = async (lessonId: string) => {
+        if (!(await confirmDelete())) return;
+        try {
+            await deleteLesson(lessonId);
+            queryClient.invalidateQueries({ queryKey: ['lessons'] });
+            alertDeleted();
+        } catch (error) {
+            // 409 when the lesson still has learning capsules or cards
+            alertApiError(error, 'Hubo un error al eliminar la lección.');
+        }
     }
 
     return (

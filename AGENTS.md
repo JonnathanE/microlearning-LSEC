@@ -7,7 +7,7 @@ Web application to teach Ecuadorian Sign Language (LSEC) through microlearning. 
 
 ## Current state (update as phases complete)
 
-- Phases 0–6 done (phase 5 left one optional item: centralizing `sweetalert2`). Next: phase 7, quality and release. TypeScript (strict), React 19, Vite 8, pnpm, Node 26, React Router 8 (declarative mode), TanStack Query 5, Tailwind 4 (`@tailwindcss/vite`), react-hook-form + zod 4, Vitest + Testing Library, Cypress 16. Works against API `v3.0.0`.
+- Phases 0–6 done. Next: phase 7, quality and release. TypeScript (strict), React 19, Vite 8, pnpm, Node 26, React Router 8 (declarative mode), TanStack Query 5, Tailwind 4 (`@tailwindcss/vite`), react-hook-form + zod 4, Vitest + Testing Library, Cypress 16. Works against API `v3.0.0`.
 - Target: Node 26, pnpm, Vite, Docker, React 19, TanStack Query, Tailwind 4 without MUI or twin.macro, zod, Vitest, Biome, TypeScript (strict).
 - Phase order: 0 baseline → 1 pnpm + cleanup → 2 Vite + Vitest → 3 Docker → 4 API 3.0 → 5 libraries → 6 TypeScript → 7 quality + release. Do not jump ahead.
 - Out of scope: refresh token, cookies, API versioning and gamification, which belong to `docs/PLAN-EVOLUCION.md` in the API repo.
@@ -56,7 +56,7 @@ src/index.tsx      entry point (loaded from /index.html): QueryClient, AuthProvi
 src/routes/        Routes.tsx and guards (Private/Public + Student/Admin) that wrap the page element
 src/auth/          session.ts (only module that touches localStorage 'user'/'auth'), AuthProvider, useAuth
 src/api/           requestMethods (apiClient + interceptors), errors (apiErrorMessage), apiCallsUser, apiCallsAdmin
-src/utils/         validation (zod helpers for required fields), imageFile (zod rule with the API upload limits), shuffle
+src/utils/         validation (zod helpers for required fields), imageFile (zod rule with the API upload limits), alerts (sweetalert2 notices), shuffle
 src/pages/         one folder per screen, with its test
 src/components/    shared components, with their tests
 src/types/         api.ts: contract of the API v3
@@ -71,6 +71,7 @@ Domain: `Module` → has `Lesson`s → each lesson has `Microlearning`s (learnin
 
 - **User-facing text in Spanish**; code comments and identifiers in English.
 - API errors have the form `{ error, code, details? }`: show them with `apiErrorMessage(error, fallback)` from `src/api/errors.ts` rather than hardcoding messages.
+- Notices and confirmations go through `src/utils/alerts.ts` (`alertSuccess`, `alertApiError`, `confirmSave`, `confirmDelete`...); do not import `sweetalert2` elsewhere. Cypress relies on its classes (`.swal2-success`, `.swal2-confirm`).
 - Pages do not handle 401: the `apiClient` interceptor ends the session and the route guards redirect.
 - Forms validate with zod and `zodResolver`. Use the helpers in `src/utils/validation.ts` for required fields, and `imageFile(...)` with `IMAGE_ACCEPT` from `src/utils/imageFile.ts` for file inputs (it gives the selected `File`). Type the form values with `z.output<typeof schema>`.
 - All API calls go through `src/api/`; pages do not call axios directly.

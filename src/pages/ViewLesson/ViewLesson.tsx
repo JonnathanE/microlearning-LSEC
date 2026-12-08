@@ -2,10 +2,8 @@ import { useState, useEffect } from 'react';
 import type { Lesson, Module } from '../../types/api';
 import { NavLink, useParams } from 'react-router';
 import { getLessonById } from '../../api/apiCallsAdmin';
-import { apiErrorMessage } from '../../api/errors';
+import { alertApiError } from '../../utils/alerts';
 import ShowImage from '../../components/ShowImage/ShowImage';
-import Swal from 'sweetalert2'
-import withReactContent from 'sweetalert2-react-content'
 import LayoutAdmin from '../LayoutAdmin/LayoutAdmin';
 
 const ViewLesson = () => {
@@ -16,19 +14,13 @@ const ViewLesson = () => {
     // get param moduleId for url
     const { lessonId } = useParams();
 
-    const MySwal = withReactContent(Swal);
-
     const loadSingleLesson = async (lessonId: string) => {
         try {
             const res = await getLessonById(lessonId);
             setLesson(res);
             setModule(res.module);
         } catch (error) {
-            MySwal.fire({
-                icon: 'error',
-                title: 'Oops...',
-                text: apiErrorMessage(error, 'No se encontraron los datos. Intente de nuevo.')
-            })
+            alertApiError(error, 'No se encontraron los datos. Intente de nuevo.');
         }
     }
 
