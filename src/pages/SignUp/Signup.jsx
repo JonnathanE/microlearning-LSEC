@@ -10,7 +10,7 @@ import useAuth from '../../auth/useAuth';
 import Loader from '../../components/Loader/Loader';
 import Modal from '../../components/Modal/Modal';
 import Alert from '../../components/Alert/Alert';
-import { useLottie } from "lottie-react";
+import { Lottie } from "lottie-react";
 import animationBg from '../../animation/107800-login-leady.json';
 // import ToggleDarkMode from '../../components/ToggleDarkMode/ToggleDarkMode';
 
@@ -30,12 +30,6 @@ const Signup = () => {
     const location = useLocation();
     const previusObjectUrl = location.state?.from;
 
-    // lottie configuration
-    const options = {
-        animationData: animationBg,
-        loop: true
-    };
-    const { View } = useLottie(options);
 
     // zod schema to validate inputs
     const schema = z.object({
@@ -126,7 +120,7 @@ const Signup = () => {
             {showLoading()}
 
             <div className='hidden relative w-1/2 bg-center bg-no-repeat lg:flex text-center' style={{ backgroundImage: `url(${backgroundLsec})` }}>
-                {View}
+                <Lottie src={animationBg} autoplay loop className='w-full' />
             </div>
 
             <div className='flex-1 mx-auto max-w-2xl'>

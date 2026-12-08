@@ -7,7 +7,7 @@ import { useNavigate, useLocation, NavLink } from 'react-router';
 import useAuth from '../../auth/useAuth';
 import { loginUser } from '../../api/apiCallsUser';
 import { apiErrorMessage } from '../../api/errors';
-import { useLottie } from "lottie-react";
+import { Lottie } from "lottie-react";
 import animationBg from '../../animation/85795-man-and-woman-say-hi.json';
 
 import Loader from '../../components/Loader/Loader';
@@ -28,12 +28,6 @@ const LoginUser = () => {
     const location = useLocation();
     const previusObjectUrl = location.state?.from;
 
-    // lottie configuration
-    const options = {
-        animationData: animationBg,
-        loop: true
-    };
-    const { View } = useLottie(options);
 
     // zod schema to validate inputs
     const schema = z.object({
@@ -109,7 +103,7 @@ const LoginUser = () => {
             {showLoading()}
 
             <div className='hidden relative w-1/2 lg:flex text-center'>
-                {View}
+                <Lottie src={animationBg} autoplay loop className='w-full' />
             </div>
 
             <div className='flex-1 mx-auto max-w-2xl'>
