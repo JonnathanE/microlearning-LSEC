@@ -1,10 +1,10 @@
 import '@testing-library/jest-dom'
 import { render, screen } from '@testing-library/react';
-import { MemoryRouter } from 'react-router-dom';
+import { MemoryRouter } from 'react-router';
 import {
     QueryClient,
     QueryClientProvider,
-} from 'react-query';
+} from '@tanstack/react-query';
 import ShowCards from './ShowCards';
 
 const queryClient = new QueryClient()

@@ -1,15 +1,11 @@
-import { Route, Redirect } from 'react-router-dom';
+import { Navigate } from 'react-router';
 import useAuth from '../auth/useAuth';
 
-const PublicRouteAdmin = ({ component: Component, ...rest }) => {
-
+// Renders the page only when no admin is signed in (admin sign-in page)
+const PublicRouteAdmin = ({ children }) => {
     const auth = useAuth();
 
-    return (
-        <Route {...rest}>
-            {!auth.isAdmin() ? <Component /> : <Redirect to='/admin/dashboard' />}
-        </Route>
-    )
+    return !auth.isAdmin() ? children : <Navigate to='/admin/dashboard' replace />;
 }
 
 export default PublicRouteAdmin;

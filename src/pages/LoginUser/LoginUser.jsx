@@ -1,13 +1,13 @@
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
-import * as yup from 'yup';
-import { yupResolver } from '@hookform/resolvers/yup';
-import { useHistory, useLocation, NavLink } from 'react-router-dom';
+import { z } from 'zod';
+import { requiredString, requiredEmail } from '../../utils/validation';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useNavigate, useLocation, NavLink } from 'react-router';
 import useAuth from '../../auth/useAuth';
 import { loginUser } from '../../api/apiCallsUser';
 import { apiErrorMessage } from '../../api/errors';
-import tw from 'twin.macro';
-import { useLottie } from "lottie-react";
+import { Lottie } from "lottie-react";
 import animationBg from '../../animation/85795-man-and-woman-say-hi.json';
 
 import Loader from '../../components/Loader/Loader';
@@ -18,44 +18,26 @@ import Alert from '../../components/Alert/Alert';
 import lockIcon from '../../img/lock.svg';
 import emailIcon from '../../img/email.svg';
 
-const FormGroup = tw.div`
-    pt-6
-`;
-
-const InputWrapper = tw.div`
-    flex overflow-hidden items-center mt-2 w-full rounded-lg border border-gray-400 transition-all focus-within:shadow-lg focus-within:border-bookmark-cyan-500
-`;
-
-const IconWrapper = tw.div`
-    flex justify-center items-center pl-6
-`;
-
 const LoginUser = () => {
     // state
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState(false);
 
     const auth = useAuth();
-    const history = useHistory();
+    const navigate = useNavigate();
     const location = useLocation();
     const previusObjectUrl = location.state?.from;
 
-    // lottie configuration
-    const options = {
-        animationData: animationBg,
-        loop: true
-    };
-    const { View } = useLottie(options);
 
-    // yup schema to validate inputs
-    const schema = yup.object().shape({
-        email: yup.string().email('El correo electrónico debe ser un correo electrónico válido').required('El correo electrónico es un campo obligatorio'),
-        password: yup.string().required('La contraseña es un campo requerido'),
+    // zod schema to validate inputs
+    const schema = z.object({
+        email: requiredEmail('El correo electrónico es un campo obligatorio', 'El correo electrónico debe ser un correo electrónico válido'),
+        password: requiredString('La contraseña es un campo requerido'),
     });
 
     // initialize the React Hook Form methods
     const { register, handleSubmit, formState: { errors } } = useForm({
-        resolver: yupResolver(schema)
+        resolver: zodResolver(schema)
     });
 
     // submit method
@@ -65,7 +47,7 @@ const LoginUser = () => {
         try {
             const res = await loginUser(data);
             auth.login(res);
-            history.push(previusObjectUrl || '/learn')
+            navigate(previusObjectUrl || '/learn')
         } catch (error) {
             setError(apiErrorMessage(error, 'No se pudo conectar con el servidor. Intente de nuevo.'));
             setLoading(false);
@@ -80,29 +62,29 @@ const LoginUser = () => {
     // form structure
     const signInForm = () => (
         <form onSubmit={handleSubmit(clickSubmit)}>
-            <FormGroup>
+            <div className='pt-6'>
                 <label className="font-light text-gray-800 dark:text-white">Correo electrónico</label>
-                <InputWrapper>
-                    <IconWrapper>
+                <div className='flex overflow-hidden items-center mt-2 w-full rounded-lg border border-gray-400 transition-all focus-within:shadow-lg focus-within:border-bookmark-cyan-500'>
+                    <div className='flex justify-center items-center pl-6'>
                         <img src={emailIcon} alt='correo icono' className='w-6 h-6 pointer-events-none' />
-                    </IconWrapper>
-                    <input type="email" {...register('email')} className='px-4 py-4.5 w-full focus:outline-none font-light border-0 focus:ring-0 dark:bg-gray-800' aria-label='email' />
-                </InputWrapper>
+                    </div>
+                    <input type="email" {...register('email')} className='px-4 py-4.5 w-full focus:outline-hidden font-light border-0 focus:ring-0 dark:bg-gray-800' aria-label='email' />
+                </div>
                 {errors.email && errorValidator(errors.email.message)}
-            </FormGroup>
-            <FormGroup>
+            </div>
+            <div className='pt-6'>
                 <label className="font-light text-gray-800 dark:text-white">Contraseña</label>
-                <InputWrapper>
-                    <IconWrapper>
+                <div className='flex overflow-hidden items-center mt-2 w-full rounded-lg border border-gray-400 transition-all focus-within:shadow-lg focus-within:border-bookmark-cyan-500'>
+                    <div className='flex justify-center items-center pl-6'>
                         <img src={lockIcon} alt='contraseña icono' className='w-6 h-6 pointer-events-none' />
-                    </IconWrapper>
-                    <input type="password" {...register('password')} className='px-4 py-4.5 w-full focus:outline-none font-light border-0 focus:ring-0 dark:bg-gray-800' aria-label='password' />
-                </InputWrapper>
+                    </div>
+                    <input type="password" {...register('password')} className='px-4 py-4.5 w-full focus:outline-hidden font-light border-0 focus:ring-0 dark:bg-gray-800' aria-label='password' />
+                </div>
                 {errors.password && errorValidator(errors.password.message)}
-            </FormGroup>
+            </div>
 
             <div className='pt-8'>
-                <input type='submit' className="py-4 px-8 w-full text-white bg-bookmark-cyan-500 rounded-lg shadow-lg hover:bg-bookmark-cyan-400 focus:ring-4 focus:ring-cyan-100 focus:outline-none" value='Iniciar sesión' aria-label='iniciar sesion' data-testid='form-login-button' />
+                <input type='submit' className="py-4 px-8 w-full text-white bg-bookmark-cyan-500 rounded-lg shadow-lg hover:bg-bookmark-cyan-400 focus:ring-4 focus:ring-cyan-100 focus:outline-hidden" value='Iniciar sesión' aria-label='iniciar sesion' data-testid='form-login-button' />
             </div>
         </form>
     )
@@ -121,12 +103,12 @@ const LoginUser = () => {
             {showLoading()}
 
             <div className='hidden relative w-1/2 lg:flex text-center'>
-                {View}
+                <Lottie src={animationBg} autoplay loop className='w-full' />
             </div>
 
             <div className='flex-1 mx-auto max-w-2xl'>
                 <div className='flex flex-col px-8 pt-10 lg:px-14 xl:px-24'>
-                    <NavLink exact to='/' className='text-3xl md:text-4xl font-bold tracking-wide dark:text-white self-center md:self-end'>
+                    <NavLink end to='/' className='text-3xl md:text-4xl font-bold tracking-wide dark:text-white self-center md:self-end'>
                         LS<span className='text-bookmark-cyan-500'>EC</span>
                     </NavLink>
                     {/* <div className='pt-5 self-center md:self-end'>

@@ -1,28 +1,12 @@
 import { useState, useEffect } from 'react';
-import { useHistory, useLocation } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router';
 import { getLessonsHome } from '../../api/apiCallsUser';
-import tw, { styled } from 'twin.macro';
-
-const LessonWrapper = styled.div`
-    ${tw`
-            w-28 h-32 flex flex-col items-center justify-center
-        `
-    }
-`;
-
-const ImageWrapper = styled.div`
-    ${tw`
-            w-[72px] h-[72px] flex items-center justify-center rounded-full overflow-hidden object-cover
-        `
-    }
-    ${({ complete }) => complete ? tw`bg-green-600` : tw`bg-gray-400`}
-`;
 
 const Section = ({ moduleId, completeLesson }) => {
 
     const [lessons, setLessons] = useState(null);
 
-    const history = useHistory();
+    const navigate = useNavigate();
     const location = useLocation();
     const previusObjectUrl = location.state?.from;
 
@@ -36,11 +20,11 @@ const Section = ({ moduleId, completeLesson }) => {
     }
 
     const clicKLesson = (lessonId) => {
-        history.push(previusObjectUrl || `learn/${lessonId}`)
+        navigate(previusObjectUrl || `/learn/${lessonId}`)
     }
 
     const clicKPractice = (lessonId) => {
-        history.push(previusObjectUrl || `learn/practice/${lessonId}`)
+        navigate(previusObjectUrl || `/learn/practice/${lessonId}`)
     }
 
     useEffect(() => {
@@ -52,18 +36,19 @@ const Section = ({ moduleId, completeLesson }) => {
             {lessons &&
                 lessons.map(lesson => (
                     <div key={lesson._id} className='w-32 mb-10 flex flex-col items-center gap-1'>
-                        <LessonWrapper
+                        <div
+                            className='w-28 h-32 flex flex-col items-center justify-center'
                             onClick={(e) => clicKLesson(lesson._id, e)}
                         >
-                            <ImageWrapper complete={completeLesson.find(e => e === lesson._id)}>
+                            <div className={`w-[72px] h-[72px] flex items-center justify-center rounded-full overflow-hidden object-cover ${completeLesson.includes(lesson._id) ? 'bg-green-600' : 'bg-gray-400'}`}>
                                 <img
                                     src={lesson.icon_url?.url}
                                     alt={lesson.name}
                                     className="w-[55px] h-[55px] object-cover"
                                 />
-                            </ImageWrapper>
-                            <p className='break-words font-bold text-center dark:text-white'>{lesson.name}</p>
-                        </LessonWrapper>
+                            </div>
+                            <p className='wrap-break-word font-bold text-center dark:text-white'>{lesson.name}</p>
+                        </div>
                         <button
                             className='px-2 py-1 rounded-2xl text-white font-bold bg-bookmark-cyan-500 hover:bg-bookmark-cyan-400'
                             onClick={(e) => clicKLesson(lesson._id, e)}

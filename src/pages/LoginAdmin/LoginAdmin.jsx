@@ -1,10 +1,10 @@
 import { useState } from 'react';
-import { useHistory, useLocation } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router';
 import { useForm } from 'react-hook-form';
-import * as yup from 'yup';
-import { yupResolver } from '@hookform/resolvers/yup';
+import { z } from 'zod';
+import { requiredString, requiredEmail } from '../../utils/validation';
+import { zodResolver } from '@hookform/resolvers/zod';
 import { loginAdmin } from '../../api/apiCallsAdmin.js';
-import tw from 'twin.macro';
 import useAuth from '../../auth/useAuth';
 import Loader from '../../components/Loader/Loader';
 import Modal from '../../components/Modal/Modal';
@@ -12,37 +12,25 @@ import Alert from '../../components/Alert/Alert';
 import lockIcon from '../../img/lock.svg';
 import emailIcon from '../../img/email.svg';
 
-const FormGroup = tw.div`
-    pt-6
-`;
-
-const InputWrapper = tw.div`
-    flex overflow-hidden items-center mt-2 w-full rounded-lg border border-gray-400 transition-all focus-within:shadow-lg focus-within:border-bookmark-cyan-500
-`;
-
-const IconWrapper = tw.div`
-    flex justify-center items-center pl-6
-`;
-
 const LoginAdmin = () => {
     // state
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState(false);
 
     const auth = useAuth();
-    const history = useHistory();
+    const navigate = useNavigate();
     const location = useLocation();
     const previusObjectUrl = location.state?.from;
 
-    // yup schema to validate inputs
-    const schema = yup.object().shape({
-        email: yup.string().email().required("El correo electrónico es requerido"),
-        password: yup.string().required("La contraseña es un campo requerido"),
+    // zod schema to validate inputs
+    const schema = z.object({
+        email: requiredEmail('El correo electrónico es requerido', 'El correo electrónico debe ser un correo electrónico válido'),
+        password: requiredString('La contraseña es un campo requerido'),
     });
 
     // initialize the React Hook Form methods
     const { register, handleSubmit, formState: { errors } } = useForm({
-        resolver: yupResolver(schema)
+        resolver: zodResolver(schema)
     });
 
     // submit method
@@ -54,7 +42,7 @@ const LoginAdmin = () => {
             const res = await loginAdmin(data);
             setLoading(false);
             auth.loginAdmin(res);
-            history.push(previusObjectUrl || '/admin/dashboard');
+            navigate(previusObjectUrl || '/admin/dashboard');
         } catch (error) {
             setLoading(false);
             setError(error.response?.data?.error || 'No se pudo iniciar sesión. Intente de nuevo.');
@@ -71,26 +59,26 @@ const LoginAdmin = () => {
         <form onSubmit={handleSubmit(clickSubmit)}>
             <div>
                 <label className="font-light text-gray-800 dark:text-white">Correo electrótrico</label>
-                <InputWrapper>
-                    <IconWrapper>
+                <div className='flex overflow-hidden items-center mt-2 w-full rounded-lg border border-gray-400 transition-all focus-within:shadow-lg focus-within:border-bookmark-cyan-500'>
+                    <div className='flex justify-center items-center pl-6'>
                         <img src={emailIcon} alt='correo icono' className='w-6 h-6 pointer-events-none' />
-                    </IconWrapper>
-                    <input type="email" {...register('email')} className='px-4 py-4.5 w-full focus:outline-none font-light border-0 focus:ring-0 dark:bg-gray-800' aria-label='email' />
-                </InputWrapper>
+                    </div>
+                    <input type="email" {...register('email')} className='px-4 py-4.5 w-full focus:outline-hidden font-light border-0 focus:ring-0 dark:bg-gray-800' aria-label='email' />
+                </div>
                 {errors.email && errorValidator(errors.email.message)}
             </div>
-            <FormGroup>
+            <div className='pt-6'>
                 <label className="font-light text-gray-800 dark:text-white">Contraseña</label>
-                <InputWrapper>
-                    <IconWrapper>
+                <div className='flex overflow-hidden items-center mt-2 w-full rounded-lg border border-gray-400 transition-all focus-within:shadow-lg focus-within:border-bookmark-cyan-500'>
+                    <div className='flex justify-center items-center pl-6'>
                         <img src={lockIcon} alt='contraseña icono' className='w-6 h-6 pointer-events-none' />
-                    </IconWrapper>
-                    <input type="password" {...register('password')} className='px-4 py-4.5 w-full focus:outline-none font-light border-0 focus:ring-0 dark:bg-gray-800' aria-label='password' />
-                </InputWrapper>
+                    </div>
+                    <input type="password" {...register('password')} className='px-4 py-4.5 w-full focus:outline-hidden font-light border-0 focus:ring-0 dark:bg-gray-800' aria-label='password' />
+                </div>
                 {errors.password && errorValidator(errors.password.message)}
-            </FormGroup>
+            </div>
             <div className='pt-8'>
-                <input type='submit' className="py-4 px-8 w-full text-white bg-bookmark-cyan-500 rounded-lg shadow-lg hover:bg-bookmark-cyan-400 focus:ring-4 focus:ring-cyan-100 focus:outline-none" value='Iniciar sesión' aria-label='iniciar sesion' data-testid='form-login-admin-button' />
+                <input type='submit' className="py-4 px-8 w-full text-white bg-bookmark-cyan-500 rounded-lg shadow-lg hover:bg-bookmark-cyan-400 focus:ring-4 focus:ring-cyan-100 focus:outline-hidden" value='Iniciar sesión' aria-label='iniciar sesion' data-testid='form-login-admin-button' />
             </div>
         </form>
     )
@@ -106,7 +94,7 @@ const LoginAdmin = () => {
     return (
         <>
             <div className="w-full min-h-screen font-sans text-gray-900 dark:bg-gray-800">
-                <div className='flex flex-col items-center py-5 px-6 mx-auto max-w-screen-xl sm:px-8 md:px-12 lg:px-16 xl:px-24'>
+                <div className='flex flex-col items-center py-5 px-6 mx-auto max-w-(--breakpoint-xl) sm:px-8 md:px-12 lg:px-16 xl:px-24'>
                     <h1 className="my-5 font-bold text-xl text-center dark:text-white">Inicio de sesión para administrador</h1>
                     {error && <div className='pt-1'><Alert severity='error'>{error}</Alert></div>}
                     {showLoading()}

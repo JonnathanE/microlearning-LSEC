@@ -1,11 +1,10 @@
-import React from 'react';
-import ReactDOM from 'react-dom';
-import Routes from './routes/Routes';
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+import AppRoutes from './routes/Routes';
 import {
   QueryClient,
   QueryClientProvider,
-} from 'react-query';
-// import { ReactQueryDevtools } from 'react-query/devtools';
+} from '@tanstack/react-query';
 
 import AuthProvider from './auth/AuthProvider';
 
@@ -13,14 +12,12 @@ import './index.css';
 
 const queryClient = new QueryClient()
 
-ReactDOM.render(
+createRoot(document.getElementById('root')).render(
   <QueryClientProvider client={queryClient}>
-    <React.StrictMode>
+    <StrictMode>
       <AuthProvider>
-        <Routes />
-        {/* <ReactQueryDevtools /> */}
+        <AppRoutes />
       </AuthProvider>
-    </React.StrictMode>
-  </QueryClientProvider>,
-  document.getElementById('root')
+    </StrictMode>
+  </QueryClientProvider>
 );

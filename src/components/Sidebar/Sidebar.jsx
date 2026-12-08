@@ -1,41 +1,8 @@
 import { IconContext } from "react-icons";
-import { NavLink, Link } from 'react-router-dom';
-import tw from 'twin.macro';
+import { NavLink, Link } from 'react-router';
 import useAuth from '../../auth/useAuth';
 import { MdAccountCircle, MdDashboard, MdExitToApp, MdPersonOutline, MdSettingsApplications } from 'react-icons/md';
 import { FaList, FaPlus } from "react-icons/fa";
-
-const SidebarContainer = tw.div`
-flex-1 border-r-[0.5px] border-gray-200 min-h-screen bg-white dark:bg-gray-800
-`;
-
-const SidebarTop = tw.div`
-h-[50px] flex items-center justify-center
-`;
-
-const Logo = tw.span`
-text-xl font-bold text-bookmark-cyan-500
-`;
-
-const SidebarCenter = tw.div`
-pl-[10px]
-`;
-
-const TitleList = tw.p`
-    text-sm font-bold text-gray-400 mt-[15px] mb-[5px]
-`;
-
-const ItemList = tw.li`
-    flex items-center p-[5px] cursor-pointer hover:bg-bookmark-cyan-100 dark:hover:bg-gray-600
-`;
-
-const ItemTitle = tw.li`
-    text-sm font-semibold text-gray-500 ml-[10px] dark:text-white
-`;
-
-const SidebarBottom = tw.div`
-flex items-center m-[10px]
-`;
 
 const Sidebar = () => {
 
@@ -43,108 +10,108 @@ const Sidebar = () => {
 
     return (
         <IconContext.Provider value={{ className: "text-lg text-bookmark-cyan-500" }}>
-            <SidebarContainer>
-                <SidebarTop>
-                    <Logo>LSEC</Logo>
-                </SidebarTop>
+            <div className='flex-1 border-r-[0.5px] border-gray-200 min-h-screen bg-white dark:bg-gray-800'>
+                <div className='h-[50px] flex items-center justify-center'>
+                    <span className='text-xl font-bold text-bookmark-cyan-500'>LSEC</span>
+                </div>
                 <hr className="h-0 border-[0.5px] border-gray-200" />
-                <SidebarCenter>
+                <div className='pl-[10px]'>
                     <ul className="m-0 p-0">
 
-                        <TitleList >MAIN</TitleList>
-                        <NavLink exact to='/admin/dashboard'>
-                            <ItemList>
+                        <p className='text-sm font-bold text-gray-400 mt-[15px] mb-[5px]' >MAIN</p>
+                        <NavLink end to='/admin/dashboard'>
+                            <li className='flex items-center p-[5px] cursor-pointer hover:bg-bookmark-cyan-100 dark:hover:bg-gray-600'>
                                 <MdDashboard />
-                                <ItemTitle>Dashboar</ItemTitle>
-                            </ItemList>
+                                <li className='text-sm font-semibold text-gray-500 ml-[10px] dark:text-white'>Dashboar</li>
+                            </li>
                         </NavLink>
 
-                        <TitleList >LISTS</TitleList>
+                        <p className='text-sm font-bold text-gray-400 mt-[15px] mb-[5px]' >LISTS</p>
                         <NavLink to='/admin/showusers'>
-                            <ItemList>
+                            <li className='flex items-center p-[5px] cursor-pointer hover:bg-bookmark-cyan-100 dark:hover:bg-gray-600'>
                                 <MdPersonOutline />
-                                <ItemTitle>Usuarios</ItemTitle>
-                            </ItemList>
+                                <li className='text-sm font-semibold text-gray-500 ml-[10px] dark:text-white'>Usuarios</li>
+                            </li>
                         </NavLink>
 
-                        <TitleList>MÓDULOS</TitleList>
+                        <p className='text-sm font-bold text-gray-400 mt-[15px] mb-[5px]'>MÓDULOS</p>
                         <NavLink to='/admin/showmodules'>
-                            <ItemList>
+                            <li className='flex items-center p-[5px] cursor-pointer hover:bg-bookmark-cyan-100 dark:hover:bg-gray-600'>
                                 <FaList />
-                                <ItemTitle>Listar Módulos</ItemTitle>
-                            </ItemList>
+                                <li className='text-sm font-semibold text-gray-500 ml-[10px] dark:text-white'>Listar Módulos</li>
+                            </li>
                         </NavLink>
                         <NavLink to='/admin/module/create'>
-                            <ItemList>
+                            <li className='flex items-center p-[5px] cursor-pointer hover:bg-bookmark-cyan-100 dark:hover:bg-gray-600'>
                                 <FaPlus />
-                                <ItemTitle>Crear Módulo</ItemTitle>
-                            </ItemList>
+                                <li className='text-sm font-semibold text-gray-500 ml-[10px] dark:text-white'>Crear Módulo</li>
+                            </li>
                         </NavLink>
 
-                        <TitleList>LECCIONES</TitleList>
+                        <p className='text-sm font-bold text-gray-400 mt-[15px] mb-[5px]'>LECCIONES</p>
                         <NavLink to='/admin/showlessons'>
-                            <ItemList>
+                            <li className='flex items-center p-[5px] cursor-pointer hover:bg-bookmark-cyan-100 dark:hover:bg-gray-600'>
                                 <FaList />
-                                <ItemTitle>Listar lecciones</ItemTitle>
-                            </ItemList>
+                                <li className='text-sm font-semibold text-gray-500 ml-[10px] dark:text-white'>Listar lecciones</li>
+                            </li>
                         </NavLink>
                         <NavLink to='/admin/lesson/create'>
-                            <ItemList>
+                            <li className='flex items-center p-[5px] cursor-pointer hover:bg-bookmark-cyan-100 dark:hover:bg-gray-600'>
                                 <FaPlus />
-                                <ItemTitle>Crear lección</ItemTitle>
-                            </ItemList>
+                                <li className='text-sm font-semibold text-gray-500 ml-[10px] dark:text-white'>Crear lección</li>
+                            </li>
                         </NavLink>
 
-                        <TitleList>CÁPSULAS</TitleList>
+                        <p className='text-sm font-bold text-gray-400 mt-[15px] mb-[5px]'>CÁPSULAS</p>
                         <NavLink to='/admin/showmicrolearnings' >
-                            <ItemList>
+                            <li className='flex items-center p-[5px] cursor-pointer hover:bg-bookmark-cyan-100 dark:hover:bg-gray-600'>
                                 <FaList />
-                                <ItemTitle>Listar cápsulas</ItemTitle>
-                            </ItemList>
+                                <li className='text-sm font-semibold text-gray-500 ml-[10px] dark:text-white'>Listar cápsulas</li>
+                            </li>
                         </NavLink>
                         <NavLink to='/admin/micro/create'>
-                            <ItemList>
+                            <li className='flex items-center p-[5px] cursor-pointer hover:bg-bookmark-cyan-100 dark:hover:bg-gray-600'>
                                 <FaPlus />
-                                <ItemTitle>Crear cápsula</ItemTitle>
-                            </ItemList>
+                                <li className='text-sm font-semibold text-gray-500 ml-[10px] dark:text-white'>Crear cápsula</li>
+                            </li>
                         </NavLink>
 
-                        <TitleList >TARJETAS</TitleList>
+                        <p className='text-sm font-bold text-gray-400 mt-[15px] mb-[5px]' >TARJETAS</p>
                         <NavLink to='/admin/showcards'>
-                            <ItemList>
+                            <li className='flex items-center p-[5px] cursor-pointer hover:bg-bookmark-cyan-100 dark:hover:bg-gray-600'>
                                 <FaList />
-                                <ItemTitle>Listar tarjetas</ItemTitle>
-                            </ItemList>
+                                <li className='text-sm font-semibold text-gray-500 ml-[10px] dark:text-white'>Listar tarjetas</li>
+                            </li>
                         </NavLink>
                         <NavLink to='/admin/card/create'>
-                            <ItemList>
+                            <li className='flex items-center p-[5px] cursor-pointer hover:bg-bookmark-cyan-100 dark:hover:bg-gray-600'>
                                 <FaPlus />
-                                <ItemTitle>Crear tarjeta</ItemTitle>
-                            </ItemList>
+                                <li className='text-sm font-semibold text-gray-500 ml-[10px] dark:text-white'>Crear tarjeta</li>
+                            </li>
                         </NavLink>
 
-                        <TitleList >USER</TitleList>
-                        <ItemList>
+                        <p className='text-sm font-bold text-gray-400 mt-[15px] mb-[5px]' >USER</p>
+                        <li className='flex items-center p-[5px] cursor-pointer hover:bg-bookmark-cyan-100 dark:hover:bg-gray-600'>
                             <MdAccountCircle />
-                            <ItemTitle>Perfil</ItemTitle>
-                        </ItemList>
-                        <ItemList>
+                            <li className='text-sm font-semibold text-gray-500 ml-[10px] dark:text-white'>Perfil</li>
+                        </li>
+                        <li className='flex items-center p-[5px] cursor-pointer hover:bg-bookmark-cyan-100 dark:hover:bg-gray-600'>
                             <MdSettingsApplications />
-                            <ItemTitle>Configuración</ItemTitle>
-                        </ItemList>
-                        <Link to='' onClick={auth?.logout}>
-                            <ItemList>
+                            <li className='text-sm font-semibold text-gray-500 ml-[10px] dark:text-white'>Configuración</li>
+                        </li>
+                        <Link to='/' onClick={auth?.logout}>
+                            <li className='flex items-center p-[5px] cursor-pointer hover:bg-bookmark-cyan-100 dark:hover:bg-gray-600'>
                                 <MdExitToApp />
-                                <ItemTitle>Cerrar sesión</ItemTitle>
-                            </ItemList>
+                                <li className='text-sm font-semibold text-gray-500 ml-[10px] dark:text-white'>Cerrar sesión</li>
+                            </li>
                         </Link>
                     </ul>
-                </SidebarCenter>
-                <SidebarBottom>
+                </div>
+                <div className='flex items-center m-[10px]'>
                     <div className='w-5 h-5 m-[5px] rounded-lg border border-bookmark-cyan-500 cursor-pointer bg-white'></div>
                     <div className='w-5 h-5 m-[5px] rounded-lg border border-bookmark-cyan-500 cursor-pointer bg-gray-500'></div>
-                </SidebarBottom>
-            </SidebarContainer>
+                </div>
+            </div>
         </IconContext.Provider>
     );
 }

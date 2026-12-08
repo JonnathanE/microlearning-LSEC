@@ -1,23 +1,14 @@
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
-import * as yup from 'yup';
+import { z } from 'zod';
 import { imageFile, IMAGE_ACCEPT, MAX_ICON_SIZE } from '../../utils/imageFile';
-import { yupResolver } from '@hookform/resolvers/yup';
+import { zodResolver } from '@hookform/resolvers/zod';
 import { updateLessonIcon } from '../../api/apiCallsAdmin';
 import { apiErrorMessage } from '../../api/errors';
 import ShowImage from '../ShowImage/ShowImage';
 import Spinner from '../Spinner/Spinner';
 import Swal from 'sweetalert2';
 import withReactContent from 'sweetalert2-react-content';
-import tw from 'twin.macro';
-
-const Form = tw.form`
-    flex flex-col gap-6 justify-center items-center mb-4
-`;
-
-const FormGroup = tw.div`
-    w-full flex flex-col
-`;
 
 // onUpdated reloads the lesson so the new icon_url is shown
 const UpdateIcon = ({ lesson, onUpdated }) => {
@@ -26,14 +17,14 @@ const UpdateIcon = ({ lesson, onUpdated }) => {
 
     const MySwal = withReactContent(Swal)
 
-    // yup schema to validate inputs
-    const schema = yup.object().shape({
+    // zod schema to validate inputs
+    const schema = z.object({
         icon: imageFile('el ícono', MAX_ICON_SIZE)
     });
 
     // initialize the React Hook Form methods
     const { register, handleSubmit, reset, formState: { errors } } = useForm({
-        resolver: yupResolver(schema)
+        resolver: zodResolver(schema)
     });
 
     // submit icon method
@@ -73,15 +64,15 @@ const UpdateIcon = ({ lesson, onUpdated }) => {
     )
 
     const iconForm = () => (
-        <Form onSubmit={handleSubmit(clickSubmitIcon)}>
-            <FormGroup>
+        <form className='flex flex-col gap-6 justify-center items-center mb-4' onSubmit={handleSubmit(clickSubmitIcon)}>
+            <div className='w-full flex flex-col'>
                 <label htmlFor="iconFile">Actualizar icono
                 </label>
                 <input type='file' accept={IMAGE_ACCEPT} {...register('icon')} id='iconFile' className='form-control' />
                 {errors.icon && errorValidator(errors.icon.message)}
-            </FormGroup>
+            </div>
             <input type='submit' className="w-40 p-3 rounded-xl bg-bookmark-cyan-500 hover:bg-bookmark-cyan-400 text-white font-bold cursor-pointer" value="Actualizar Icono" />
-        </Form>
+        </form>
     )
 
     // shows loading when submit is executing

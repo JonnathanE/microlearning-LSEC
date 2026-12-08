@@ -222,6 +222,29 @@ Una librería por commit, con tests y Cypress en verde entre cada una. Las versi
 
 Orden sugerido: quitar `twin.macro` → Tailwind 4 → quitar MUI → React 19 → React Router → TanStack Query → zod → el resto.
 
+- [x] Quitar `twin.macro`, `babel-plugin-macros`, `@rolldown/plugin-babel` y `@babel/core`. Vite ya no pasa `src/` por Babel.
+- [x] Tailwind 4, con `@tailwindcss/vite` y la configuración en `src/index.css`.
+- [x] Quitar MUI y `@emotion/*`: `Backdrops` con Tailwind y un spinner SVG, `ProgressBar` en lugar de los dos `BorderLinearProgress` y el hook `useClickAway` en lugar de `ClickAwayListener`.
+- [x] React 19 con `createRoot`. Arrastra `@testing-library/react` 16 (con `@testing-library/dom` 10, ahora en `devDependencies`), `sweetalert2-react-content` 5, `chart.js` 4 + `react-chartjs-2` 6 (con `ChartJS.register`) y versiones menores de `react-hook-form`, `lottie-react`, `react-router-dom` 5.3 y `react-query` 3.39. Se quitó `@testing-library/user-event`, que no usaba ningún test. `react-query` 3 declara React 18 como máximo: funciona, y se reemplaza en su paso.
+- [x] React Router 8 (`react-router`; v8 eliminó `react-router-dom`), en modo declarativo. `Switch` → `Routes` con `element`, los guardias pasan a envolver la página (`<PrivateRouteAdmin><DashBoard /></PrivateRouteAdmin>`) y redirigen con `<Navigate replace>`, `useHistory` → `useNavigate`, `Redirect` → `Navigate` y `NavLink exact` → `end`. `Section` usaba rutas relativas (`learn/...`) que en v6+ se resuelven contra la ruta y no contra la URL: ahora son absolutas. Los enlaces de cerrar sesión apuntan a `/` (antes `to=''`), y `BrowserRouter` lleva `useTransitions={false}`: con transiciones, al cerrar sesión la página privada se volvía a renderizar antes de navegar y su guardia mandaba a `/signin`.
+- [x] TanStack Query 5: `useQuery({ queryKey, queryFn })`, `invalidateQueries({ queryKey })` y `keepPreviousData` → `placeholderData: keepPreviousData`. `ShowUsers` usaba la clave `["modules"]`, la misma que `ShowModules`, y las dos listas compartían caché: ahora es `["users"]`.
+- [x] zod 4 en lugar de yup, con `@hookform/resolvers` 7. Ayudantes en `src/utils/validation.js` (`requiredString`, `requiredEmail`, `positiveInteger`) que imitan a yup: un campo vacío o sin elegir muestra el mensaje de requerido, y el formato del correo solo se revisa si hay texto. El número de módulo vacío mostraba el error en inglés de yup (`number must be a number type...`): ahora muestra el mensaje del campo. `LoginAdmin` también mostraba en inglés el error de correo inválido.
+- [x] El resto: `axios` 1, `sweetalert2` 11.26, `react-icons` 5 y `lottie-react` 3 (`react-hook-form`, `chart.js` y Testing Library se actualizaron con React 19). `lottie-react` 3 cambió el hook `useLottie` por el componente `<Lottie src autoplay loop>`; la animación ocupa la misma caja que antes. También se actualizaron dependencias transitivas viejas del lock (`cross-spawn` en Cypress y `@babel/runtime` en Testing Library): `pnpm audit` queda sin vulnerabilidades.
+- [ ] Centralizar `sweetalert2` en un helper de avisos: pendiente de la decisión de "Avisos" al final del plan. No bloquea la fase.
+
+**Resultado de la fase 5:** todas las librerías en su última versión, sin `twin.macro`, MUI, Babel, PostCSS ni yup. Los 58 specs de Cypress pasan después de cada paso. En Vitest siguen fallando los mismos 18 tests de la línea base, y se agregaron 9 tests nuevos (`ProgressBar`, `useClickAway`, `validation`). Un cambio de comportamiento que vale la pena revisar a mano: al cerrar sesión ahora se navega explícitamente a `/`.
+
+**`twin.macro`:** los 77 componentes `tw.tag` se reemplazaron por el elemento con su `className`, y los 14 `styled` con props por mapas de clases o funciones que devuelven la clase. Se comparó el estilo computado de todos los elementos en 22 rutas (escritorio y móvil, claro y oscuro) contra `develop`: es idéntico salvo dos cambios. `shadow-md` en `ShowMicrolearning` ahora usa los valores del Tailwind del proyecto y no los del Tailwind interno de twin, y el menú móvil ahora tiene el fondo `bg-white/70` que pretendía (la clase tenía una errata, `bg-withe/70`).
+
+**Tailwind 4:** se usó `@tailwindcss/upgrade` (renombra clases como `shadow-sm` → `shadow-xs` y `flex-shrink-0` → `shrink-0`, y pasa `tailwind.config.cjs` a `@theme`) y se cambió PostCSS por `@tailwindcss/vite`. Ajustes a mano, comprobados con la misma comparación de estilos contra el commit anterior:
+
+- El CSS sin capa le gana a cualquier utilidad en Tailwind 4. El reset `*` de `index.css` se quitó (preflight ya lo hace) y `notFoundPage.css` y los loaders pasaron a `@layer base` y `@layer components`. Las reglas globales de `notFoundPage.css` siguen aplicando a toda la app, como antes.
+- De `notFoundPage.css` se quitaron los márgenes de `body` y `h2`: en Tailwind 3 el preflight siempre los anulaba, y en Tailwind 4 empezarían a aplicarse.
+- El preflight de Tailwind 4 quita el estilo del botón de `input[type=file]` y pone `cursor: default` en los botones: se restauraron los dos en `index.css`.
+- `ring-opacity-5` → `ring-black/5`.
+
+Diferencias que quedan: la paleta de Tailwind 4 está en `oklch` y cambia los colores de forma casi imperceptible, el botón de archivo mide 2 px menos, y los `select` (que tenían `type='text'` por error) ahora reservan el espacio de la flecha, porque el plugin de formularios usa `:where()`.
+
 ## Fase 6 — TypeScript
 
 En el frontend se puede migrar por partes, con `allowJs` activo durante la transición.

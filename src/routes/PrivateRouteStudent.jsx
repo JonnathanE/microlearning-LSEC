@@ -1,16 +1,12 @@
-import { Route, Redirect, useLocation } from 'react-router-dom';
+import { Navigate, useLocation } from 'react-router';
 import useAuth from '../auth/useAuth';
 
-const PrivateRouteStudent = ({ component: Component, ...rest }) => {
-
+// Renders the page only for a signed-in user; otherwise sends them to sign in and back here afterwards
+const PrivateRouteStudent = ({ children }) => {
     const auth = useAuth();
     const location = useLocation();
 
-    return (
-        <Route {...rest}>
-            {auth.isLogged() ? <Component /> : <Redirect to={{ pathname: '/signin', state: { from: location } }} />}
-        </Route>
-    )
+    return auth.isLogged() ? children : <Navigate to='/signin' state={{ from: location }} replace />;
 }
 
 export default PrivateRouteStudent;

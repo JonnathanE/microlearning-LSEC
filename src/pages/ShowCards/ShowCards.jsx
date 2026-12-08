@@ -1,5 +1,5 @@
-import { useQuery, useQueryClient } from 'react-query';
-import { NavLink } from 'react-router-dom';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { NavLink } from 'react-router';
 import { getCards, deleteCard } from '../../api/apiCallsAdmin';
 import { apiErrorMessage } from '../../api/errors';
 import LayoutAdmin from '../LayoutAdmin/LayoutAdmin';
@@ -11,7 +11,7 @@ import Alert from '../../components/Alert/Alert';
 const ShowCards = () => {
     const queryClient = useQueryClient();
 
-    const { data, error, isFetching } = useQuery(["cards"], getCards);
+    const { data, error, isFetching } = useQuery({ queryKey: ["cards"], queryFn: getCards });
 
     const MySwal = withReactContent(Swal);
 
@@ -28,7 +28,7 @@ const ShowCards = () => {
             if (result.isConfirmed) {
                 try {
                     await deleteCard(cardId);
-                    queryClient.invalidateQueries("cards");
+                    queryClient.invalidateQueries({ queryKey: ['cards'] });
                     Swal.fire('¡Eliminado!', 'Su archivo ha sido eliminado', 'success')
                 } catch (error) {
                     MySwal.fire({

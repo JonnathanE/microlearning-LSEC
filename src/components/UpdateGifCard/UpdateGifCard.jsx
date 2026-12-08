@@ -1,23 +1,14 @@
 import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
-import * as yup from 'yup';
+import { z } from 'zod';
 import { imageFile, IMAGE_ACCEPT } from '../../utils/imageFile';
-import { yupResolver } from '@hookform/resolvers/yup';
+import { zodResolver } from '@hookform/resolvers/zod';
 import { updateCardGif } from '../../api/apiCallsAdmin';
 import { apiErrorMessage } from '../../api/errors';
 import Spinner from '../Spinner/Spinner';
 import Swal from 'sweetalert2';
 import withReactContent from 'sweetalert2-react-content';
-import tw from 'twin.macro';
 import ShowImage from '../ShowImage/ShowImage';
-
-const Form = tw.form`
-    flex flex-col gap-6 justify-center items-center mb-4
-`;
-
-const FormGroup = tw.div`
-    w-full flex flex-col
-`;
 
 const UpdateGifCard = ({ content }) => {
 
@@ -25,14 +16,14 @@ const UpdateGifCard = ({ content }) => {
 
     const MySwal = withReactContent(Swal)
 
-    // yup schema to validate inputs
-    const schema = yup.object().shape({
+    // zod schema to validate inputs
+    const schema = z.object({
         gif: imageFile('el GIF')
     });
 
     // initialize the React Hook Form methods
     const { register, handleSubmit, reset, formState: { errors } } = useForm({
-        resolver: yupResolver(schema)
+        resolver: zodResolver(schema)
     });
 
     // submit icon method
@@ -71,15 +62,15 @@ const UpdateGifCard = ({ content }) => {
     )
 
     const imageForm = () => (
-        <Form onSubmit={handleSubmit(clickSubmitIcon)}>
-            <FormGroup>
+        <form className='flex flex-col gap-6 justify-center items-center mb-4' onSubmit={handleSubmit(clickSubmitIcon)}>
+            <div className='w-full flex flex-col'>
                 <label htmlFor="gifFile">Gif de la lengua de señas
                 </label>
                 <input type='file' accept={IMAGE_ACCEPT} {...register('gif')} id='gifFile' />
                 {errors.gif && errorValidator(errors.gif.message)}
-            </FormGroup>
+            </div>
             <input type='submit' className="w-40 p-3 rounded-xl bg-bookmark-cyan-500 hover:bg-bookmark-cyan-400 text-white font-bold cursor-pointer" value='Actualizar Gif' />
-        </Form>
+        </form>
     )
 
     // shows loading when submit is executing

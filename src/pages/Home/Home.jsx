@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react';
-import { NavLink } from 'react-router-dom';
-import { useQuery } from 'react-query';
-import tw, { styled } from 'twin.macro';
+import { NavLink } from 'react-router';
+import { useQuery } from '@tanstack/react-query';
 import { getModulesHome, getCompleteLearn } from '../../api/apiCallsUser';
 import Navbar from '../../components/Navbar/Navbar';
 import Alert from '../../components/Alert/Alert';
@@ -11,20 +10,12 @@ import starIcon from '../../img/star.svg';
 import Backdrops from '../../components/Backdrops/BackdropTW';
 import Section from '../../components/Section/Section';
 
-const Content = styled.div`
-    ${tw`
-            w-full min-h-screen font-sans text-gray-900 dark:bg-gray-800
-        `
-    }
-    ${({ active }) => active ? tw`overflow-hidden h-screen` : tw``}
-`;
-
 const Home = () => {
 
 
     const [completeLearn, setCompleteLearn] = useState([]);
 
-    const { data, error, isFetching } = useQuery(["home", "modules"], getModulesHome);
+    const { data, error, isFetching } = useQuery({ queryKey: ["home", "modules"], queryFn: getModulesHome });
 
     const loadCompleteLearn = async () => {
         try {
@@ -52,14 +43,14 @@ const Home = () => {
     )
 
     return (
-        <Content active={false}>
+        <div className='w-full min-h-screen font-sans text-gray-900 dark:bg-gray-800'>
 
             <Navbar activeMenu="Learn" />
 
             {isFetching && <Backdrops />}
             {error && showError()}
 
-            <div className='flex flex-wrap-reverse gap-y-24 justify-between py-12 px-6 mx-auto max-w-screen-xl sm:px-8 md:px-12 lg:px-16 xl:px-24'>
+            <div className='flex flex-wrap-reverse gap-y-24 justify-between py-12 px-6 mx-auto max-w-(--breakpoint-xl) sm:px-8 md:px-12 lg:px-16 xl:px-24'>
 
                 <div className='relative z-10 w-full md:w-3/4'>
 
@@ -82,7 +73,7 @@ const Home = () => {
                     </div>
                 </div>
             </div>
-        </Content>
+        </div>
     )
 }
 

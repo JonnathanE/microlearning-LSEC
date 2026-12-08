@@ -1,16 +1,12 @@
-import { Route, Redirect, useLocation } from 'react-router-dom';
+import { Navigate, useLocation } from 'react-router';
 import useAuth from '../auth/useAuth';
 
-const PrivateRouteAdmin = ({ component: Component, ...rest }) => {
-
+// Renders the page only for an admin; otherwise sends them to the admin sign-in and back here afterwards
+const PrivateRouteAdmin = ({ children }) => {
     const auth = useAuth();
     const location = useLocation();
 
-    return (
-        <Route {...rest}>
-            {auth.isAdmin() ? <Component /> : <Redirect to={{ pathname: '/admin/signin', state: { from: location } }} />}
-        </Route>
-    )
+    return auth.isAdmin() ? children : <Navigate to='/admin/signin' state={{ from: location }} replace />;
 }
 
 export default PrivateRouteAdmin;

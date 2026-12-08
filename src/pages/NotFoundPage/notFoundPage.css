@@ -1,6 +1,9 @@
 @import url('https://fonts.googleapis.com/css?family=Montserrat:400,600,700');
 @import url('https://fonts.googleapis.com/css?family=Catamaran:400,800');
-
+/* In a layer so that, as in Tailwind 3, Tailwind's utilities win over these rules.
+   These rules apply to the whole app, not only to the 404 page. The margins of body and h2
+   were removed: Tailwind 3's preflight always overrode them. */
+@layer base {
 .error-container {
     text-align : center;
     font-size  : 106px;
@@ -124,7 +127,6 @@
 
 body {
     background-color: #fff;
-    margin-bottom   : 50px;
 }
 
 html,
@@ -138,7 +140,6 @@ textarea {
 
 h2 {
     text-align: center;
-    margin    : 30px 15px;
 }
 
 .zoom-area {
@@ -166,4 +167,5 @@ a.more-link {
     text-decoration : none;
     margin-top      : 50px;
     letter-spacing  : 1px;
+}
 }

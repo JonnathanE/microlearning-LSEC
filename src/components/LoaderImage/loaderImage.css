@@ -1,3 +1,5 @@
+/* In a layer so that Tailwind's utilities win over these rules, as in Tailwind 3 */
+@layer components {
 .loaderImage {
     width              : 175px;
     height             : 80px;
@@ -49,4 +51,5 @@
     100% {
         transform: rotate(-360deg);
     }
+}
 }
