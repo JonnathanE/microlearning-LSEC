@@ -30,13 +30,13 @@ const Navbar = ({ activeMenu = "Home" }) => {
             <div className={`inset-0 transition-all z-20 md:static md:bg-transparent md:flex items-center justify-center space-y-8 md:space-y-0 md:space-x-8 flex-col md:flex-row lg:space-x-14 bg-white/70 backdrop-blur-xl dark:bg-gray-800/90 ${sidebarOpen ? 'fixed flex' : 'hidden'}`}>
                 <ul className='flex flex-col md:flex-row items-center space-y-6 md:space-y-0 md:space-x-6 lg:md:-x-8 dark:text-white'>
 
-                    {auth?.isLogged() &&
+                    {auth.isLogged() &&
                         <>
                             <div className="flex gap-3 items-center px-4 py-2 sm:hidden">
                                 <img className="w-10 h-10 rounded-full object-cover" src={avatar} alt="Extra small avatar" />
                                 <div className="flex flex-col truncate">
                                     <span className="font-bold text-ellipsis overflow-hidden ...">
-                                        {auth?.user.name}
+                                        {auth.user?.name}
                                     </span>
                                     {/* <NavLink to='/' className="text-bookmark-cyan-500">
                                     Ver perfil
@@ -56,7 +56,7 @@ const Navbar = ({ activeMenu = "Home" }) => {
                         </div>
                         <div className='h-0.5 bg-bookmark-cyan-500 scale-x-0 group-hover:scale-100 transition-transform origin-left rounded-full duration-300 ease-out'></div>
                     </li>
-                    {auth?.isLogged()
+                    {auth.isLogged()
                         ? <>
                             <li className={navItemClass(activeMenu === 'Learn')}>
                                 <div className='flex items-center gap-2'>
@@ -95,7 +95,7 @@ const Navbar = ({ activeMenu = "Home" }) => {
                 </ul>
             </div>
             <div className='hidden md:flex md:flex-row items-center md:space-y-0 md:space-x-1'>
-                {auth?.isLogged()
+                {auth.isLogged()
                     ? <UserDropdown />
                     :
                     <>

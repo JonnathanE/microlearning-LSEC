@@ -37,7 +37,7 @@ const UserDropsown = () => {
                             <img className="w-10 h-10 rounded-full object-cover" src={avatar} alt="Extra small avatar" />
                             <div className="flex flex-col truncate">
                                 <span className="font-bold text-ellipsis overflow-hidden ...">
-                                    {auth?.user.name}
+                                    {auth.user?.name}
                                 </span>
                                 {/* <NavLink to='/' className="text-bookmark-cyan-500">
                                     Ver perfil

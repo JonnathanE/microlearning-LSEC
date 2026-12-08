@@ -42,7 +42,7 @@ const AddCard = () => {
         formData.append('lesson', data.lesson);
         formData.append('correctAnswer', data.correctAnswer);
         formData.append('wrongAnswer', data.wrongAnswer);
-        formData.append('gif', data.gif[0]);
+        formData.append('gif', data.gif);
         try {
             await addCard(formData);
             setLoading(false);

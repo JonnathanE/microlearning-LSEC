@@ -29,7 +29,7 @@ const UpdateImage = ({ content }) => {
     // submit icon method
     const clickSubmitIcon = data => {
         let formData = new FormData();
-        formData.append('gif', data.gif[0]);
+        formData.append('gif', data.gif);
         MySwal.fire({
             title: <p>¿Quieres guardar los cambios?</p>,
             showCancelButton: true,

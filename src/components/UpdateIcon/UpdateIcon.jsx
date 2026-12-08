@@ -30,7 +30,7 @@ const UpdateIcon = ({ lesson, onUpdated }) => {
     // submit icon method
     const clickSubmitIcon = data => {
         let formData = new FormData();
-        formData.append('icon', data.icon[0]);
+        formData.append('icon', data.icon);
         MySwal.fire({
             title: <p>¿Quieres guardar los cambios?</p>,
             showCancelButton: true,

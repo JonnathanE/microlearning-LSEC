@@ -1,7 +1,7 @@
 import { render, screen, fireEvent } from '@testing-library/react';
 import useClickAway from './useClickAway';
 
-const Box = ({ onClickAway }) => {
+const Box = ({ onClickAway }: { onClickAway: () => void }) => {
     const ref = useClickAway(onClickAway);
     return (
         <>

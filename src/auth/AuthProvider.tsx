@@ -1,10 +1,30 @@
-import { createContext, useEffect, useState } from 'react';
+import { createContext, useEffect, useState, type ReactNode } from 'react';
 import Swal from 'sweetalert2';
-import { getUser, isAdminSession, saveUser, saveAdmin, clearSession, onSessionEnd } from './session';
+import type { Session } from '../types/api';
+import { clearSession, getUser, isAdminSession, onSessionEnd, saveAdmin, saveUser } from './session';
 
-export const AuthContext = createContext();
+export interface Auth {
+    user: Session | null;
+    login(user: Session): void;
+    logout(): void;
+    isLogged(): boolean;
+    loginAdmin(user: Session): void;
+    isAdmin(): boolean;
+}
 
-const AuthProvider = ({ children }) => {
+// without a provider (e.g. a component rendered alone in a test) nobody is signed in
+const signedOut: Auth = {
+    user: null,
+    login() {},
+    logout() {},
+    isLogged: () => false,
+    loginAdmin() {},
+    isAdmin: () => false,
+};
+
+export const AuthContext = createContext<Auth>(signedOut);
+
+const AuthProvider = ({ children }: { children: ReactNode }) => {
 
     const [user, setUser] = useState(getUser);
     const [admin, setAdmin] = useState(isAdminSession);
@@ -24,7 +44,7 @@ const AuthProvider = ({ children }) => {
         }
     }), []);
 
-    const contextValue = {
+    const contextValue: Auth = {
         user,
         login(user) {
             saveUser(user);
@@ -45,11 +65,11 @@ const AuthProvider = ({ children }) => {
         isAdmin() {
             return admin;
         }
-    }
+    };
 
     return <AuthContext.Provider value={contextValue}>
         {children}
-    </AuthContext.Provider>
-}
+    </AuthContext.Provider>;
+};
 
 export default AuthProvider;

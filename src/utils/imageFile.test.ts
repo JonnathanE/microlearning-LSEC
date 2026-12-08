@@ -1,11 +1,11 @@
 import { z } from 'zod';
 import { imageFile, MAX_ICON_SIZE } from './imageFile';
 
-const fileList = (type, size) => [{ type, size }];
+const fileList = (type: string, size: number) => [new File([new Uint8Array(size)], 'image', { type })];
 // first error message, as react-hook-form shows it, or null when valid
-const validate = (schema, value) => {
+const validate = (schema: z.ZodType, value: unknown) => {
     const result = schema.safeParse(value);
-    return result.success ? null : result.error.issues[0].message;
+    return result.success ? null : (result.error.issues[0]?.message ?? null);
 };
 
 describe('imageFile', () => {
@@ -26,8 +26,10 @@ describe('imageFile', () => {
         expect(validate(imageFile('el GIF'), fileList('image/gif', 9 * 1024 * 1024))).toBeNull();
     });
 
-    test('works inside an object schema', () => {
+    test('gives the selected file', () => {
         const schema = z.object({ icon });
-        expect(validate(schema, { icon: fileList('image/png', 100) })).toBeNull();
+        const files = fileList('image/png', 100);
+        expect(validate(schema, { icon: files })).toBeNull();
+        expect(schema.parse({ icon: files }).icon).toBe(files[0]);
     });
 });

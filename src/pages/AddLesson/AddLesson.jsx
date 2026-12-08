@@ -37,7 +37,7 @@ const AddLesson = () => {
         setLoading(true);
         formData.append('name', data.name);
         formData.append('module', data.module);
-        formData.append('icon', data.icon[0]);
+        formData.append('icon', data.icon);
         try {
             await addLesson(formData);
             setLoading(false);

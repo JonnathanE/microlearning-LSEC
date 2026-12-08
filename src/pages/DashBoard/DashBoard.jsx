@@ -14,7 +14,7 @@ const DashBoard = () => {
                 Panel Administrativo
             </h1>
             <h2 className='mb-3 font-bold'>
-                Bienvenido <span className='text-bookmark-cyan-400'>{auth?.user.name}</span>
+                Bienvenido <span className='text-bookmark-cyan-400'>{auth.user?.name}</span>
             </h2>
             <div className='flex flex-col'>
                 <ul>

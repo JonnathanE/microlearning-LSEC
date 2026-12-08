@@ -31,7 +31,7 @@ const LandingPage = () => {
             aprendizaje
           </p>
           <div className="flex pt-8 space-x-4 sm:space-x-6">
-            {!auth?.isLogged() && (
+            {!auth.isLogged() && (
               <>
                 <NavLink
                   to="/signin"

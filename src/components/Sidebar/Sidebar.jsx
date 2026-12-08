@@ -99,7 +99,7 @@ const Sidebar = () => {
                             <MdSettingsApplications />
                             <li className='text-sm font-semibold text-gray-500 ml-[10px] dark:text-white'>Configuración</li>
                         </li>
-                        <Link to='/' onClick={auth?.logout}>
+                        <Link to='/' onClick={auth.logout}>
                             <li className='flex items-center p-[5px] cursor-pointer hover:bg-bookmark-cyan-100 dark:hover:bg-gray-600'>
                                 <MdExitToApp />
                                 <li className='text-sm font-semibold text-gray-500 ml-[10px] dark:text-white'>Cerrar sesión</li>

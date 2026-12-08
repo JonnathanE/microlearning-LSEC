@@ -38,8 +38,8 @@ const AddMicrolearning = () => {
         let formData = new FormData();
         formData.append('title', data.title);
         formData.append('lesson', data.lesson);
-        formData.append('image', data.image[0]);
-        formData.append('gif', data.gif[0]);
+        formData.append('image', data.image);
+        formData.append('gif', data.gif);
         try {
             await addMicrolearning(formData);
             setLoading(false);

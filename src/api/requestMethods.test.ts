@@ -1,17 +1,17 @@
+import { AxiosError, type AxiosResponse, type InternalAxiosRequestConfig } from 'axios';
+import { getUser, onSessionEnd, saveUser } from '../auth/session';
 import { apiClient } from './requestMethods';
-import { saveUser, getUser, onSessionEnd } from '../auth/session';
+
+const session = (token: string) => ({ token, name: 'Gwen', email: 'gwen@gmail.com' });
 
 // answers every request with the given status and records the headers sent
-const respondWith = status => {
-    const sent = [];
-    apiClient.defaults.adapter = async config => {
+const respondWith = (status: number) => {
+    const sent: InternalAxiosRequestConfig['headers'][] = [];
+    apiClient.defaults.adapter = async (config: InternalAxiosRequestConfig) => {
         sent.push(config.headers);
-        const response = { status, data: {}, headers: {}, config };
+        const response: AxiosResponse = { status, statusText: '', data: {}, headers: {}, config };
         if (status >= 400) {
-            const error = new Error(`Request failed with status code ${status}`);
-            error.config = config;
-            error.response = response;
-            throw error;
+            throw new AxiosError(`Request failed with status code ${status}`, undefined, config, null, response);
         }
         return response;
     };
@@ -24,15 +24,15 @@ describe('apiClient', () => {
     test('reads the token on every request', async () => {
         const sent = respondWith(200);
         await apiClient.get('/module');
-        saveUser({ token: 'abc' });
+        saveUser(session('abc'));
         await apiClient.get('/module');
-        expect(sent[0].Authorization).toBeUndefined();
-        expect(sent[1].Authorization).toBe('Bearer abc');
+        expect(sent[0]?.Authorization).toBeUndefined();
+        expect(sent[1]?.Authorization).toBe('Bearer abc');
     });
 
     test('ends the session when the API rejects the token', async () => {
         respondWith(401);
-        saveUser({ token: 'expired' });
+        saveUser(session('expired'));
         const listener = vi.fn();
         const unsubscribe = onSessionEnd(listener);
         await expect(apiClient.get('/user')).rejects.toThrow();

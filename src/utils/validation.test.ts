@@ -1,8 +1,9 @@
+import type { z } from 'zod';
 import { requiredString, requiredEmail, positiveInteger } from './validation';
 
-const validate = (schema, value) => {
+const validate = (schema: z.ZodType, value: unknown) => {
     const result = schema.safeParse(value);
-    return result.success ? null : result.error.issues[0].message;
+    return result.success ? null : (result.error.issues[0]?.message ?? null);
 };
 
 describe('requiredString', () => {
