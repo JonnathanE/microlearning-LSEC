@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { NavLink, useParams } from 'react-router-dom';
 import { getLessonById } from '../../api/apiCallsAdmin';
-import { API } from '../../config';
+import { apiErrorMessage } from '../../api/errors';
 import ShowImage from '../../components/ShowImage/ShowImage';
 import Swal from 'sweetalert2'
 import withReactContent from 'sweetalert2-react-content'
@@ -35,7 +35,7 @@ const ViewLesson = () => {
             MySwal.fire({
                 icon: 'error',
                 title: 'Oops...',
-                text: 'No se encontraron los datos. Intente de nuevo.'
+                text: apiErrorMessage(error, 'No se encontraron los datos. Intente de nuevo.')
             })
         }
     }
@@ -47,7 +47,7 @@ const ViewLesson = () => {
     const card = () => (
         <div className="w-full flex flex-col lg:flex-row justify-around">
             <div className="w-56 h-56">
-                <ShowImage styles='w-56 h-56' name={lesson.name} url_buffer={`${API}/lesson/icon/${lesson._id}`} />
+                <ShowImage styles='w-56 h-56' name={lesson.name} url={lesson.icon_url?.url} />
             </div>
             <div className="w-3/5">
                 <div className="p-5 border rounded-xl flex flex-col gap-3">

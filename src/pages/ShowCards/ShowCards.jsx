@@ -1,6 +1,7 @@
 import { useQuery, useQueryClient } from 'react-query';
 import { NavLink } from 'react-router-dom';
 import { getCards, deleteCard } from '../../api/apiCallsAdmin';
+import { apiErrorMessage } from '../../api/errors';
 import LayoutAdmin from '../LayoutAdmin/LayoutAdmin';
 import Backdrops from '../../components/Backdrops/Backdrops';
 import Swal from 'sweetalert2';
@@ -33,7 +34,7 @@ const ShowCards = () => {
                     MySwal.fire({
                         icon: 'error',
                         title: 'Oops...',
-                        text: 'Hubo un error al eliminar la Carta de conocimiento. Intente de nuevo'
+                        text: apiErrorMessage(error, 'Hubo un error al eliminar la Carta de conocimiento. Intente de nuevo')
                     })
                 }
             }

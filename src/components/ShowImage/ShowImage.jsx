@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import LoaderImage from '../../components/LoaderImage/LoaderImage';
 
-const ShowImage = ({ name, url, styles, url_buffer, alternative = 'Cargando recurso...', styleLazy = 'not' }) => {
+const ShowImage = ({ name, url, styles, alternative = 'Cargando recurso...', styleLazy = 'not' }) => {
 
     const [loaded, setLoaded] = useState(false);
 
@@ -12,7 +12,7 @@ const ShowImage = ({ name, url, styles, url_buffer, alternative = 'Cargando recu
     return (
         <>
             <img
-                src={url_buffer ? url_buffer : url}
+                src={url}
                 alt={name}
                 className={styles ? styles : 'w-32 h-32 sm:w-72 sm:h-72'}
                 style={{ display: loaded ? 'block' : 'none' }}

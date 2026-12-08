@@ -1,26 +1,12 @@
 describe('Module', () => {
     beforeEach(() => {
 
-        cy.request('POST', 'http://localhost:5000/api/testing/reset')
-
-        const admin = {
-            name: 'jonnathan',
-            email: 'jonnathan@gmail.com',
-            password: '1234',
-            roles: [
-                'student',
-                'admin'
-            ]
-        }
-
-        cy.request('POST', 'http://localhost:5000/api/auth/signup', admin)
-
-        cy.loginAdmin({ email: admin.email, password: admin.password })
+        cy.setupAdmin()
     })
 
     it('CP14 create a model', () => {
-        cy.contains('PANEL ADMIN')
-        cy.get('[data-testid="nav-admin-list-module"] a').eq(1).click()
+        cy.contains('Panel Administrativo')
+        cy.visit('/admin/module/create')
         cy.get('input:first').type(1)
         cy.get('input:last').type('Modulo Uno')
         cy.get('input[value="Crear"]').click()
@@ -29,16 +15,16 @@ describe('Module', () => {
     });
 
     it('CP15 create module fails because it does not enter a number in input', () => {
-        cy.contains('PANEL ADMIN')
-        cy.get('[data-testid="nav-admin-list-module"] a').eq(1).click()
+        cy.contains('Panel Administrativo')
+        cy.visit('/admin/module/create')
         cy.get('input').eq(1).type('Modulo Uno')
         cy.get('input[value="Crear"]').click()
         cy.contains('number must be a `number` type, but the final value was: `NaN` (cast from the value `""`')
     });
 
     it('CP16 create module fails because it does not enter a name in input', () => {
-        cy.contains('PANEL ADMIN')
-        cy.get('[data-testid="nav-admin-list-module"] a').eq(1).click()
+        cy.contains('Panel Administrativo')
+        cy.visit('/admin/module/create')
         cy.get('input').eq(0).type(1)
         cy.get('input[value="Crear"]').click()
         cy.contains('Requiere que ingrese un nombre para el módulo')
@@ -50,14 +36,14 @@ describe('Module', () => {
             name: "Modulo Dos"
         }
         cy.createModule({ number: newModule.number, name: newModule.name })
-        cy.contains('PANEL ADMIN')
-        cy.get('[data-testid="nav-admin-list-module"] a').eq(1).click()
+        cy.contains('Panel Administrativo')
+        cy.visit('/admin/module/create')
         cy.get('input:first').type(1)
         cy.get('input:last').type('Modulo Dos')
         cy.get('input[value="Crear"]').click()
         cy.get('.swal2-confirm').click()
         cy.get('.swal2-error')
-        cy.contains('El módulo ya está creado')
+        cy.contains('El número ya existe')
     });
 
     it('CP18 list all modules', () => {
@@ -66,8 +52,8 @@ describe('Module', () => {
             name: "Modulo Dos"
         }
         cy.createModule({ number: newModule.number, name: newModule.name })
-        cy.contains('PANEL ADMIN')
-        cy.get('[data-testid="nav-admin-list-module"] a').eq(0).click()
+        cy.contains('Panel Administrativo')
+        cy.visit('/admin/showmodules')
     });
 
     it('CP19 update info modules', () => {
@@ -78,11 +64,11 @@ describe('Module', () => {
         }
         // create a module
         cy.createModule({ number: newModule.number, name: newModule.name })
-        cy.contains('PANEL ADMIN')
+        cy.contains('Panel Administrativo')
         // go to list all modules
-        cy.get('[data-testid="nav-admin-list-module"] a').eq(0).click()
+        cy.visit('/admin/showmodules')
         // go to update module page
-        cy.get('tbody tr td:last a').click()
+        cy.contains('tbody tr:first button', 'Modificar').click()
         cy.contains(newModule.name)
         // fill out form
         cy.get('[data-testid="inputNumber"]').type(2)
@@ -100,9 +86,9 @@ describe('Module', () => {
             name: "Modulo Dos"
         }
         cy.createModule({ number: newModule.number, name: newModule.name })
-        cy.contains('PANEL ADMIN')
-        cy.get('[data-testid="nav-admin-list-module"] a').eq(0).click()
-        cy.get('tbody tr td:last button:first').click()
+        cy.contains('Panel Administrativo')
+        cy.visit('/admin/showmodules')
+        cy.contains('tbody tr:first button', 'Eliminar').click()
         cy.get('.swal2-confirm').click()
         cy.get('.swal2-success')
         cy.contains('Su archivo ha sido eliminado')

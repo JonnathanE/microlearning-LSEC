@@ -1,21 +1,7 @@
 describe('Create Lesson', () => {
     beforeEach(() => {
 
-        cy.request('POST', 'http://localhost:5000/api/testing/reset')
-
-        const admin = {
-            name: 'jonnathan',
-            email: 'jonnathan@gmail.com',
-            password: '1234',
-            roles: [
-                'student',
-                'admin'
-            ]
-        }
-
-        cy.request('POST', 'http://localhost:5000/api/auth/signup', admin)
-
-        cy.loginAdmin({ email: admin.email, password: admin.password })
+        cy.setupAdmin()
 
         const newModule = {
             number: 1,
@@ -25,10 +11,10 @@ describe('Create Lesson', () => {
     })
 
     it('CP21 create a lesson', () => {
-        cy.contains('PANEL ADMIN')
-        cy.get('[data-testid="nav-admin-list-lesson"] a').eq(1).click()
+        cy.contains('Panel Administrativo')
+        cy.visit('/admin/lesson/create')
         // upload file to the input filed
-        cy.get('input[type=file]').attachFile("charla.svg")
+        cy.get('input[type=file]').selectFile('cypress/fixtures/icon.png')
         // fill out the form
         cy.get('[data-testid="inputName"]').type('Frutas')
         cy.get('select').select(1)
@@ -39,21 +25,21 @@ describe('Create Lesson', () => {
     });
 
     it('CP22 the lesson is not created if you do not enter the icon', () => {
-        cy.contains('PANEL ADMIN')
-        cy.get('[data-testid="nav-admin-list-lesson"] a').eq(1).click()
+        cy.contains('Panel Administrativo')
+        cy.visit('/admin/lesson/create')
         // fill out the form
         cy.get('[data-testid="inputName"]').type('Frutas')
         cy.get('select').select(1)
         // upload
         cy.get('input[value="Crear"]').click()
-        cy.contains('El icono debe ser 1MB')
+        cy.contains('Debe seleccionar el ícono')
     });
 
     it('CP23 the lesson is not created if the name is not entered', () => {
-        cy.contains('PANEL ADMIN')
-        cy.get('[data-testid="nav-admin-list-lesson"] a').eq(1).click()
+        cy.contains('Panel Administrativo')
+        cy.visit('/admin/lesson/create')
         // upload file to the input filed
-        cy.get('input[type=file]').attachFile("charla.svg")
+        cy.get('input[type=file]').selectFile('cypress/fixtures/icon.png')
         // fill out the form
         cy.get('select').select(1)
         // upload
@@ -62,10 +48,10 @@ describe('Create Lesson', () => {
     });
 
     it('CP24 the lesson is not created if I do not select the module', () => {
-        cy.contains('PANEL ADMIN')
-        cy.get('[data-testid="nav-admin-list-lesson"] a').eq(1).click()
+        cy.contains('Panel Administrativo')
+        cy.visit('/admin/lesson/create')
         // upload file to the input filed
-        cy.get('input[type=file]').attachFile("charla.svg")
+        cy.get('input[type=file]').selectFile('cypress/fixtures/icon.png')
         // fill out the form
         cy.get('[data-testid="inputName"]').type('Frutas')
         // upload
@@ -81,26 +67,26 @@ describe('Lesson', () => {
     })
 
     it('CP25 list all lessons', () => {
-        cy.contains('PANEL ADMIN')
+        cy.contains('Panel Administrativo')
         // go to list all lessons
-        cy.get('[data-testid="nav-admin-list-lesson"] a').eq(0).click()
+        cy.visit('/admin/showlessons')
     });
 
     it('CP26 view info lesson', () => {
-        cy.contains('PANEL ADMIN')
+        cy.contains('Panel Administrativo')
         // go to list all lessons
-        cy.get('[data-testid="nav-admin-list-lesson"] a').eq(0).click()
+        cy.visit('/admin/showlessons')
         // go to update module page
-        cy.get('tbody tr td:last a:first').click()
+        cy.contains('tbody tr:first button', 'Ver más').click()
         cy.contains('Frutas')
     });
 
     it('CP27 update lesson', () => {
-        cy.contains('PANEL ADMIN')
+        cy.contains('Panel Administrativo')
         // go to list all lessons
-        cy.get('[data-testid="nav-admin-list-lesson"] a').eq(0).click()
+        cy.visit('/admin/showlessons')
         // go to update module page
-        cy.get('tbody tr td:last a:last').click()
+        cy.contains('tbody tr:first button', 'Modificar').click()
         // fill out form
         cy.get('[data-testid="inputName"]').type('Lesson test')
         cy.get('select').select(1)
@@ -112,11 +98,11 @@ describe('Lesson', () => {
     });
 
     it('CP28 delete lesson', () => {
-        cy.contains('PANEL ADMIN')
+        cy.contains('Panel Administrativo')
         // go to list all lessons
-        cy.get('[data-testid="nav-admin-list-lesson"] a').eq(0).click()
+        cy.visit('/admin/showlessons')
         // click delete button
-        cy.get('tbody tr td:last button:first').click()
+        cy.contains('tbody tr:first button', 'Eliminar').click()
         // delete confirm
         cy.get('.swal2-confirm').click()
         cy.get('.swal2-success')

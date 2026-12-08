@@ -4,6 +4,7 @@ import * as yup from 'yup';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useParams } from 'react-router-dom';
 import { updateModule, getModuleById } from '../../api/apiCallsAdmin';
+import { apiErrorMessage } from '../../api/errors';
 import tw from 'twin.macro';
 import LayoutAdmin from '../LayoutAdmin/LayoutAdmin';
 import Spinner from '../../components/Spinner/Spinner';
@@ -56,7 +57,7 @@ const UpdateModule = () => {
             MySwal.fire({
                 icon: 'error',
                 title: 'Oops...',
-                text: 'Lo sentimos, no se pudieron encontrar los datos'
+                text: apiErrorMessage(error, 'Lo sentimos, no se pudieron encontrar los datos')
             })
         }
     }
@@ -81,7 +82,12 @@ const UpdateModule = () => {
                     MySwal.fire('¡Módulo actualizado con éxito!', '', 'success');
                 } catch (error) {
                     setLoading(false);
-                    MySwal.fire('¡Gurdado!', '', 'success');
+                    // a duplicated number or name answers 409 with its own message
+                    MySwal.fire({
+                        icon: 'error',
+                        title: 'Oops...',
+                        text: apiErrorMessage(error, 'Hubo un error al actualizar el módulo. Intente de nuevo.')
+                    });
                     loadSingleModule(moduleId);
                 }
             }

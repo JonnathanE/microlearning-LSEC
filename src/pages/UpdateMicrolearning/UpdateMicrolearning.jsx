@@ -4,6 +4,7 @@ import * as yup from 'yup';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useParams } from 'react-router-dom';
 import { updateMicrolearning, getLessons, getMicrolearningById } from '../../api/apiCallsAdmin';
+import { apiErrorMessage } from '../../api/errors';
 import tw from 'twin.macro';
 import LayoutAdmin from '../LayoutAdmin/LayoutAdmin';
 import Spinner from '../../components/Spinner/Spinner';
@@ -69,7 +70,7 @@ const UpdateMicrolearning = () => {
                     MySwal.fire({
                         icon: 'error',
                         title: 'Oops...',
-                        text: 'Hubo un error al actualizar los datos. Intente de nuevo.'
+                        text: apiErrorMessage(error, 'Hubo un error al actualizar los datos. Intente de nuevo.')
                     })
                 }
             }
@@ -84,7 +85,7 @@ const UpdateMicrolearning = () => {
             MySwal.fire({
                 icon: 'error',
                 title: 'Oops...',
-                text: 'Hubo un error al actualizar los datos. Intente de nuevo.'
+                text: apiErrorMessage(error, 'Hubo un error al actualizar los datos. Intente de nuevo.')
             })
         }
     }
@@ -98,7 +99,7 @@ const UpdateMicrolearning = () => {
             MySwal.fire({
                 icon: 'error',
                 title: 'Oops...',
-                text: 'Hubo un error al cargar los datos. Intente de nuevo'
+                text: apiErrorMessage(error, 'Hubo un error al cargar los datos. Intente de nuevo')
             })
 
         }

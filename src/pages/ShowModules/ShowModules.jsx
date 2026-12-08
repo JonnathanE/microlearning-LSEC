@@ -1,6 +1,7 @@
 import { useQuery, useQueryClient } from 'react-query';
 import { NavLink } from 'react-router-dom';
 import { getModules, deleteModule } from '../../api/apiCallsAdmin';
+import { apiErrorMessage } from '../../api/errors';
 import LayoutAdmin from '../LayoutAdmin/LayoutAdmin';
 import Backdrops from '../../components/Backdrops/Backdrops';
 import Swal from 'sweetalert2';
@@ -39,7 +40,8 @@ const ShowModules = () => {
                     MySwal.fire({
                         icon: 'error',
                         title: 'Oops...',
-                        text: 'No se pudo eliminar el módulo'
+                        // 409 when the module still has lessons
+                        text: apiErrorMessage(error, 'No se pudo eliminar el módulo')
                     })
                 }
             }

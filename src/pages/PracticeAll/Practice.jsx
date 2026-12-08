@@ -1,4 +1,4 @@
-import { useState, Suspense, lazy } from 'react';
+import { useState, useMemo, Suspense, lazy } from 'react';
 import { NavLink, useParams, Redirect } from 'react-router-dom';
 import { useQuery } from 'react-query';
 import { getAllCards } from '../../api/apiCallsUser';
@@ -9,12 +9,9 @@ import Backdrops from '../../components/Backdrops/BackdropTW';
 import Alert from '../../components/Alert/Alert';
 import { AiOutlineClose, AiFillCheckCircle, AiFillCloseCircle } from "react-icons/ai";
 import { FaGraduationCap } from "react-icons/fa";
+import { shuffle } from '../../utils/shuffle';
 
 const ShowImage = lazy(() => import('../../components/ShowImage/ShowImage'));
-
-/**
- * * Hacer aleatorio las opciones
- */
 
 const ButtonCheck = stylesTW.button`
     ${tw`
@@ -62,6 +59,12 @@ const Practice = () => {
         ["practiceAll", lessonId],
         () => getAllCards(lessonId),
         { keepPreviousData: true, staleTime: 5000, refetchOnWindowFocus: false }
+    );
+
+    // shuffled once per card, so the answers keep their place while the user selects one
+    const answers = useMemo(
+        () => data?.map(card => shuffle([card.correctAnswer, card.wrongAnswer])) ?? [],
+        [data]
     );
 
     const redirectLearn = () => {
@@ -195,14 +198,12 @@ const Practice = () => {
                                                         </Suspense>
                                                         <div className='w w-full flex flex-col sm:flex-row items-center justify-around gap-1 flex-wrap'>
 
-                                                            <label className='flex justify-center items-center gap-2 w-full sm:w-72 h-13 px-8 cursor-pointer bg-bookmark-cyan-500 font-medium text-white rounded-xl whitespace-nowrap hover:shadow-primary transition-shadow duration-300'>
-                                                                <input type="radio" name='answer' value={d.correctAnswer} onChange={onChangeValue} className="w-5 h-5 text-orange-500 bg-white rounded border border-gray-400 focus:outline-none focus:ring-orange-500" />
-                                                                {d.correctAnswer}
-                                                            </label>
-                                                            <label className='flex justify-center items-center gap-2 w-full sm:w-72 h-13 px-8 cursor-pointer bg-bookmark-cyan-500 font-medium text-white rounded-xl whitespace-nowrap hover:shadow-primary transition-shadow duration-300'>
-                                                                <input type="radio" name='answer' value={d.wrongAnswer} onChange={onChangeValue} className="w-5 h-5 text-orange-500 bg-white rounded border border-gray-400 focus:outline-none focus:ring-orange-500" />
-                                                                {d.wrongAnswer}
-                                                            </label>
+                                                            {answers[i]?.map(answer => (
+                                                                <label key={answer} className='flex justify-center items-center gap-2 w-full sm:w-72 h-13 px-8 cursor-pointer bg-bookmark-cyan-500 font-medium text-white rounded-xl whitespace-nowrap hover:shadow-primary transition-shadow duration-300'>
+                                                                    <input type="radio" name='answer' value={answer} onChange={onChangeValue} className="w-5 h-5 text-orange-500 bg-white rounded border border-gray-400 focus:outline-none focus:ring-orange-500" />
+                                                                    {answer}
+                                                                </label>
+                                                            ))}
 
                                                         </div>
                                                     </div>

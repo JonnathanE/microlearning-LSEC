@@ -5,6 +5,7 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import { useHistory, useLocation, NavLink } from 'react-router-dom';
 import useAuth from '../../auth/useAuth';
 import { loginUser } from '../../api/apiCallsUser';
+import { apiErrorMessage } from '../../api/errors';
 import tw from 'twin.macro';
 import { useLottie } from "lottie-react";
 import animationBg from '../../animation/85795-man-and-woman-say-hi.json';
@@ -66,7 +67,7 @@ const LoginUser = () => {
             auth.login(res);
             history.push(previusObjectUrl || '/learn')
         } catch (error) {
-            setError(error.response.data.error);
+            setError(apiErrorMessage(error, 'No se pudo conectar con el servidor. Intente de nuevo.'));
             setLoading(false);
         }
     };
