@@ -249,12 +249,12 @@ Diferencias que quedan: la paleta de Tailwind 4 está en `oklch` y cambia los co
 
 En el frontend se puede migrar por partes, con `allowJs` activo durante la transición.
 
-- [ ] `tsconfig.json` con `strict`, `noUncheckedIndexedAccess`, `verbatimModuleSyntax` y `jsx: react-jsx`.
-- [ ] Tipos del contrato de la API en `src/types/api.ts`: `User`, `Module`, `Lesson`, `Microlearning`, `Card`, `Asset`, `Paginated<T>` y `ApiError`.
-- [ ] Migrar de abajo hacia arriba: `config` → `api` → `auth` → `hook` → `components` → `pages` → `routes`.
-- [ ] Inferir los tipos de los formularios desde zod (`z.infer`).
-- [ ] Migrar los tests y los specs de Cypress.
-- [ ] Al terminar, `allowJs: false`: no debe quedar ningún `.js` ni `.jsx` en `src/`.
+- [x] `tsconfig.json` con `strict`, `noUncheckedIndexedAccess`, `verbatimModuleSyntax` y `jsx: react-jsx`.
+- [x] Tipos del contrato de la API en `src/types/api.ts`: `User`, `Module`, `Lesson`, `Microlearning`, `Card`, `Asset`, `Paginated<T>` y `ApiError`.
+- [x] Migrar de abajo hacia arriba: `config` → `api` → `auth` → `hook` → `components` → `pages` → `routes`.
+- [x] Inferir los tipos de los formularios desde zod (`z.infer`).
+- [x] Migrar los tests y los specs de Cypress.
+- [x] Al terminar, `allowJs: false`: no debe quedar ningún `.js` ni `.jsx` en `src/`.
 
 ## Fase 7 — Calidad y release
 
