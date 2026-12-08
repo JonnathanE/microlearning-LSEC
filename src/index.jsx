@@ -1,5 +1,5 @@
-import React from 'react';
-import ReactDOM from 'react-dom';
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
 import Routes from './routes/Routes';
 import {
   QueryClient,
@@ -13,14 +13,13 @@ import './index.css';
 
 const queryClient = new QueryClient()
 
-ReactDOM.render(
+createRoot(document.getElementById('root')).render(
   <QueryClientProvider client={queryClient}>
-    <React.StrictMode>
+    <StrictMode>
       <AuthProvider>
         <Routes />
         {/* <ReactQueryDevtools /> */}
       </AuthProvider>
-    </React.StrictMode>
-  </QueryClientProvider>,
-  document.getElementById('root')
+    </StrictMode>
+  </QueryClientProvider>
 );

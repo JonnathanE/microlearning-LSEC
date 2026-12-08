@@ -2,8 +2,12 @@ import { useState, useEffect } from 'react';
 import { getLessons } from '../../api/apiCallsAdmin';
 import { getCompleteLearn } from '../../api/apiCallsUser';
 import Navbar from '../../components/Navbar/Navbar';
+import { Chart as ChartJS, ArcElement, Legend, Title, Tooltip } from 'chart.js';
 import { Doughnut } from 'react-chartjs-2';
 import { FaCheckCircle, FaTimesCircle } from "react-icons/fa";
+
+// Chart.js 4 only bundles the parts that are registered
+ChartJS.register(ArcElement, Legend, Title, Tooltip);
 
 const Progress = () => {
 

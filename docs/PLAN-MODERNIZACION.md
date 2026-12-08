@@ -225,7 +225,7 @@ Orden sugerido: quitar `twin.macro` → Tailwind 4 → quitar MUI → React 19 �
 - [x] Quitar `twin.macro`, `babel-plugin-macros`, `@rolldown/plugin-babel` y `@babel/core`. Vite ya no pasa `src/` por Babel.
 - [x] Tailwind 4, con `@tailwindcss/vite` y la configuración en `src/index.css`.
 - [x] Quitar MUI y `@emotion/*`: `Backdrops` con Tailwind y un spinner SVG, `ProgressBar` en lugar de los dos `BorderLinearProgress` y el hook `useClickAway` en lugar de `ClickAwayListener`.
-- [ ] React 19.
+- [x] React 19 con `createRoot`. Arrastra `@testing-library/react` 16 (con `@testing-library/dom` 10, ahora en `devDependencies`), `sweetalert2-react-content` 5, `chart.js` 4 + `react-chartjs-2` 6 (con `ChartJS.register`) y versiones menores de `react-hook-form`, `lottie-react`, `react-router-dom` 5.3 y `react-query` 3.39. Se quitó `@testing-library/user-event`, que no usaba ningún test. `react-query` 3 declara React 18 como máximo: funciona, y se reemplaza en su paso.
 - [ ] React Router.
 - [ ] TanStack Query 5.
 - [ ] zod 4 en lugar de yup.
