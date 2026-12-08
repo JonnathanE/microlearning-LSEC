@@ -7,7 +7,7 @@ Web application to teach Ecuadorian Sign Language (LSEC) through microlearning. 
 
 ## Current state (update as phases complete)
 
-- Phases 0–5 done (phase 5 left one optional item: centralizing `sweetalert2`). Next: phase 6, TypeScript. JavaScript, React 19, Vite 8, pnpm, Node 26, React Router 8 (declarative mode), TanStack Query 5, Tailwind 4 (`@tailwindcss/vite`), react-hook-form + zod 4, Vitest + Testing Library, Cypress 16. Works against API `v3.0.0`.
+- Phases 0–6 done (phase 5 left one optional item: centralizing `sweetalert2`). Next: phase 7, quality and release. TypeScript (strict), React 19, Vite 8, pnpm, Node 26, React Router 8 (declarative mode), TanStack Query 5, Tailwind 4 (`@tailwindcss/vite`), react-hook-form + zod 4, Vitest + Testing Library, Cypress 16. Works against API `v3.0.0`.
 - Target: Node 26, pnpm, Vite, Docker, React 19, TanStack Query, Tailwind 4 without MUI or twin.macro, zod, Vitest, Biome, TypeScript (strict).
 - Phase order: 0 baseline → 1 pnpm + cleanup → 2 Vite + Vitest → 3 Docker → 4 API 3.0 → 5 libraries → 6 TypeScript → 7 quality + release. Do not jump ahead.
 - Out of scope: refresh token, cookies, API versioning and gamification, which belong to `docs/PLAN-EVOLUCION.md` in the API repo.
@@ -19,6 +19,7 @@ pnpm install           # set CYPRESS_INSTALL_BINARY=0 to skip the Cypress binary
 pnpm dev               # Vite dev server (port 3000)
 pnpm build             # production build into ./dist
 pnpm preview           # serve ./dist on port 3000
+pnpm typecheck         # tsc on src/ and cypress/
 pnpm test:run          # Vitest, single run (pnpm test = watch mode)
 pnpm cypress:run       # E2E tests (headless); cypress:open for the UI. See "E2E tests" below
 
@@ -38,7 +39,7 @@ pnpm build && pnpm preview   # in another terminal
 pnpm cypress:run
 ```
 
-Run them against `pnpm preview`, not `pnpm dev`: with the dev server the browser stops loading pages after about 10 tests in the same spec. Shared commands (`setupAdmin`, `createLesson`, `createContent`...) are in `cypress/support/commands.js`; `apiUrl` is read with `Cypress.expose()` (Cypress 16 removed `Cypress.env()`).
+Run them against `pnpm preview`, not `pnpm dev`: with the dev server the browser stops loading pages after about 10 tests in the same spec. Shared commands (`setupAdmin`, `createLesson`, `createContent`...) are in `cypress/support/commands.ts`; `apiUrl` is read with `Cypress.expose()` (Cypress 16 removed `Cypress.env()`).
 
 The API runs from its own repository. Its local `.env` uses `PORT=3000`, which clashes with the frontend: start it with `PORT=5000 docker compose up -d`.
 
@@ -46,20 +47,21 @@ Packages with install scripts must be declared in `allowBuilds` (`pnpm-workspace
 
 Baseline: 18 tests fail, all from before the modernization (see phase 0 in the plan): do not treat them as regressions, but do not add new ones.
 
-Environment variables: `VITE_API_URL` (`<server>/api`, see `.env.example`), read only in `src/config.js`. Vite embeds it at build time.
+Environment variables: `VITE_API_URL` (`<server>/api`, see `.env.example`), read only in `src/config.ts`. Vite embeds it at build time.
 
 ## Structure
 
 ```
-src/index.jsx      entry point (loaded from /index.html): QueryClient, AuthProvider and Routes
-src/routes/        Routes.jsx and guards (Private/Public + Student/Admin) that wrap the page element
-src/auth/          session.js (only module that touches localStorage 'user'/'auth'), AuthProvider, useAuth
+src/index.tsx      entry point (loaded from /index.html): QueryClient, AuthProvider and Routes
+src/routes/        Routes.tsx and guards (Private/Public + Student/Admin) that wrap the page element
+src/auth/          session.ts (only module that touches localStorage 'user'/'auth'), AuthProvider, useAuth
 src/api/           requestMethods (apiClient + interceptors), errors (apiErrorMessage), apiCallsUser, apiCallsAdmin
 src/utils/         validation (zod helpers for required fields), imageFile (zod rule with the API upload limits), shuffle
 src/pages/         one folder per screen, with its test
 src/components/    shared components, with their tests
-src/hook/          useDarkMode
-cypress/           e2e/*.cy.js specs, support/commands.js, fixtures
+src/types/         api.ts: contract of the API v3
+src/hook/          useDarkMode, useClickAway
+cypress/           e2e/*.cy.ts specs, support/commands.ts (custom commands, typed on Cypress.Chainable), fixtures, tsconfig.json
 docs/              modernization plan
 ```
 
@@ -68,9 +70,9 @@ Domain: `Module` → has `Lesson`s → each lesson has `Microlearning`s (learnin
 ## Conventions
 
 - **User-facing text in Spanish**; code comments and identifiers in English.
-- API errors have the form `{ error, code, details? }`: show them with `apiErrorMessage(error, fallback)` from `src/api/errors.js` rather than hardcoding messages.
+- API errors have the form `{ error, code, details? }`: show them with `apiErrorMessage(error, fallback)` from `src/api/errors.ts` rather than hardcoding messages.
 - Pages do not handle 401: the `apiClient` interceptor ends the session and the route guards redirect.
-- Forms validate with zod and `zodResolver`. Use the helpers in `src/utils/validation.js` for required fields, and `imageFile(...)` with `IMAGE_ACCEPT` from `src/utils/imageFile.js` for file inputs.
+- Forms validate with zod and `zodResolver`. Use the helpers in `src/utils/validation.ts` for required fields, and `imageFile(...)` with `IMAGE_ACCEPT` from `src/utils/imageFile.ts` for file inputs (it gives the selected `File`). Type the form values with `z.output<typeof schema>`.
 - All API calls go through `src/api/`; pages do not call axios directly.
 - Match the style of the surrounding file (4-space indentation).
 
@@ -85,14 +87,15 @@ Domain: `Module` → has `Lesson`s → each lesson has `Microlearning`s (learnin
 ## Known pitfalls
 
 - `VITE_API_URL` is embedded at build time: the production image needs `--build-arg VITE_API_URL=...` and a rebuild to change it.
-- Files with JSX must use the `.jsx` extension; Vite does not parse JSX in `.js`.
+- All code is TypeScript (`allowJs: false`); files with JSX use `.tsx`. `pnpm typecheck` checks `src/` and `cypress/` (its own `tsconfig.json`, so the Cypress globals stay out of the app). API types live in `src/types/api.ts`: references are generic (`Lesson<Module>`), since the admin endpoints populate them and `/home` does not.
+- Documents loaded by a page start as `null`, not `{}`; render what needs them once they arrive.
 - The package is ESM (`"type": "module"`): a CommonJS config file must use `.cjs`.
 - Tailwind 4 is configured in CSS (`src/index.css`: `@theme`, `@plugin`, the `dark` variant by class); there is no `tailwind.config` or PostCSS config.
 - Plain CSS outside a layer beats every Tailwind utility in Tailwind 4. Put global or component CSS inside `@layer base` or `@layer components` (see `notFoundPage.css` and the loaders).
-- Styles are plain Tailwind classes in `className`. Variants that depend on props go in a class map or a small function that returns the class string (see `Alert.jsx`, `Practice.jsx`). Keep conflicting utilities (two backgrounds, two text colors) in separate branches of the condition rather than in the same string, because the order in the CSS decides which one wins, not the order in `className`.
+- Styles are plain Tailwind classes in `className`. Variants that depend on props go in a class map or a small function that returns the class string (see `Alert.tsx`, `Practice.tsx`). Keep conflicting utilities (two backgrounds, two text colors) in separate branches of the condition rather than in the same string, because the order in the CSS decides which one wins, not the order in `className`.
 - Import everything from `react-router` (v8 has no `react-router-dom`). Use absolute paths in `to` and `navigate()`: relative ones resolve against the route, not the URL.
 - `BrowserRouter` has `useTransitions={false}` on purpose: with transitions, a state change (logging out) renders before the navigation it triggers, and the route guards redirect to the wrong page.
 - The `auth` flag in `localStorage` only controls what the UI shows; the API is what enforces permissions.
-- Chart.js 4 only draws what is registered: `Progress.jsx` registers `ArcElement`, `Legend`, `Title` and `Tooltip`; a new chart type needs its own elements.
+- Chart.js 4 only draws what is registered: `Progress.tsx` registers `ArcElement`, `Legend`, `Title` and `Tooltip`; a new chart type needs its own elements.
 - `StrictMode` runs effects twice in development (React 18+), so data loads can show two requests in the dev server; production runs them once.
 - Cypress needs the API's `/api/testing/admin` route (API branch `feature/e2e-testing`, not in `v3.0.0`): the public signup only creates students.
