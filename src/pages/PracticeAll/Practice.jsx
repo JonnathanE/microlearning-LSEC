@@ -2,8 +2,7 @@ import { useState, useMemo, Suspense, lazy } from 'react';
 import { NavLink, useParams, Redirect } from 'react-router-dom';
 import { useQuery } from 'react-query';
 import { getAllCards } from '../../api/apiCallsUser';
-import LinearProgress, { linearProgressClasses } from '@mui/material/LinearProgress';
-import { styled } from '@mui/material/styles';
+import ProgressBar from '../../components/ProgressBar/ProgressBar';
 import Backdrops from '../../components/Backdrops/BackdropTW';
 import Alert from '../../components/Alert/Alert';
 import { AiOutlineClose, AiFillCheckCircle, AiFillCloseCircle } from "react-icons/ai";
@@ -22,18 +21,6 @@ const ANSWER_STYLES = {
 
 const contentBottomClass = (answer) =>
     `bottom-0 fixed w-screen flex flex-col sm:flex-row py-3 px-6 mx-auto sm:px-8 md:px-12 lg:px-16 xl:px-24 border-t-2 dark:border-gray-700 ${ANSWER_STYLES[answer] ?? 'bg-white dark:bg-gray-800'}`;
-
-const BorderLinearProgress = styled(LinearProgress)(({ theme }) => ({
-    height: 10,
-    borderRadius: 5,
-    [`&.${linearProgressClasses.colorPrimary}`]: {
-        backgroundColor: theme.palette.grey[theme.palette.mode === 'light' ? 200 : 800],
-    },
-    [`& .${linearProgressClasses.bar}`]: {
-        borderRadius: 5,
-        backgroundColor: theme.palette.mode === 'light' ? '#1a90ff' : '#308fe8',
-    },
-}));
 
 const Practice = () => {
 
@@ -104,7 +91,7 @@ const Practice = () => {
                         </button>
                         <div className='w-full'>
                             {/* <Progress value={page} max={data?.totalDocs} /> */}
-                            <BorderLinearProgress variant="determinate" value={((currentSlide + 1) * 100) / data?.length} />
+                            <ProgressBar value={((currentSlide + 1) * 100) / data?.length} />
                         </div>
                     </div>
                 </>

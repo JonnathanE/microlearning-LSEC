@@ -224,7 +224,7 @@ Orden sugerido: quitar `twin.macro` → Tailwind 4 → quitar MUI → React 19 �
 
 - [x] Quitar `twin.macro`, `babel-plugin-macros`, `@rolldown/plugin-babel` y `@babel/core`. Vite ya no pasa `src/` por Babel.
 - [x] Tailwind 4, con `@tailwindcss/vite` y la configuración en `src/index.css`.
-- [ ] Quitar MUI y `@emotion/*`.
+- [x] Quitar MUI y `@emotion/*`: `Backdrops` con Tailwind y un spinner SVG, `ProgressBar` en lugar de los dos `BorderLinearProgress` y el hook `useClickAway` en lugar de `ClickAwayListener`.
 - [ ] React 19.
 - [ ] React Router.
 - [ ] TanStack Query 5.

@@ -9,21 +9,8 @@ import { FaAngleRight, FaAngleLeft, FaGraduationCap } from "react-icons/fa";
 import { AiOutlineClose } from "react-icons/ai";
 import Swal from 'sweetalert2';
 
-import LinearProgress, { linearProgressClasses } from '@mui/material/LinearProgress';
-import { styled } from '@mui/material/styles';
+import ProgressBar from '../../components/ProgressBar/ProgressBar';
 const ShowImage = lazy(() => import('../../components/ShowImage/ShowImage'));
-
-const BorderLinearProgress = styled(LinearProgress)(({ theme }) => ({
-    height: 10,
-    borderRadius: 5,
-    [`&.${linearProgressClasses.colorPrimary}`]: {
-        backgroundColor: theme.palette.grey[theme.palette.mode === 'light' ? 200 : 800],
-    },
-    [`& .${linearProgressClasses.bar}`]: {
-        borderRadius: 5,
-        backgroundColor: theme.palette.mode === 'light' ? '#1a90ff' : '#308fe8',
-    },
-}));
 
 const LearningCapsule = () => {
 
@@ -83,7 +70,7 @@ const LearningCapsule = () => {
                         </button>
                         <div className='w-full'>
                             {/* <Progress value={page} max={data?.totalDocs} /> */}
-                            <BorderLinearProgress variant="determinate" value={((currentSlide + 1) * 100) / data?.length} />
+                            <ProgressBar value={((currentSlide + 1) * 100) / data?.length} />
                         </div>
                     </div>
                 </>
