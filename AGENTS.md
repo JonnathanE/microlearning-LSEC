@@ -98,4 +98,4 @@ Domain: `Module` → has `Lesson`s → each lesson has `Microlearning`s (learnin
 - The `auth` flag in `localStorage` only controls what the UI shows; the API is what enforces permissions.
 - Chart.js 4 only draws what is registered: `Progress.tsx` registers `ArcElement`, `Legend`, `Title` and `Tooltip`; a new chart type needs its own elements.
 - `StrictMode` runs effects twice in development (React 18+), so data loads can show two requests in the dev server; production runs them once.
-- Cypress needs the API's `/api/testing/admin` route (API branch `feature/e2e-testing`, not in `v3.0.0`): the public signup only creates students.
+- Cypress needs the API's `/api/testing/admin` route (in the API's `develop` since its PR #5, not in `v3.0.0`): the public signup only creates students.
