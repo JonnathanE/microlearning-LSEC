@@ -3,7 +3,7 @@ import { render, screen } from '@testing-library/react';
 import {
     QueryClient,
     QueryClientProvider,
-} from 'react-query';
+} from '@tanstack/react-query';
 import Home from './Home';
 import { MemoryRouter } from 'react-router';
 

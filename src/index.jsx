@@ -4,8 +4,7 @@ import AppRoutes from './routes/Routes';
 import {
   QueryClient,
   QueryClientProvider,
-} from 'react-query';
-// import { ReactQueryDevtools } from 'react-query/devtools';
+} from '@tanstack/react-query';
 
 import AuthProvider from './auth/AuthProvider';
 
@@ -18,7 +17,6 @@ createRoot(document.getElementById('root')).render(
     <StrictMode>
       <AuthProvider>
         <AppRoutes />
-        {/* <ReactQueryDevtools /> */}
       </AuthProvider>
     </StrictMode>
   </QueryClientProvider>

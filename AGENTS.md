@@ -7,7 +7,7 @@ Web application to teach Ecuadorian Sign Language (LSEC) through microlearning. 
 
 ## Current state (update as phases complete)
 
-- Phases 0–4 done; phase 5 in progress (`twin.macro` and MUI removed, Tailwind 4). JavaScript, React 19, Vite 8, pnpm, Node 26, React Router 8 (declarative mode), React Query 3, Tailwind 4 (`@tailwindcss/vite`), Vitest + Testing Library, Cypress 16. Works against API `v3.0.0`.
+- Phases 0–4 done; phase 5 in progress (`twin.macro` and MUI removed, Tailwind 4). JavaScript, React 19, Vite 8, pnpm, Node 26, React Router 8 (declarative mode), TanStack Query 5, Tailwind 4 (`@tailwindcss/vite`), Vitest + Testing Library, Cypress 16. Works against API `v3.0.0`.
 - Target: Node 26, pnpm, Vite, Docker, React 19, TanStack Query, Tailwind 4 without MUI or twin.macro, zod, Vitest, Biome, TypeScript (strict).
 - Phase order: 0 baseline → 1 pnpm + cleanup → 2 Vite + Vitest → 3 Docker → 4 API 3.0 → 5 libraries → 6 TypeScript → 7 quality + release. Do not jump ahead.
 - Out of scope: refresh token, cookies, API versioning and gamification, which belong to `docs/PLAN-EVOLUCION.md` in the API repo.

@@ -1,6 +1,6 @@
 import { useState, Suspense, lazy } from 'react';
 import { NavLink, useParams, Navigate } from 'react-router';
-import { useQuery } from 'react-query';
+import { useQuery, keepPreviousData } from '@tanstack/react-query';
 import { getAllLearnContent, addCompleteLearn } from '../../api/apiCallsUser';
 import { apiErrorMessage } from '../../api/errors';
 import Alert from '../../components/Alert/Alert';
@@ -19,11 +19,13 @@ const LearningCapsule = () => {
     const [redirectToReferrer, setRedirectToReferrer] = useState(false);
     const [currentSlide, setCurrentSlide] = useState(0)
 
-    const { data, error, isFetching } = useQuery(
-        ["learnAll", lessonId],
-        () => getAllLearnContent(lessonId),
-        { keepPreviousData: true, staleTime: 5000, refetchOnWindowFocus: false }
-    );
+    const { data, error, isFetching } = useQuery({
+        queryKey: ["learnAll", lessonId],
+        queryFn: () => getAllLearnContent(lessonId),
+        placeholderData: keepPreviousData,
+        staleTime: 5000,
+        refetchOnWindowFocus: false,
+    });
 
     const nextContent = () => {
         setCurrentSlide(old => (old < data?.length - 1 ? old + 1 : old))

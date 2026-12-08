@@ -4,7 +4,7 @@ import { MemoryRouter } from 'react-router';
 import {
     QueryClient,
     QueryClientProvider,
-} from 'react-query';
+} from '@tanstack/react-query';
 import ShowModules from './ShowModules';
 
 const queryClient = new QueryClient()

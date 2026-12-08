@@ -1,4 +1,4 @@
-import { useQuery, useQueryClient } from 'react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { getLessons, deleteLesson } from '../../api/apiCallsAdmin';
 import { apiErrorMessage } from '../../api/errors';
 import { NavLink } from 'react-router';
@@ -15,7 +15,7 @@ const ShowLessons = () => {
 
     const MySwal = withReactContent(Swal);
 
-    const { data, error, isFetching } = useQuery(["lessons"], getLessons);
+    const { data, error, isFetching } = useQuery({ queryKey: ["lessons"], queryFn: getLessons });
 
     const btndeleteLesson = (lessonId) => {
         MySwal.fire({
@@ -30,7 +30,7 @@ const ShowLessons = () => {
             if (result.isConfirmed) {
                 try {
                     await deleteLesson(lessonId);
-                    queryClient.invalidateQueries("lessons");
+                    queryClient.invalidateQueries({ queryKey: ['lessons'] });
                     Swal.fire(
                         '¡Eliminado!',
                         'Su archivo ha sido eliminado',

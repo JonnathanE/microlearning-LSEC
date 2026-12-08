@@ -1,6 +1,6 @@
 import { useState, useMemo, Suspense, lazy } from 'react';
 import { NavLink, useParams, Navigate } from 'react-router';
-import { useQuery } from 'react-query';
+import { useQuery, keepPreviousData } from '@tanstack/react-query';
 import { getAllCards } from '../../api/apiCallsUser';
 import ProgressBar from '../../components/ProgressBar/ProgressBar';
 import Backdrops from '../../components/Backdrops/BackdropTW';
@@ -35,11 +35,13 @@ const Practice = () => {
     const [score, setScore] = useState(0);
     const [isFinish, setIsFinish] = useState(false);
 
-    const { data, error, isFetching } = useQuery(
-        ["practiceAll", lessonId],
-        () => getAllCards(lessonId),
-        { keepPreviousData: true, staleTime: 5000, refetchOnWindowFocus: false }
-    );
+    const { data, error, isFetching } = useQuery({
+        queryKey: ["practiceAll", lessonId],
+        queryFn: () => getAllCards(lessonId),
+        placeholderData: keepPreviousData,
+        staleTime: 5000,
+        refetchOnWindowFocus: false,
+    });
 
     // shuffled once per card, so the answers keep their place while the user selects one
     const answers = useMemo(

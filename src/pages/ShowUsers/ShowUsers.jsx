@@ -1,4 +1,4 @@
-import { useQuery } from 'react-query';
+import { useQuery } from '@tanstack/react-query';
 import { getUsers } from '../../api/apiCallsAdmin';
 import LayoutAdmin from '../LayoutAdmin/LayoutAdmin';
 import Alert from '../../components/Alert/Alert';
@@ -13,7 +13,7 @@ const ROLE_COLORS = {
 
 const Showusers = () => {
 
-    const { data, error, isFetching } = useQuery(["modules"], getUsers);
+    const { data, error, isFetching } = useQuery({ queryKey: ["users"], queryFn: getUsers });
 
     return (
         <LayoutAdmin>

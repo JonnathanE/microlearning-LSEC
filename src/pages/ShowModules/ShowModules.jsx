@@ -1,4 +1,4 @@
-import { useQuery, useQueryClient } from 'react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { NavLink } from 'react-router';
 import { getModules, deleteModule } from '../../api/apiCallsAdmin';
 import { apiErrorMessage } from '../../api/errors';
@@ -12,7 +12,7 @@ const ShowModules = () => {
 
     const queryClient = useQueryClient();
 
-    const { data, error, isFetching } = useQuery(["modules"], getModules, { refetchOnWindowFocus: false });
+    const { data, error, isFetching } = useQuery({ queryKey: ["modules"], queryFn: getModules, refetchOnWindowFocus: false });
 
     const MySwal = withReactContent(Swal);
 
@@ -30,7 +30,7 @@ const ShowModules = () => {
             if (result.isConfirmed) {
                 try {
                     await deleteModule(moduleId);
-                    queryClient.invalidateQueries("modules");
+                    queryClient.invalidateQueries({ queryKey: ['modules'] });
                     Swal.fire(
                         '¡Eliminado!',
                         'Su archivo ha sido eliminado',

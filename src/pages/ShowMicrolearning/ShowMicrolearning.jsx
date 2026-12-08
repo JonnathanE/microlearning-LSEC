@@ -1,4 +1,4 @@
-import { useQuery, useQueryClient } from 'react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { NavLink } from 'react-router';
 import { getMicrolearnings, deleteMicrolearning } from '../../api/apiCallsAdmin';
 import { apiErrorMessage } from '../../api/errors';
@@ -13,7 +13,7 @@ const ShowMicrolearning = () => {
 
     const queryClient = useQueryClient();
 
-    const { data, error, isFetching } = useQuery(["microlearnings"], getMicrolearnings);
+    const { data, error, isFetching } = useQuery({ queryKey: ["microlearnings"], queryFn: getMicrolearnings });
 
     const MySwal = withReactContent(Swal);
 
@@ -30,7 +30,7 @@ const ShowMicrolearning = () => {
             if (result.isConfirmed) {
                 try {
                     await deleteMicrolearning(microId);
-                    queryClient.invalidateQueries("microlearnings");
+                    queryClient.invalidateQueries({ queryKey: ['microlearnings'] });
                     Swal.fire('¡Eliminado!', 'Su archivo ha sido eliminado', 'success')
                 } catch (error) {
                     MySwal.fire({

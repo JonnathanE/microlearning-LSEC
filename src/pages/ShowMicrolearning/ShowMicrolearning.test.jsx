@@ -4,7 +4,7 @@ import { MemoryRouter } from 'react-router';
 import {
     QueryClient,
     QueryClientProvider,
-} from 'react-query';
+} from '@tanstack/react-query';
 import ShowMicrolearning from './ShowMicrolearning';
 
 const queryClient = new QueryClient()

@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { NavLink } from 'react-router';
-import { useQuery } from 'react-query';
+import { useQuery } from '@tanstack/react-query';
 import { getModulesHome, getCompleteLearn } from '../../api/apiCallsUser';
 import Navbar from '../../components/Navbar/Navbar';
 import Alert from '../../components/Alert/Alert';
@@ -15,7 +15,7 @@ const Home = () => {
 
     const [completeLearn, setCompleteLearn] = useState([]);
 
-    const { data, error, isFetching } = useQuery(["home", "modules"], getModulesHome);
+    const { data, error, isFetching } = useQuery({ queryKey: ["home", "modules"], queryFn: getModulesHome });
 
     const loadCompleteLearn = async () => {
         try {
