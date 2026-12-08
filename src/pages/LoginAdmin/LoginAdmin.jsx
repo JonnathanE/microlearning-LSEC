@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useHistory, useLocation } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router';
 import { useForm } from 'react-hook-form';
 import * as yup from 'yup';
 import { yupResolver } from '@hookform/resolvers/yup';
@@ -17,7 +17,7 @@ const LoginAdmin = () => {
     const [error, setError] = useState(false);
 
     const auth = useAuth();
-    const history = useHistory();
+    const navigate = useNavigate();
     const location = useLocation();
     const previusObjectUrl = location.state?.from;
 
@@ -41,7 +41,7 @@ const LoginAdmin = () => {
             const res = await loginAdmin(data);
             setLoading(false);
             auth.loginAdmin(res);
-            history.push(previusObjectUrl || '/admin/dashboard');
+            navigate(previusObjectUrl || '/admin/dashboard');
         } catch (error) {
             setLoading(false);
             setError(error.response?.data?.error || 'No se pudo iniciar sesión. Intente de nuevo.');

@@ -1,12 +1,12 @@
 import { useState, useEffect } from 'react';
-import { useHistory, useLocation } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router';
 import { getLessonsHome } from '../../api/apiCallsUser';
 
 const Section = ({ moduleId, completeLesson }) => {
 
     const [lessons, setLessons] = useState(null);
 
-    const history = useHistory();
+    const navigate = useNavigate();
     const location = useLocation();
     const previusObjectUrl = location.state?.from;
 
@@ -20,11 +20,11 @@ const Section = ({ moduleId, completeLesson }) => {
     }
 
     const clicKLesson = (lessonId) => {
-        history.push(previusObjectUrl || `learn/${lessonId}`)
+        navigate(previusObjectUrl || `/learn/${lessonId}`)
     }
 
     const clicKPractice = (lessonId) => {
-        history.push(previusObjectUrl || `learn/practice/${lessonId}`)
+        navigate(previusObjectUrl || `/learn/practice/${lessonId}`)
     }
 
     useEffect(() => {

@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { NavLink } from 'react-router-dom';
+import { NavLink } from 'react-router';
 import { useQuery } from 'react-query';
 import { getModulesHome, getCompleteLearn } from '../../api/apiCallsUser';
 import Navbar from '../../components/Navbar/Navbar';

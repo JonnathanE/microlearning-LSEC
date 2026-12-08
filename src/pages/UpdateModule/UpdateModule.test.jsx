@@ -1,7 +1,7 @@
 import '@testing-library/jest-dom'
 import { render, fireEvent } from '@testing-library/react';
 import UpdateModule from './UpdateModule';
-import { MemoryRouter } from 'react-router-dom';
+import { MemoryRouter } from 'react-router';
 
 let component
 

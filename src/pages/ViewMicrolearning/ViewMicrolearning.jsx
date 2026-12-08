@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { NavLink, useParams } from 'react-router-dom';
+import { NavLink, useParams } from 'react-router';
 import { getMicrolearningById } from '../../api/apiCallsAdmin';
 import { apiErrorMessage } from '../../api/errors';
 import ShowImage from '../../components/ShowImage/ShowImage';

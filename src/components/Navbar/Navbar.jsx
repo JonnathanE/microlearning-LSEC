@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { NavLink, Link } from 'react-router-dom';
+import { NavLink, Link } from 'react-router';
 import ToggleDarkMode from '../ToggleDarkMode/ToggleDarkMode';
 import UserDropdown from '../UserDropdown/UserDropsown';
 import useAuth from '../../auth/useAuth';
@@ -24,7 +24,7 @@ const Navbar = ({ activeMenu = "Home" }) => {
 
     return (
         <nav className='flex justify-between items-center py-8 px-6 mx-auto max-w-(--breakpoint-xl) md:px-12 lg:px-16 xl:px-24 '>
-            <NavLink exact to='/learn' className='text-3xl md:text-4xl font-bold tracking-wide dark:text-white'>
+            <NavLink end to='/learn' className='text-3xl md:text-4xl font-bold tracking-wide dark:text-white'>
                 LS<span className='text-bookmark-cyan-500'>EC</span>
             </NavLink>
             <div className={`inset-0 transition-all z-20 md:static md:bg-transparent md:flex items-center justify-center space-y-8 md:space-y-0 md:space-x-8 flex-col md:flex-row lg:space-x-14 bg-white/70 backdrop-blur-xl dark:bg-gray-800/90 ${sidebarOpen ? 'fixed flex' : 'hidden'}`}>
@@ -75,7 +75,7 @@ const Navbar = ({ activeMenu = "Home" }) => {
                             <li className='group text-lg md:hidden font-medium'>
                                 <div className='flex items-center gap-2'>
                                     <FaSignOutAlt />
-                                    <Link to='' onClick={auth.logout}>Cerrar sesión</Link>
+                                    <Link to='/' onClick={auth.logout}>Cerrar sesión</Link>
                                 </div>
                                 <div className='h-0.5 bg-bookmark-cyan-500 scale-x-0 group-hover:scale-100 transition-transform origin-left rounded-full duration-300 ease-out'></div>
                             </li>

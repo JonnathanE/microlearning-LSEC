@@ -1,5 +1,5 @@
 import { useState, Suspense, lazy } from 'react';
-import { NavLink, useParams, Redirect } from 'react-router-dom';
+import { NavLink, useParams, Navigate } from 'react-router';
 import { useQuery } from 'react-query';
 import { getAllLearnContent, addCompleteLearn } from '../../api/apiCallsUser';
 import { apiErrorMessage } from '../../api/errors';
@@ -55,7 +55,7 @@ const LearningCapsule = () => {
 
     const redirectUser = () => {
         if (redirectToReferrer) {
-            return <Redirect to="/learn" />
+            return <Navigate to="/learn" replace />
         }
     }
 

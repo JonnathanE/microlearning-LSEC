@@ -1,6 +1,6 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import Routes from './routes/Routes';
+import AppRoutes from './routes/Routes';
 import {
   QueryClient,
   QueryClientProvider,
@@ -17,7 +17,7 @@ createRoot(document.getElementById('root')).render(
   <QueryClientProvider client={queryClient}>
     <StrictMode>
       <AuthProvider>
-        <Routes />
+        <AppRoutes />
         {/* <ReactQueryDevtools /> */}
       </AuthProvider>
     </StrictMode>

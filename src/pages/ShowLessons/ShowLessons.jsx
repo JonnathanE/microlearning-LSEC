@@ -1,7 +1,7 @@
 import { useQuery, useQueryClient } from 'react-query';
 import { getLessons, deleteLesson } from '../../api/apiCallsAdmin';
 import { apiErrorMessage } from '../../api/errors';
-import { NavLink } from 'react-router-dom';
+import { NavLink } from 'react-router';
 import LayoutAdmin from '../LayoutAdmin/LayoutAdmin';
 import Backdrops from '../../components/Backdrops/Backdrops';
 import Swal from 'sweetalert2';

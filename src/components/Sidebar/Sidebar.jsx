@@ -1,5 +1,5 @@
 import { IconContext } from "react-icons";
-import { NavLink, Link } from 'react-router-dom';
+import { NavLink, Link } from 'react-router';
 import useAuth from '../../auth/useAuth';
 import { MdAccountCircle, MdDashboard, MdExitToApp, MdPersonOutline, MdSettingsApplications } from 'react-icons/md';
 import { FaList, FaPlus } from "react-icons/fa";
@@ -19,7 +19,7 @@ const Sidebar = () => {
                     <ul className="m-0 p-0">
 
                         <p className='text-sm font-bold text-gray-400 mt-[15px] mb-[5px]' >MAIN</p>
-                        <NavLink exact to='/admin/dashboard'>
+                        <NavLink end to='/admin/dashboard'>
                             <li className='flex items-center p-[5px] cursor-pointer hover:bg-bookmark-cyan-100 dark:hover:bg-gray-600'>
                                 <MdDashboard />
                                 <li className='text-sm font-semibold text-gray-500 ml-[10px] dark:text-white'>Dashboar</li>
@@ -99,7 +99,7 @@ const Sidebar = () => {
                             <MdSettingsApplications />
                             <li className='text-sm font-semibold text-gray-500 ml-[10px] dark:text-white'>Configuración</li>
                         </li>
-                        <Link to='' onClick={auth?.logout}>
+                        <Link to='/' onClick={auth?.logout}>
                             <li className='flex items-center p-[5px] cursor-pointer hover:bg-bookmark-cyan-100 dark:hover:bg-gray-600'>
                                 <MdExitToApp />
                                 <li className='text-sm font-semibold text-gray-500 ml-[10px] dark:text-white'>Cerrar sesión</li>

@@ -3,7 +3,7 @@ import { useForm } from 'react-hook-form';
 import * as yup from 'yup';
 import { imageFile, IMAGE_ACCEPT, MAX_ICON_SIZE } from '../../utils/imageFile';
 import { yupResolver } from '@hookform/resolvers/yup';
-// import { NavLink } from 'react-router-dom';
+// import { NavLink } from 'react-router';
 import { addLesson, getModules } from '../../api/apiCallsAdmin';
 import { apiErrorMessage } from '../../api/errors';
 import LayoutAdmin from '../LayoutAdmin/LayoutAdmin';

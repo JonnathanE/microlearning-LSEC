@@ -1,5 +1,5 @@
 import { useState, useMemo, Suspense, lazy } from 'react';
-import { NavLink, useParams, Redirect } from 'react-router-dom';
+import { NavLink, useParams, Navigate } from 'react-router';
 import { useQuery } from 'react-query';
 import { getAllCards } from '../../api/apiCallsUser';
 import ProgressBar from '../../components/ProgressBar/ProgressBar';
@@ -101,7 +101,7 @@ const Practice = () => {
 
     const redirectUser = () => {
         if (redirectToReferrer) {
-            return <Redirect to="/learn" />
+            return <Navigate to="/learn" replace />
         }
     }
 

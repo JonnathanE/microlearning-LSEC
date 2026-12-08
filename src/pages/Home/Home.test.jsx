@@ -5,7 +5,7 @@ import {
     QueryClientProvider,
 } from 'react-query';
 import Home from './Home';
-import { MemoryRouter } from 'react-router-dom';
+import { MemoryRouter } from 'react-router';
 
 const queryClient = new QueryClient()
 

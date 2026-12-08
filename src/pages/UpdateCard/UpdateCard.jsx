@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import * as yup from 'yup';
 import { yupResolver } from '@hookform/resolvers/yup';
-import { useParams } from 'react-router-dom';
+import { useParams } from 'react-router';
 import { updateCard, getLessons, getCardById } from '../../api/apiCallsAdmin';
 import { apiErrorMessage } from '../../api/errors';
 import Spinner from '../../components/Spinner/Spinner';

@@ -1,5 +1,4 @@
-import React from 'react';
-import { BrowserRouter, Switch, Route, Redirect } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router';
 
 // view components
 import LandingPage from '../pages/LandingPage/LandingPage';
@@ -35,49 +34,50 @@ import PublicRouteAdmin from './PublicRouteAdmin';
 import PublicRouteStudent from './PublicRouteStudent';
 import PrivateRouteStudent from './PrivateRouteStudent';
 
-const Routes = () => {
+const AppRoutes = () => {
     return (
-        <BrowserRouter>
-            <Switch>
-                <Route path='/' exact component={LandingPage} />
-                <PublicRouteStudent path='/signin' exact component={LoginUser} />
-                <PublicRouteStudent path='/signup' exact component={Signup} />
-                <PrivateRouteStudent path='/learn' exact component={Home} />
-                <PrivateRouteStudent path='/learn/practice/:lessonId' exact component={Practice} />
-                <PrivateRouteStudent path='/learn/progress' exact component={Progress} />
-                <PrivateRouteStudent path='/learn/:lessonId' exact component={LearningCapsule} />
+        // Without transitions a navigation renders together with the state change that caused it.
+        // With them, logging out re-renders the private page before the navigation to '/', and its
+        // guard redirects to /signin instead.
+        <BrowserRouter useTransitions={false}>
+            <Routes>
+                <Route path='/' element={<LandingPage />} />
+                <Route path='/signin' element={<PublicRouteStudent><LoginUser /></PublicRouteStudent>} />
+                <Route path='/signup' element={<PublicRouteStudent><Signup /></PublicRouteStudent>} />
+                <Route path='/learn' element={<PrivateRouteStudent><Home /></PrivateRouteStudent>} />
+                <Route path='/learn/practice/:lessonId' element={<PrivateRouteStudent><Practice /></PrivateRouteStudent>} />
+                <Route path='/learn/progress' element={<PrivateRouteStudent><Progress /></PrivateRouteStudent>} />
+                <Route path='/learn/:lessonId' element={<PrivateRouteStudent><LearningCapsule /></PrivateRouteStudent>} />
 
-                <PublicRouteAdmin path='/admin/signin' exact component={LoginAdmin} />
-                <PrivateRouteAdmin path='/admin/dashboard' exact component={DashBoard} />
+                <Route path='/admin/signin' element={<PublicRouteAdmin><LoginAdmin /></PublicRouteAdmin>} />
+                <Route path='/admin/dashboard' element={<PrivateRouteAdmin><DashBoard /></PrivateRouteAdmin>} />
 
-                <PrivateRouteAdmin path='/admin/showmodules' exact component={ShowModules} />
-                <PrivateRouteAdmin path='/admin/module/create' exact component={AddModule} />
-                <PrivateRouteAdmin path='/admin/module/update/:moduleId' exact component={UpdateModule} />
+                <Route path='/admin/showmodules' element={<PrivateRouteAdmin><ShowModules /></PrivateRouteAdmin>} />
+                <Route path='/admin/module/create' element={<PrivateRouteAdmin><AddModule /></PrivateRouteAdmin>} />
+                <Route path='/admin/module/update/:moduleId' element={<PrivateRouteAdmin><UpdateModule /></PrivateRouteAdmin>} />
 
-                <PrivateRouteAdmin path='/admin/showlessons' exact component={ShowLessons} />
-                <PrivateRouteAdmin path='/admin/lesson/create' exact component={AddLesson} />
-                <PrivateRouteAdmin path='/admin/lesson/update/:lessonId' exact component={UpdateLesson} />
-                <PrivateRouteAdmin path='/admin/lesson/:lessonId' exact component={ViewLesson} />
+                <Route path='/admin/showlessons' element={<PrivateRouteAdmin><ShowLessons /></PrivateRouteAdmin>} />
+                <Route path='/admin/lesson/create' element={<PrivateRouteAdmin><AddLesson /></PrivateRouteAdmin>} />
+                <Route path='/admin/lesson/update/:lessonId' element={<PrivateRouteAdmin><UpdateLesson /></PrivateRouteAdmin>} />
+                <Route path='/admin/lesson/:lessonId' element={<PrivateRouteAdmin><ViewLesson /></PrivateRouteAdmin>} />
 
-                <PrivateRouteAdmin path='/admin/showmicrolearnings' exact component={ShowMicrolearning} />
-                <PrivateRouteAdmin path='/admin/micro/create' exact component={AddMicrolearning} />
-                <PrivateRouteAdmin path='/admin/micro/update/:microId' exact component={UpdateMicrolearning} />
-                <PrivateRouteAdmin path='/admin/micro/:microId' exact component={ViewMicrolearning} />
+                <Route path='/admin/showmicrolearnings' element={<PrivateRouteAdmin><ShowMicrolearning /></PrivateRouteAdmin>} />
+                <Route path='/admin/micro/create' element={<PrivateRouteAdmin><AddMicrolearning /></PrivateRouteAdmin>} />
+                <Route path='/admin/micro/update/:microId' element={<PrivateRouteAdmin><UpdateMicrolearning /></PrivateRouteAdmin>} />
+                <Route path='/admin/micro/:microId' element={<PrivateRouteAdmin><ViewMicrolearning /></PrivateRouteAdmin>} />
 
-                <PrivateRouteAdmin path='/admin/showcards' exact component={ShowCards} />
-                <PrivateRouteAdmin path='/admin/card/create' exact component={AddCard} />
-                <PrivateRouteAdmin path='/admin/card/update/:cardId' exact component={UpdateCard} />
-                <PrivateRouteAdmin path='/admin/card/:cardId' exact component={ViewKnowledgeCard} />
+                <Route path='/admin/showcards' element={<PrivateRouteAdmin><ShowCards /></PrivateRouteAdmin>} />
+                <Route path='/admin/card/create' element={<PrivateRouteAdmin><AddCard /></PrivateRouteAdmin>} />
+                <Route path='/admin/card/update/:cardId' element={<PrivateRouteAdmin><UpdateCard /></PrivateRouteAdmin>} />
+                <Route path='/admin/card/:cardId' element={<PrivateRouteAdmin><ViewKnowledgeCard /></PrivateRouteAdmin>} />
 
-                <PrivateRouteAdmin path='/admin/showusers' exact component={ShowUsers} />
+                <Route path='/admin/showusers' element={<PrivateRouteAdmin><ShowUsers /></PrivateRouteAdmin>} />
 
-                <Route path='/404' component={NotFoundPage} />
-                <Route path='*'>
-                    <Redirect to='/404' />
-                </Route>
-            </Switch>
+                <Route path='/404' element={<NotFoundPage />} />
+                <Route path='*' element={<Navigate to='/404' replace />} />
+            </Routes>
         </BrowserRouter>
     )
 }
 
-export default Routes;
+export default AppRoutes;

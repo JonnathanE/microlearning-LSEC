@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import useAuth from '../../auth/useAuth';
 import useClickAway from '../../hook/useClickAway';
 import ToggleDarkMode from '../ToggleDarkMode/ToggleDarkMode';
@@ -50,7 +50,7 @@ const UserDropsown = () => {
                         {/* <NavLink to='/' className="text-gray-700 px-4 py-2 text-sm hover:bg-cyan-50 flex items-center gap-x-2" role="menuitem" tabindex="-1" id="menu-item-0"><BsGear /> Configuración</NavLink> */}
                     </div>
                     <div className="py-1" role="none">
-                        <Link to='' onClick={auth.logout} className="text-gray-700 px-4 py-2 text-sm hover:bg-cyan-50 flex items-center gap-x-2" role="menuitem" tabindex="-1" id="menu-item-1">
+                        <Link to='/' onClick={auth.logout} className="text-gray-700 px-4 py-2 text-sm hover:bg-cyan-50 flex items-center gap-x-2" role="menuitem" tabindex="-1" id="menu-item-1">
                             <FaSignOutAlt /> Cerrar sesión
                         </Link>
                     </div>

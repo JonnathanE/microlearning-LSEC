@@ -1,5 +1,5 @@
 import { useQuery, useQueryClient } from 'react-query';
-import { NavLink } from 'react-router-dom';
+import { NavLink } from 'react-router';
 import { getModules, deleteModule } from '../../api/apiCallsAdmin';
 import { apiErrorMessage } from '../../api/errors';
 import LayoutAdmin from '../LayoutAdmin/LayoutAdmin';

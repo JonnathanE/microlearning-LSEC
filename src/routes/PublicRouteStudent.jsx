@@ -1,15 +1,11 @@
-import { Route, Redirect } from 'react-router-dom';
+import { Navigate } from 'react-router';
 import useAuth from '../auth/useAuth';
 
-const PublicRouteStudent = ({ component: Component, ...rest }) => {
-
+// Renders the page only when nobody is signed in (sign-in and sign-up pages)
+const PublicRouteStudent = ({ children }) => {
     const auth = useAuth();
 
-    return (
-        <Route {...rest}>
-            {!auth.isLogged() ? <Component /> : <Redirect to='/' />}
-        </Route>
-    )
+    return !auth.isLogged() ? children : <Navigate to='/' replace />;
 }
 
 export default PublicRouteStudent;

@@ -7,7 +7,7 @@ Web application to teach Ecuadorian Sign Language (LSEC) through microlearning. 
 
 ## Current state (update as phases complete)
 
-- Phases 0–4 done; phase 5 in progress (`twin.macro` and MUI removed, Tailwind 4). JavaScript, React 19, Vite 8, pnpm, Node 26, React Router 5, React Query 3, Tailwind 4 (`@tailwindcss/vite`), Vitest + Testing Library, Cypress 16. Works against API `v3.0.0`.
+- Phases 0–4 done; phase 5 in progress (`twin.macro` and MUI removed, Tailwind 4). JavaScript, React 19, Vite 8, pnpm, Node 26, React Router 8 (declarative mode), React Query 3, Tailwind 4 (`@tailwindcss/vite`), Vitest + Testing Library, Cypress 16. Works against API `v3.0.0`.
 - Target: Node 26, pnpm, Vite, Docker, React 19, TanStack Query, Tailwind 4 without MUI or twin.macro, zod, Vitest, Biome, TypeScript (strict).
 - Phase order: 0 baseline → 1 pnpm + cleanup → 2 Vite + Vitest → 3 Docker → 4 API 3.0 → 5 libraries → 6 TypeScript → 7 quality + release. Do not jump ahead.
 - Out of scope: refresh token, cookies, API versioning and gamification, which belong to `docs/PLAN-EVOLUCION.md` in the API repo.
@@ -52,7 +52,7 @@ Environment variables: `VITE_API_URL` (`<server>/api`, see `.env.example`), read
 
 ```
 src/index.jsx      entry point (loaded from /index.html): QueryClient, AuthProvider and Routes
-src/routes/        Routes.jsx and guards (Private/Public + Student/Admin)
+src/routes/        Routes.jsx and guards (Private/Public + Student/Admin) that wrap the page element
 src/auth/          session.js (only module that touches localStorage 'user'/'auth'), AuthProvider, useAuth
 src/api/           requestMethods (apiClient + interceptors), errors (apiErrorMessage), apiCallsUser, apiCallsAdmin
 src/utils/         imageFile (yup rule with the API upload limits), shuffle
@@ -90,6 +90,8 @@ Domain: `Module` → has `Lesson`s → each lesson has `Microlearning`s (learnin
 - Tailwind 4 is configured in CSS (`src/index.css`: `@theme`, `@plugin`, the `dark` variant by class); there is no `tailwind.config` or PostCSS config.
 - Plain CSS outside a layer beats every Tailwind utility in Tailwind 4. Put global or component CSS inside `@layer base` or `@layer components` (see `notFoundPage.css` and the loaders).
 - Styles are plain Tailwind classes in `className`. Variants that depend on props go in a class map or a small function that returns the class string (see `Alert.jsx`, `Practice.jsx`). Keep conflicting utilities (two backgrounds, two text colors) in separate branches of the condition rather than in the same string, because the order in the CSS decides which one wins, not the order in `className`.
+- Import everything from `react-router` (v8 has no `react-router-dom`). Use absolute paths in `to` and `navigate()`: relative ones resolve against the route, not the URL.
+- `BrowserRouter` has `useTransitions={false}` on purpose: with transitions, a state change (logging out) renders before the navigation it triggers, and the route guards redirect to the wrong page.
 - The `auth` flag in `localStorage` only controls what the UI shows; the API is what enforces permissions.
 - Chart.js 4 only draws what is registered: `Progress.jsx` registers `ArcElement`, `Legend`, `Title` and `Tooltip`; a new chart type needs its own elements.
 - `StrictMode` runs effects twice in development (React 18+), so data loads can show two requests in the dev server; production runs them once.

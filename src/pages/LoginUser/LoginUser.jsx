@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import * as yup from 'yup';
 import { yupResolver } from '@hookform/resolvers/yup';
-import { useHistory, useLocation, NavLink } from 'react-router-dom';
+import { useNavigate, useLocation, NavLink } from 'react-router';
 import useAuth from '../../auth/useAuth';
 import { loginUser } from '../../api/apiCallsUser';
 import { apiErrorMessage } from '../../api/errors';
@@ -23,7 +23,7 @@ const LoginUser = () => {
     const [error, setError] = useState(false);
 
     const auth = useAuth();
-    const history = useHistory();
+    const navigate = useNavigate();
     const location = useLocation();
     const previusObjectUrl = location.state?.from;
 
@@ -52,7 +52,7 @@ const LoginUser = () => {
         try {
             const res = await loginUser(data);
             auth.login(res);
-            history.push(previusObjectUrl || '/learn')
+            navigate(previusObjectUrl || '/learn')
         } catch (error) {
             setError(apiErrorMessage(error, 'No se pudo conectar con el servidor. Intente de nuevo.'));
             setLoading(false);
@@ -113,7 +113,7 @@ const LoginUser = () => {
 
             <div className='flex-1 mx-auto max-w-2xl'>
                 <div className='flex flex-col px-8 pt-10 lg:px-14 xl:px-24'>
-                    <NavLink exact to='/' className='text-3xl md:text-4xl font-bold tracking-wide dark:text-white self-center md:self-end'>
+                    <NavLink end to='/' className='text-3xl md:text-4xl font-bold tracking-wide dark:text-white self-center md:self-end'>
                         LS<span className='text-bookmark-cyan-500'>EC</span>
                     </NavLink>
                     {/* <div className='pt-5 self-center md:self-end'>
