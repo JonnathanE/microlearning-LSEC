@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import type { Lesson, Microlearning } from '../../types/api';
 import { NavLink, useParams } from 'react-router';
 import { getMicrolearningById } from '../../api/apiCallsAdmin';
 import { apiErrorMessage } from '../../api/errors';
@@ -9,15 +10,15 @@ import LayoutAdmin from '../LayoutAdmin/LayoutAdmin';
 
 const ViewMicrolearning = () => {
 
-    const [microlearning, setMicrolearning] = useState({});
-    const [lesson, setLesson] = useState({});
+    const [microlearning, setMicrolearning] = useState<Microlearning<Lesson> | null>(null);
+    const [lesson, setLesson] = useState<Lesson | null>(null);
 
     // get param moduleId for url
     const { microId } = useParams();
 
     const MySwal = withReactContent(Swal);
 
-    const loadSingleMicrolearning = async microId => {
+    const loadSingleMicrolearning = async (microId: string) => {
         try {
             const res = await getMicrolearningById(microId);
             setMicrolearning(res);
@@ -32,10 +33,10 @@ const ViewMicrolearning = () => {
     }
 
     useEffect(() => {
-        loadSingleMicrolearning(microId);
+        loadSingleMicrolearning(microId!);
     }, [])
 
-    const card = () => (
+    const card = (microlearning: Microlearning<Lesson>) => (
         <div className="w-full flex flex-col lg:flex-row justify-around">
             <div className="w-4/12 flex flex-col gap-5">
                 <div className='flex flex-col justify-center items-center'>
@@ -52,7 +53,7 @@ const ViewMicrolearning = () => {
                     <h3 className="font-bold text-bookmark-cyan-500 text-center">{microlearning.title}</h3>
                     <div>
                         <p className="font-bold">Nombre de la lección:</p>
-                        <p>{lesson ? lesson.name : 'No asignado'}</p>
+                        <p>{lesson?.name ?? 'No asignado'}</p>
                     </div>
                     <NavLink to={`/admin/micro/update/${microlearning._id}`}>
                         <button className='w-52 p-3 rounded-xl bg-bookmark-cyan-500 hover:bg-bookmark-cyan-400 text-white font-bold cursor-pointer'>Modificar Cápsula</button>
@@ -69,7 +70,7 @@ const ViewMicrolearning = () => {
                     <h2 className='font-bold text-xl text-gray-600 dark:text-gray-400 text-start'>Ver información del Microcontenido</h2>
                 </div>
                 <div className='w-full p-3 bg-white dark:bg-gray-800 drop-shadow-lg dark:text-white flex flex-col sm:flex-row gap-2'>
-                    {microlearning && card()}
+                    {microlearning && card(microlearning)}
                 </div>
             </div>
         </LayoutAdmin>

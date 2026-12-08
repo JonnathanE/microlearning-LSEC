@@ -17,7 +17,7 @@ const ShowMicrolearning = () => {
 
     const MySwal = withReactContent(Swal);
 
-    const btndeleteMicrolearning = (microId) => {
+    const btndeleteMicrolearning = (microId: string) => {
         MySwal.fire({
             title: '¿Estas seguro?',
             text: "¡No podrás revertir esto!",
@@ -83,7 +83,7 @@ const ShowMicrolearning = () => {
                                             {micro.lesson ? micro.lesson.name : 'No asignado'}
                                         </td>
                                         <td className='py-4 px-6 flex flex-row gap-2'>
-                                            <button onClick={(e) => btndeleteMicrolearning(micro._id, e)} className='px-2 py-2 text-red-700 bg-red-100 dark:bg-red-200 hover:bg-red-200 dark:hover:bg-red-300 dark:text-red-800 dark:hover:text-red-900 rounded-lg cursor-pointer'>
+                                            <button onClick={() => btndeleteMicrolearning(micro._id)} className='px-2 py-2 text-red-700 bg-red-100 dark:bg-red-200 hover:bg-red-200 dark:hover:bg-red-300 dark:text-red-800 dark:hover:text-red-900 rounded-lg cursor-pointer'>
                                                 Eliminar
                                             </button>
                                             <NavLink to={`/admin/micro/${micro._id}`} className='me-1'>

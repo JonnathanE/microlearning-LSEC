@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import type { Lesson, Module } from '../../types/api';
 import { NavLink, useParams } from 'react-router';
 import { getLessonById } from '../../api/apiCallsAdmin';
 import { apiErrorMessage } from '../../api/errors';
@@ -9,15 +10,15 @@ import LayoutAdmin from '../LayoutAdmin/LayoutAdmin';
 
 const ViewLesson = () => {
 
-    const [lesson, setLesson] = useState({});
-    const [module, setModule] = useState({});
+    const [lesson, setLesson] = useState<Lesson<Module> | null>(null);
+    const [module, setModule] = useState<Module | null>(null);
 
     // get param moduleId for url
     const { lessonId } = useParams();
 
     const MySwal = withReactContent(Swal);
 
-    const loadSingleLesson = async lessonId => {
+    const loadSingleLesson = async (lessonId: string) => {
         try {
             const res = await getLessonById(lessonId);
             setLesson(res);
@@ -32,10 +33,10 @@ const ViewLesson = () => {
     }
 
     useEffect(() => {
-        loadSingleLesson(lessonId);
+        loadSingleLesson(lessonId!);
     }, [])
 
-    const card = () => (
+    const card = (lesson: Lesson<Module>) => (
         <div className="w-full flex flex-col lg:flex-row justify-around">
             <div className="w-56 h-56">
                 <ShowImage styles='w-56 h-56' name={lesson.name} url={lesson.icon_url?.url} />
@@ -45,11 +46,11 @@ const ViewLesson = () => {
                     <h3 className="font-bold text-bookmark-cyan-500 text-center">{lesson.name}</h3>
                     <div>
                         <p className="font-bold">Número de Módulo:</p>
-                        <p>{module ? module.number : 'No asignado'}</p>
+                        <p>{module?.number ?? 'No asignado'}</p>
                     </div>
                     <div>
                         <p className="font-bold">Nombre de Módulo:</p>
-                        <p>{module ? module.name : 'No asignado'}</p>
+                        <p>{module?.name ?? 'No asignado'}</p>
                     </div>
                     <NavLink to={`/admin/lesson/update/${lesson._id}`}>
                         <button className='w-52 p-3 rounded-xl bg-bookmark-cyan-500 hover:bg-bookmark-cyan-400 text-white font-bold cursor-pointer'>Modificar Lección</button>
@@ -66,7 +67,7 @@ const ViewLesson = () => {
                     <h2 className='font-bold text-xl text-gray-600 dark:text-gray-400 text-start'>Ver información de la lección</h2>
                 </div>
                 <div className='w-full p-3 bg-white dark:bg-gray-800 drop-shadow-lg dark:text-white flex flex-col sm:flex-row gap-2'>
-                    {lesson && card()}
+                    {lesson && card(lesson)}
                 </div>
             </div>
         </LayoutAdmin>

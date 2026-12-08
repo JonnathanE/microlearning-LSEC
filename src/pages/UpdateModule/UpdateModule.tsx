@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
+import type { Module } from '../../types/api';
 import { requiredString, positiveInteger } from '../../utils/validation';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useParams } from 'react-router';
@@ -13,7 +14,7 @@ import withReactContent from 'sweetalert2-react-content';
 
 const UpdateModule = () => {
 
-    const [module, setModule] = useState({});
+    const [module, setModule] = useState<Module | null>(null);
     const [loading, setLoading] = useState(false);
 
     // get param moduleId for url
@@ -31,9 +32,10 @@ const UpdateModule = () => {
     const { register, handleSubmit, formState: { errors } } = useForm({
         resolver: zodResolver(schema)
     });
+    type FormValues = z.output<typeof schema>;
 
     // load moduel for API
-    const loadSingleModule = async moduelId => {
+    const loadSingleModule = async (moduelId: string) => {
         try {
             const res = await getModuleById(moduelId);
             setModule(res);
@@ -47,11 +49,11 @@ const UpdateModule = () => {
     }
 
     useEffect(() => {
-        loadSingleModule(moduleId);
+        loadSingleModule(moduleId!);
     }, [])
 
     // submit method
-    const clickSubmit = data => {
+    const clickSubmit = (data: FormValues) => {
         setLoading(false);
         MySwal.fire({
             title: <p>¿Quieres guardar los cambios?</p>,
@@ -61,6 +63,7 @@ const UpdateModule = () => {
             if (result.isConfirmed) {
                 setLoading(true);
                 try {
+                    if (!module) return;
                     await updateModule(module._id, data)
                     setLoading(false);
                     MySwal.fire('¡Módulo actualizado con éxito!', '', 'success');
@@ -72,14 +75,14 @@ const UpdateModule = () => {
                         title: 'Oops...',
                         text: apiErrorMessage(error, 'Hubo un error al actualizar el módulo. Intente de nuevo.')
                     });
-                    loadSingleModule(moduleId);
+                    loadSingleModule(moduleId!);
                 }
             }
         })
     };
 
     // shows the validation error of the inputs
-    const errorValidator = (messageError) => (
+    const errorValidator = (messageError: string | undefined) => (
         <p style={{ color: '#ff0000' }}>{messageError}</p>
     )
 
@@ -88,12 +91,12 @@ const UpdateModule = () => {
         <form className='flex flex-col gap-6 justify-center items-center mb-4' onSubmit={handleSubmit(clickSubmit)}>
             <div className='w-full sm:w-2/5 flex flex-col'>
                 <label>Número de módulo</label>
-                <input type="number" {...register('number')} defaultValue={module.number} className='dark:bg-gray-800' min={0} data-testid='inputNumber' />
+                <input type="number" {...register('number')} defaultValue={module?.number} className='dark:bg-gray-800' min={0} data-testid='inputNumber' />
                 {errors.number && errorValidator(errors.number.message)}
             </div>
             <div className='w-full sm:w-2/5 flex flex-col'>
                 <label>Nombre</label>
-                <input type="text" {...register('name')} defaultValue={module.name} className='dark:bg-gray-800' data-testid='inputName' />
+                <input type="text" {...register('name')} defaultValue={module?.name} className='dark:bg-gray-800' data-testid='inputName' />
                 {errors.name && errorValidator(errors.name.message)}
             </div>
             {/* <NavLink to='/admin/showmodules'>
@@ -113,7 +116,7 @@ const UpdateModule = () => {
         <LayoutAdmin>
             <div className='p-5 flex flex-col items-center gap-5'>
                 <div className='w-full p-3 bg-white dark:bg-gray-800 drop-shadow-lg'>
-                    <h2 className='font-bold text-xl text-gray-600 dark:text-gray-400 text-start'>Modificar el módulo {module.name}</h2>
+                    <h2 className='font-bold text-xl text-gray-600 dark:text-gray-400 text-start'>Modificar el módulo {module?.name}</h2>
                 </div>
                 <div className='w-full p-3 bg-white dark:bg-gray-800 drop-shadow-lg dark:text-white'>
                     {showLoading()}

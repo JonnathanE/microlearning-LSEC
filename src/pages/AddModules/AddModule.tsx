@@ -27,9 +27,10 @@ const AddModule = () => {
     const { register, handleSubmit, formState: { errors } } = useForm({
         resolver: zodResolver(schema)
     });
+    type FormValues = z.output<typeof schema>;
 
     // submit method
-    const clickSubmit = data => {
+    const clickSubmit = (data: FormValues) => {
         setLoading(false);
         MySwal.fire({
             title: <p>¿Quieres Crear el nuevo módulo?</p>,
@@ -56,7 +57,7 @@ const AddModule = () => {
     };
 
     // shows the validation error of the inputs
-    const errorValidator = (messageError) => (
+    const errorValidator = (messageError: string | undefined) => (
         <p style={{ color: '#ff0000' }}>{messageError}</p>
     )
 

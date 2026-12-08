@@ -1,4 +1,4 @@
-import { useState, useMemo, Suspense, lazy } from 'react';
+import { useState, useMemo, Suspense, lazy, type ChangeEvent } from 'react';
 import { NavLink, useParams, Navigate } from 'react-router';
 import { useQuery, keepPreviousData } from '@tanstack/react-query';
 import { getAllCards } from '../../api/apiCallsUser';
@@ -11,15 +11,17 @@ import { shuffle } from '../../utils/shuffle';
 
 const ShowImage = lazy(() => import('../../components/ShowImage/ShowImage'));
 
-const buttonCheckClass = (active) =>
+const buttonCheckClass = (active: boolean) =>
     `flex justify-center items-center gap-3 w-full sm:w-44 h-13 px-8 font-medium text-white rounded-xl whitespace-nowrap hover:shadow-primary transition-shadow duration-300 ${active ? 'bg-green-700 cursor-pointer' : 'bg-gray-500 cursor-not-allowed'}`;
 
-const ANSWER_STYLES = {
+type Answer = 'good' | 'bad' | 'noSelect';
+
+const ANSWER_STYLES: Partial<Record<Answer, string>> = {
     good: 'text-green-700 bg-green-100 dark:bg-green-200 dark:text-green-800',
     bad: 'text-red-700 bg-red-100 dark:bg-red-200 dark:text-red-800',
 };
 
-const contentBottomClass = (answer) =>
+const contentBottomClass = (answer: Answer = 'noSelect') =>
     `bottom-0 fixed w-screen flex flex-col sm:flex-row py-3 px-6 mx-auto sm:px-8 md:px-12 lg:px-16 xl:px-24 border-t-2 dark:border-gray-700 ${ANSWER_STYLES[answer] ?? 'bg-white dark:bg-gray-800'}`;
 
 const Practice = () => {
@@ -31,17 +33,18 @@ const Practice = () => {
     const [selected, setSelected] = useState('');
     const [isSelected, setIsSelected] = useState(false);
     const [changeSlider, setChangeSlider] = useState(false);
-    const [endAnswer, setEndAnswer] = useState('noSelect'); // good, bad, noSelect
+    const [endAnswer, setEndAnswer] = useState<Answer>('noSelect');
     const [score, setScore] = useState(0);
     const [isFinish, setIsFinish] = useState(false);
 
     const { data, error, isFetching } = useQuery({
         queryKey: ["practiceAll", lessonId],
-        queryFn: () => getAllCards(lessonId),
+        queryFn: () => getAllCards(lessonId!),
         placeholderData: keepPreviousData,
         staleTime: 5000,
         refetchOnWindowFocus: false,
     });
+    const items = data ?? [];
 
     // shuffled once per card, so the answers keep their place while the user selects one
     const answers = useMemo(
@@ -53,30 +56,30 @@ const Practice = () => {
         setRedirectToReferrer(true);
     }
 
-    const onChangeValue = (event) => {
+    const onChangeValue = (event: ChangeEvent<HTMLInputElement>) => {
         setSelected(event.target.value);
         setIsSelected(true);
     }
 
     const onChangeSlide = () => {
-        if (currentSlide < data.length - 1) {
-            setCurrentSlide(old => (old < data?.length - 1 ? old + 1 : old));
+        if (currentSlide < items.length - 1) {
+            setCurrentSlide(old => (old < items.length - 1 ? old + 1 : old));
             setIsSelected(false);
             setChangeSlider(false);
             setEndAnswer('noSelect');
-        } else if (currentSlide === data.length - 1) {
+        } else if (currentSlide === items.length - 1) {
             setIsFinish(true);
         }
     }
 
     const nextContent = () => {
         if (selected === '') {
-        } else if (selected === data[currentSlide].correctAnswer) {
+        } else if (selected === items[currentSlide]?.correctAnswer) {
             setSelected('');
             setEndAnswer('good')
             setScore(old => old + 1);
             setChangeSlider(true)
-        } else if (selected === data[currentSlide].wrongAnswer) {
+        } else if (selected === items[currentSlide]?.wrongAnswer) {
             setEndAnswer('bad')
             setChangeSlider(true)
         }
@@ -84,16 +87,16 @@ const Practice = () => {
 
     const progress = () => (
         <div className='flex flex-col'>
-            {data?.length > 0 &&
+            {items.length > 0 &&
                 <>
-                    <p className='text-center'>{currentSlide + 1} de {data?.length}</p>
+                    <p className='text-center'>{currentSlide + 1} de {items.length}</p>
                     <div className='flex items-center'>
                         <button type="button" className="w-6 h-6 mr-2 hover:-translate-y-1 hover:shadow-2xl transition-all duration-300" aria-label="Close" onClick={() => redirectLearn()}>
                             <AiOutlineClose className='w-6 h-6' />
                         </button>
                         <div className='w-full'>
                             {/* <Progress value={page} max={data?.totalDocs} /> */}
-                            <ProgressBar value={((currentSlide + 1) * 100) / data?.length} />
+                            <ProgressBar value={((currentSlide + 1) * 100) / items.length} />
                         </div>
                     </div>
                 </>
@@ -111,7 +114,7 @@ const Practice = () => {
         <>
             <div className='w-screen h-full py-3 px-6 mx-auto max-w-(--breakpoint-xl) sm:px-8 md:px-12 lg:px-16 xl:px-24 flex items-center justify-center'>
                 <div className='flex flex-col gap-10'>
-                    <h2 className='font-bold text-center text-3xl'>Obtuviste <span className='text-bookmark-cyan-500'>{score}</span> de <span className='text-bookmark-cyan-500'>{data.length}</span> respuestas correctas.</h2>
+                    <h2 className='font-bold text-center text-3xl'>Obtuviste <span className='text-bookmark-cyan-500'>{score}</span> de <span className='text-bookmark-cyan-500'>{items.length}</span> respuestas correctas.</h2>
                     <span>Buen trabajo, sigue así</span>
                 </div>
             </div>
@@ -153,7 +156,7 @@ const Practice = () => {
             <div className='w-screen h-screen flex flex-col overflow-x-hidden font-sans text-gray-900 dark:bg-gray-800 dark:text-white'>
 
                 {isFetching && <Backdrops />}
-                {data?.length === 0 && showMessageNoContent()}
+                {items.length === 0 && showMessageNoContent()}
                 {error && showError()}
                 {redirectUser()}
 
@@ -166,9 +169,9 @@ const Practice = () => {
                         <div className='relative h-screen'>
                             <div id='slider' className='h-screen sm:h-[350px] flex absolute left-0 transition duration-1000 ease-out' style={{ transform: `translateX(-${currentSlide * 100}vw)` }}>
 
-                                {data?.length > 0 &&
+                                {items.length > 0 &&
                                     <>
-                                        {data.map((d, i) => (
+                                        {items.map((d, i) => (
                                             <div key={i} className='w-screen flex items-center justify-center'>
                                                 <div id='item' className='w-screen h-full flex flex-col items-center'>
                                                     <h2 className='text-center font-bold text-3xl'>
@@ -176,7 +179,7 @@ const Practice = () => {
                                                     </h2>
                                                     <div className='w-full flex flex-col items-center justify-center sm:justify-around gap-2  sm:gap-8 py-3 px-6 mx-auto max-w-(--breakpoint-xl) sm:px-8 md:px-12 lg:px-16 xl:px-24'>
                                                         <Suspense fallback={<div>Loading...</div>}>
-                                                            <ShowImage styles='w-60 h-60 sm:w-72 sm:h-72' name={d.title} url={d.gif_url?.url} alternative="Cargando Gif ..." />
+                                                            <ShowImage styles='w-60 h-60 sm:w-72 sm:h-72' name={d.question} url={d.gif_url?.url} alternative="Cargando Gif ..." />
                                                         </Suspense>
                                                         <div className='w w-full flex flex-col sm:flex-row items-center justify-around gap-1 flex-wrap'>
 
@@ -208,7 +211,7 @@ const Practice = () => {
                                     <AiFillCloseCircle className='h-13 w-13 text-red-700' />
                                     <div className='flex flex-col'>
                                         <span className='font-bold text-lg text-red-700'>¡Ups! Respuesta Correcta:</span>
-                                        <span className=' text-red-700'>{data[currentSlide].correctAnswer}</span>
+                                        <span className=' text-red-700'>{items[currentSlide]?.correctAnswer}</span>
                                     </div>
                                 </div>
                             }

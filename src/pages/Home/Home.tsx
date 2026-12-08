@@ -13,7 +13,7 @@ import Section from '../../components/Section/Section';
 const Home = () => {
 
 
-    const [completeLearn, setCompleteLearn] = useState([]);
+    const [completeLearn, setCompleteLearn] = useState<string[]>([]);
 
     const { data, error, isFetching } = useQuery({ queryKey: ["home", "modules"], queryFn: getModulesHome });
 

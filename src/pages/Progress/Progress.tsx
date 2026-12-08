@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import type { Lesson, Module } from '../../types/api';
 import { getLessons } from '../../api/apiCallsAdmin';
 import { getCompleteLearn } from '../../api/apiCallsUser';
 import Navbar from '../../components/Navbar/Navbar';
@@ -12,8 +13,8 @@ ChartJS.register(ArcElement, Legend, Title, Tooltip);
 const Progress = () => {
 
 
-    const [lessons, setLessons] = useState([]);
-    const [completeLesson, setCopleteLesson] = useState([]);
+    const [lessons, setLessons] = useState<Lesson<Module>[]>([]);
+    const [completeLesson, setCopleteLesson] = useState<string[]>([]);
 
     const loadLessons = async () => {
         try {
@@ -103,10 +104,10 @@ const Progress = () => {
                                 <tbody>
                                     {lessons.map((lesson, i) => (
                                         <tr key={i} className="bg-white border-b dark:bg-gray-800 dark:border-gray-700">
-                                            <th scope="row" className='py-4 px-6 font-medium text-gray-900 whitespace-nowrap dark:text-white'>{lesson.module ? lesson.module.number : 'Próximamente'}</th>
+                                            <th scope="row" className='py-4 px-6 font-medium text-gray-900 whitespace-nowrap dark:text-white'>{lesson.module?.number ?? 'Próximamente'}</th>
                                             <td className='py-4 px-6'>{lesson.name}</td>
                                             {
-                                                completeLesson.find(element => element === lesson._id)
+                                                completeLesson.includes(lesson._id)
                                                     ? <td className='py-4 px-6 text-green-700'><FaCheckCircle /></td>
                                                     : <td className='py-4 px-6 text-red-700'><FaTimesCircle /></td>
                                             }

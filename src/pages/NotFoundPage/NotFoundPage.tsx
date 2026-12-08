@@ -2,7 +2,7 @@ import { NavLink } from 'react-router';
 
 import './notFoundPage.css';
 
-const NotFoundPage = (req, res) => {
+const NotFoundPage = () => {
     return (
         <>
             <h2>Error 404</h2>

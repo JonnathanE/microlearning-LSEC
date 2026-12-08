@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import type { Card, Lesson } from '../../types/api';
 import { NavLink, useParams } from 'react-router';
 import { getCardById } from '../../api/apiCallsAdmin';
 import { apiErrorMessage } from '../../api/errors';
@@ -9,15 +10,15 @@ import LayoutAdmin from '../LayoutAdmin/LayoutAdmin';
 
 const ViewKnowledgeCard = () => {
 
-    const [card, setCard] = useState({});
-    const [lesson, setLesson] = useState({});
+    const [card, setCard] = useState<Card<Lesson> | null>(null);
+    const [lesson, setLesson] = useState<Lesson | null>(null);
 
     // get param moduleId for url
     const { cardId } = useParams();
 
     const MySwal = withReactContent(Swal);
 
-    const loadSingleCard = async cardId => {
+    const loadSingleCard = async (cardId: string) => {
         try {
             const res = await getCardById(cardId);
             setCard(res);
@@ -32,10 +33,10 @@ const ViewKnowledgeCard = () => {
     }
 
     useEffect(() => {
-        loadSingleCard(cardId);
+        loadSingleCard(cardId!);
     }, [])
 
-    const cardLayoud = () => (
+    const cardLayoud = (card: Card<Lesson>) => (
         <div className="w-full flex flex-col lg:flex-row justify-around">
             <div className="w-4/12 flex flex-col gap-3 items-center justify-center">
                 <p className="font-bold">Gif de la lengua de seña:</p>
@@ -54,7 +55,7 @@ const ViewKnowledgeCard = () => {
                     </div>
                     <div>
                         <p className="font-bold">Nombre de la lección:</p>
-                        <p>{lesson ? lesson.name : 'No asignado'}</p>
+                        <p>{lesson?.name ?? 'No asignado'}</p>
                     </div>
                     <NavLink to={`/admin/card/update/${card._id}`}>
                         <button className='w-52 p-3 rounded-xl bg-bookmark-cyan-500 hover:bg-bookmark-cyan-400 text-white font-bold cursor-pointer'>Modificar Prueba</button>
@@ -71,7 +72,7 @@ const ViewKnowledgeCard = () => {
                     <h2 className='font-bold text-xl text-gray-600 dark:text-gray-400 text-start'>Ver información de la Tarjeta de Aprendizaje</h2>
                 </div>
                 <div className='w-full p-3 bg-white dark:bg-gray-800 drop-shadow-lg dark:text-white flex flex-col sm:flex-row gap-2'>
-                    {card && cardLayoud()}
+                    {card && cardLayoud(card)}
                 </div>
             </div>
         </LayoutAdmin>

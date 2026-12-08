@@ -2,7 +2,7 @@ import { useState, Suspense, lazy } from 'react';
 import { NavLink, useParams, Navigate } from 'react-router';
 import { useQuery, keepPreviousData } from '@tanstack/react-query';
 import { getAllLearnContent, addCompleteLearn } from '../../api/apiCallsUser';
-import { apiErrorMessage } from '../../api/errors';
+import { apiErrorMessage, errorStatus } from '../../api/errors';
 import Alert from '../../components/Alert/Alert';
 import Backdrops from '../../components/Backdrops/BackdropTW';
 import { FaAngleRight, FaAngleLeft, FaGraduationCap } from "react-icons/fa";
@@ -21,14 +21,15 @@ const LearningCapsule = () => {
 
     const { data, error, isFetching } = useQuery({
         queryKey: ["learnAll", lessonId],
-        queryFn: () => getAllLearnContent(lessonId),
+        queryFn: () => getAllLearnContent(lessonId!),
         placeholderData: keepPreviousData,
         staleTime: 5000,
         refetchOnWindowFocus: false,
     });
+    const items = data ?? [];
 
     const nextContent = () => {
-        setCurrentSlide(old => (old < data?.length - 1 ? old + 1 : old))
+        setCurrentSlide(old => (old < items.length - 1 ? old + 1 : old))
     }
 
     const backContent = () => {
@@ -41,11 +42,11 @@ const LearningCapsule = () => {
 
     const redirectLearnFinal = async () => {
         try {
-            await addCompleteLearn(lessonId);
+            await addCompleteLearn(lessonId!);
             setRedirectToReferrer(true);
         } catch (error) {
             // an expired session (401) is handled by the API client
-            if (error.response?.status !== 401) {
+            if (errorStatus(error) !== 401) {
                 Swal.fire({
                     icon: 'error',
                     title: 'No se pudo guardar el progreso',
@@ -63,16 +64,16 @@ const LearningCapsule = () => {
 
     const progress = () => (
         <div className='flex flex-col'>
-            {data?.length > 0 &&
+            {items.length > 0 &&
                 <>
-                    <p className='text-center'>{currentSlide + 1} de {data?.length}</p>
+                    <p className='text-center'>{currentSlide + 1} de {items.length}</p>
                     <div className='flex items-center'>
                         <button type="button" className="w-6 h-6 mr-2 hover:-translate-y-1 hover:shadow-2xl transition-all duration-300" aria-label="Close" onClick={() => redirectLearn()}>
                             <AiOutlineClose className='w-6 h-6' />
                         </button>
                         <div className='w-full'>
                             {/* <Progress value={page} max={data?.totalDocs} /> */}
-                            <ProgressBar value={((currentSlide + 1) * 100) / data?.length} />
+                            <ProgressBar value={((currentSlide + 1) * 100) / items.length} />
                         </div>
                     </div>
                 </>
@@ -112,7 +113,7 @@ const LearningCapsule = () => {
             {isFetching && <Backdrops />}
 
             <div className='w-screen py-3 px-6 mx-auto max-w-(--breakpoint-xl) sm:px-8 md:px-12 lg:px-16 xl:px-24 '>
-                {data?.length === 0 && showMessageNoContent()}
+                {items.length === 0 && showMessageNoContent()}
                 {error && showError()}
                 {progress()}
             </div>
@@ -120,9 +121,9 @@ const LearningCapsule = () => {
             <div className='relative'>
                 <div id='slider' className='h-screen sm:h-[350px] flex absolute left-0 transition duration-1000 ease-out' style={{ transform: `translateX(-${currentSlide * 100}vw)` }}>
 
-                    {data?.length > 0 &&
+                    {items.length > 0 &&
                         <>
-                            {data.map((d, i) => (
+                            {items.map((d, i) => (
                                 <div key={i} className='w-screen flex items-center justify-center'>
                                     <div id='item' className='w-screen h-full flex flex-col items-center'>
                                         <h2 className='text-center font-bold text-3xl'>
@@ -157,17 +158,14 @@ const LearningCapsule = () => {
                             <FaGraduationCap /> Ir a Lecciones
                         </NavLink>}
 
-                    {currentSlide < data?.length - 1 &&
+                    {currentSlide < items.length - 1 &&
                         <button className='flex justify-center items-center gap-2 w-full sm:w-44 h-13 px-8 bg-bookmark-cyan-500 font-medium text-white rounded-xl whitespace-nowrap hover:shadow-primary transition-shadow duration-300' onClick={() => nextContent()}>
                             Siguiente <FaAngleRight />
                         </button>}
-                    {currentSlide === data?.length - 1 &&
-                        <>
-                            {!data?.hasNextPage &&
-                                <button onClick={() => redirectLearnFinal()} className='flex justify-center items-center gap-2 w-full sm:w-56 h-13 px-8 bg-green-600 font-medium text-white rounded-xl whitespace-nowrap hover:shadow-primary transition-shadow duration-300'>
-                                    <FaGraduationCap /> Terminar lección
-                                </button>}
-                        </>
+                    {currentSlide === items.length - 1 &&
+                        <button onClick={() => redirectLearnFinal()} className='flex justify-center items-center gap-2 w-full sm:w-56 h-13 px-8 bg-green-600 font-medium text-white rounded-xl whitespace-nowrap hover:shadow-primary transition-shadow duration-300'>
+                            <FaGraduationCap /> Terminar lección
+                        </button>
                     }
                 </div>
             </div>

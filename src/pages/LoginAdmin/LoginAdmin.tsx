@@ -4,7 +4,8 @@ import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { requiredString, requiredEmail } from '../../utils/validation';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { loginAdmin } from '../../api/apiCallsAdmin.js';
+import { loginAdmin } from '../../api/apiCallsAdmin';
+import { apiErrorMessage } from '../../api/errors';
 import useAuth from '../../auth/useAuth';
 import Loader from '../../components/Loader/Loader';
 import Modal from '../../components/Modal/Modal';
@@ -15,7 +16,7 @@ import emailIcon from '../../img/email.svg';
 const LoginAdmin = () => {
     // state
     const [loading, setLoading] = useState(false);
-    const [error, setError] = useState(false);
+    const [error, setError] = useState('');
 
     const auth = useAuth();
     const navigate = useNavigate();
@@ -32,10 +33,11 @@ const LoginAdmin = () => {
     const { register, handleSubmit, formState: { errors } } = useForm({
         resolver: zodResolver(schema)
     });
+    type FormValues = z.output<typeof schema>;
 
     // submit method
-    const clickSubmit = async data => {
-        setError(false);
+    const clickSubmit = async (data: FormValues) => {
+        setError('');
         setLoading(true);
         try {
             // the API answers 403 when the user is not an administrator
@@ -45,12 +47,12 @@ const LoginAdmin = () => {
             navigate(previusObjectUrl || '/admin/dashboard');
         } catch (error) {
             setLoading(false);
-            setError(error.response?.data?.error || 'No se pudo iniciar sesión. Intente de nuevo.');
+            setError(apiErrorMessage(error, 'No se pudo iniciar sesión. Intente de nuevo.'));
         }
     };
 
     // shows the validation error of the inputs
-    const errorValidator = (messageError) => (
+    const errorValidator = (messageError: string | undefined) => (
         <p style={{ color: '#ff0000' }}>{messageError}</p>
     )
 

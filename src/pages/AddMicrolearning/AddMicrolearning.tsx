@@ -1,31 +1,30 @@
 import { useState, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
+import type { Lesson, Module } from '../../types/api';
 import { requiredString } from '../../utils/validation';
 import { imageFile, IMAGE_ACCEPT } from '../../utils/imageFile';
 import { zodResolver } from '@hookform/resolvers/zod';
 // import { NavLink } from 'react-router';
-import { getLessons, addCard } from '../../api/apiCallsAdmin';
+import { addMicrolearning, getLessons } from '../../api/apiCallsAdmin';
 import { apiErrorMessage } from '../../api/errors';
 import LayoutAdmin from '../LayoutAdmin/LayoutAdmin';
 import Spinner from '../../components/Spinner/Spinner';
 import Swal from 'sweetalert2';
 import withReactContent from 'sweetalert2-react-content';
 
-const AddCard = () => {
+const AddMicrolearning = () => {
 
-    const [lessons, setLessons] = useState([]);
+    const [lessons, setLessons] = useState<Lesson<Module>[]>([]);
     const [loading, setLoading] = useState(false);
-
 
     const MySwal = withReactContent(Swal)
 
     // zod schema to validate inputs
     const schema = z.object({
-        question: requiredString('Necesita ingrear una pregunta de la tarjeta'),
-        lesson: requiredString('Debe de elegir la lección a la que pertenece'),
-        correctAnswer: requiredString('Debe de ingresar la respuesta correcta a evaluar'),
-        wrongAnswer: requiredString('Debe de ingresar una respuesta incorrecta o alterantiva'),
+        title: requiredString('El nombre de la lección es requerido'),
+        lesson: requiredString('Debe de elegir un módulo'),
+        image: imageFile('la imagen'),
         gif: imageFile('el GIF')
     });
 
@@ -33,38 +32,32 @@ const AddCard = () => {
     const { register, handleSubmit, reset, formState: { errors } } = useForm({
         resolver: zodResolver(schema)
     });
+    type FormValues = z.output<typeof schema>;
 
     // submit method
-    const clickSubmit = async data => {
+    const clickSubmit = async (data: FormValues) => {
         setLoading(true);
-        let formData = new FormData();
-        formData.append('question', data.question);
+        const formData = new FormData();
+        formData.append('title', data.title);
         formData.append('lesson', data.lesson);
-        formData.append('correctAnswer', data.correctAnswer);
-        formData.append('wrongAnswer', data.wrongAnswer);
+        formData.append('image', data.image);
         formData.append('gif', data.gif);
         try {
-            await addCard(formData);
+            await addMicrolearning(formData);
             setLoading(false);
-            MySwal.fire('¡Tarjeta creada con éxito!', '', 'success');
-            reset({
-                question: '',
-                lesson: 'Selecciona una lección',
-                correctAnswer: '',
-                wrongAnswer: '',
-                gif: ''
-            });
+            MySwal.fire('¡Microcontenido creado con éxito!', '', 'success');
+            reset();
         } catch (error) {
             setLoading(false);
             MySwal.fire({
                 icon: 'error',
                 title: 'Oops...',
-                text: apiErrorMessage(error, 'Hubo un error al crear la tarjeta. Intente de nuevo.')
+                text: apiErrorMessage(error, 'Hubo un error al crear el microcontenido. Intente de nuevo')
             })
         }
     };
 
-    const loadLessons = async () => {
+    const init = async () => {
         try {
             const res = await getLessons();
             setLessons(res);
@@ -78,11 +71,11 @@ const AddCard = () => {
     }
 
     useEffect(() => {
-        loadLessons();
+        init();
     }, [])
 
     // shows the validation error of the inputs
-    const errorValidator = (messageError) => (
+    const errorValidator = (messageError: string | undefined) => (
         <p style={{ color: '#ff0000' }}>{messageError}</p>
     )
 
@@ -90,13 +83,13 @@ const AddCard = () => {
     const signInForm = () => (
         <form className='flex flex-col gap-6 justify-center items-center mb-4' onSubmit={handleSubmit(clickSubmit)}>
             <div className='w-full sm:w-2/5 flex flex-col'>
-                <label>Pregunta</label>
-                <input type="text" {...register('question')} className='dark:bg-gray-800' data-testid='inputQuestion' />
-                {errors.question && errorValidator(errors.question.message)}
+                <label>Título de la Cápsulas de Aprendizaje</label>
+                <input type="text" {...register('title')} className='dark:bg-gray-800' data-testid='inputTitle' />
+                {errors.title && errorValidator(errors.title.message)}
             </div>
             <div className='w-full sm:w-2/5 flex flex-col'>
                 <label>Lección</label>
-                <select type='text' {...register('lesson')} className='dark:bg-gray-800' >
+                <select {...register('lesson')} className='dark:bg-gray-800' >
                     <option value=''>Selecciona una Lección</option>
                     {lessons && lessons.map((c, i) => (
                         <option key={i} value={c._id}>{c.name}</option>
@@ -105,14 +98,10 @@ const AddCard = () => {
                 {errors.lesson && errorValidator(errors.lesson.message)}
             </div>
             <div className='w-full sm:w-2/5 flex flex-col'>
-                <label>Restpuesta correcta</label>
-                <input type="text" {...register('correctAnswer')} className='dark:bg-gray-800' data-testid='inputCorrectAnswer' />
-                {errors.correctAnswer && errorValidator(errors.correctAnswer.message)}
-            </div>
-            <div className='w-full sm:w-2/5 flex flex-col'>
-                <label>Respuesta incorrecta</label>
-                <input type="text" {...register('wrongAnswer')} className='dark:bg-gray-800' data-testid='inputWrongAnswer' />
-                {errors.wrongAnswer && errorValidator(errors.wrongAnswer.message)}
+                <label htmlFor="imageFile">Imágen representativa
+                </label>
+                <input type='file' accept={IMAGE_ACCEPT} {...register('image')} id='imageFile' className='dark:bg-gray-800' />
+                {errors.image && errorValidator(errors.image.message)}
             </div>
             <div className='w-full sm:w-2/5 flex flex-col'>
                 <label htmlFor="gifFile">Gif
@@ -137,7 +126,7 @@ const AddCard = () => {
         <LayoutAdmin>
             <div className='p-5 flex flex-col items-center gap-5'>
                 <div className='w-full p-3 bg-white dark:bg-gray-800 drop-shadow-lg'>
-                    <h2 className='font-bold text-xl text-gray-400 text-start'>Crear Tarjetas de Aprendizaje</h2>
+                    <h2 className='font-bold text-xl text-gray-400 text-start'>Crear Cápsulas de Aprendizaje</h2>
                 </div>
                 <div className='w-full p-3 bg-white dark:bg-gray-800 drop-shadow-lg dark:text-white'>
                     {showLoading()}
@@ -148,4 +137,4 @@ const AddCard = () => {
     )
 }
 
-export default AddCard;
+export default AddMicrolearning;

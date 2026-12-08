@@ -4,24 +4,26 @@ import { z } from 'zod';
 import { requiredString, requiredEmail } from '../../utils/validation';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useNavigate, useLocation, NavLink } from 'react-router';
-import useAuth from '../../auth/useAuth';
-import { loginUser } from '../../api/apiCallsUser';
+import { signupUser } from '../../api/apiCallsUser';
 import { apiErrorMessage } from '../../api/errors';
-import { Lottie } from "lottie-react";
-import animationBg from '../../animation/85795-man-and-woman-say-hi.json';
-
+import useAuth from '../../auth/useAuth';
 import Loader from '../../components/Loader/Loader';
 import Modal from '../../components/Modal/Modal';
 import Alert from '../../components/Alert/Alert';
+import { Lottie } from "lottie-react";
+import animationBg from '../../animation/107800-login-leady.json';
 // import ToggleDarkMode from '../../components/ToggleDarkMode/ToggleDarkMode';
 
+import { AiOutlineUser } from 'react-icons/ai';
+import backgroundLsec from '../../img/logo_lsec.png';
 import lockIcon from '../../img/lock.svg';
 import emailIcon from '../../img/email.svg';
 
-const LoginUser = () => {
+
+const Signup = () => {
     // state
     const [loading, setLoading] = useState(false);
-    const [error, setError] = useState(false);
+    const [error, setError] = useState('');
 
     const auth = useAuth();
     const navigate = useNavigate();
@@ -32,20 +34,27 @@ const LoginUser = () => {
     // zod schema to validate inputs
     const schema = z.object({
         email: requiredEmail('El correo electrónico es un campo obligatorio', 'El correo electrónico debe ser un correo electrónico válido'),
-        password: requiredString('La contraseña es un campo requerido'),
+        // same limits as the API
+        password: requiredString('La contraseña es un campo requerido')
+            .min(8, 'La contraseña debe tener al menos 8 caracteres')
+            .max(128, 'La contraseña no puede superar los 128 caracteres'),
+        name: z.string({ error: 'El nombre es un campo obligatorio' }).trim()
+            .min(1, 'El nombre es un campo obligatorio')
+            .max(32, 'El nombre no puede superar los 32 caracteres')
     });
 
     // initialize the React Hook Form methods
     const { register, handleSubmit, formState: { errors } } = useForm({
         resolver: zodResolver(schema)
     });
+    type FormValues = z.output<typeof schema>;
 
     // submit method
-    const clickSubmit = async data => {
-        setError(false);
+    const clickSubmit = async (data: FormValues) => {
+        setError('');
         setLoading(true);
         try {
-            const res = await loginUser(data);
+            const res = await signupUser(data);
             auth.login(res);
             navigate(previusObjectUrl || '/learn')
         } catch (error) {
@@ -55,7 +64,7 @@ const LoginUser = () => {
     };
 
     // shows the validation error of the inputs
-    const errorValidator = (messageError) => (
+    const errorValidator = (messageError: string | undefined) => (
         <p style={{ color: '#ff0000' }}>{messageError}</p>
     )
 
@@ -63,12 +72,22 @@ const LoginUser = () => {
     const signInForm = () => (
         <form onSubmit={handleSubmit(clickSubmit)}>
             <div className='pt-6'>
+                <label className="font-light text-gray-800 dark:text-white">Nombre</label>
+                <div className='flex overflow-hidden items-center mt-2 w-full rounded-lg border border-gray-400 transition-all focus-within:shadow-lg focus-within:border-bookmark-cyan-500'>
+                    <div className='flex justify-center items-center pl-6'>
+                        <AiOutlineUser className='w-6 h-6 pointer-events-none text-gray-500' />
+                    </div>
+                    <input type="text" {...register('name')} className='px-4 py-4.5 w-full focus:outline-hidden font-light border-0 focus:ring-0 dark:bg-gray-800' data-testid='name' />
+                </div>
+                {errors.name && errorValidator(errors.name.message)}
+            </div>
+            <div className='pt-6'>
                 <label className="font-light text-gray-800 dark:text-white">Correo electrónico</label>
                 <div className='flex overflow-hidden items-center mt-2 w-full rounded-lg border border-gray-400 transition-all focus-within:shadow-lg focus-within:border-bookmark-cyan-500'>
                     <div className='flex justify-center items-center pl-6'>
                         <img src={emailIcon} alt='correo icono' className='w-6 h-6 pointer-events-none' />
                     </div>
-                    <input type="email" {...register('email')} className='px-4 py-4.5 w-full focus:outline-hidden font-light border-0 focus:ring-0 dark:bg-gray-800' aria-label='email' />
+                    <input type="email" {...register('email')} className='px-4 py-4.5 w-full focus:outline-hidden font-light border-0 focus:ring-0 dark:bg-gray-800' data-testid='email' />
                 </div>
                 {errors.email && errorValidator(errors.email.message)}
             </div>
@@ -78,13 +97,12 @@ const LoginUser = () => {
                     <div className='flex justify-center items-center pl-6'>
                         <img src={lockIcon} alt='contraseña icono' className='w-6 h-6 pointer-events-none' />
                     </div>
-                    <input type="password" {...register('password')} className='px-4 py-4.5 w-full focus:outline-hidden font-light border-0 focus:ring-0 dark:bg-gray-800' aria-label='password' />
+                    <input type="password" {...register('password')} className='px-4 py-4.5 w-full focus:outline-hidden font-light border-0 focus:ring-0 dark:bg-gray-800' data-testid='password' />
                 </div>
                 {errors.password && errorValidator(errors.password.message)}
             </div>
-
             <div className='pt-8'>
-                <input type='submit' className="py-4 px-8 w-full text-white bg-bookmark-cyan-500 rounded-lg shadow-lg hover:bg-bookmark-cyan-400 focus:ring-4 focus:ring-cyan-100 focus:outline-hidden" value='Iniciar sesión' aria-label='iniciar sesion' data-testid='form-login-button' />
+                <input type='submit' className="py-4 px-8 w-full text-white bg-bookmark-cyan-500 rounded-lg shadow-lg hover:bg-bookmark-cyan-400 focus:ring-4 focus:ring-cyan-100 focus:outline-hidden" value='Regístrate' data-testid='btnSubmit' />
             </div>
         </form>
     )
@@ -102,7 +120,7 @@ const LoginUser = () => {
 
             {showLoading()}
 
-            <div className='hidden relative w-1/2 lg:flex text-center'>
+            <div className='hidden relative w-1/2 bg-center bg-no-repeat lg:flex text-center' style={{ backgroundImage: `url(${backgroundLsec})` }}>
                 <Lottie src={animationBg} autoplay loop className='w-full' />
             </div>
 
@@ -116,20 +134,21 @@ const LoginUser = () => {
                     </div> */}
                     <div className='pt-20 pb-6'>
                         <h1 className="text-3xl font-bold tracking-wide leading-loose whitespace-nowrap">
-                            Hola 👋
+                            A registrarnos!
                         </h1>
                         <span className="font-light text-gray-500 dark:text-gray-400">
-                            Bienvenid@ de nuevo.
+                            Regístrate para aprender Lengua de Señas Ecuatoriana.
                         </span>
 
                         {error && <div className='pt-5'><Alert severity='error'>{error}</Alert></div>}
 
-                        {signInForm()}
 
+                        {signInForm()}
                         <div className="pt-4">
                             <div className="font-light text-center text-gray-500 dark:text-gray-400">
-                                ¿No tienes una cuenta? <NavLink to='/signup' className="font-normal text-teal-500 hover:text-teal-600">
-                                    Regístrate
+                                ¿Tienes una cuenta?
+                                <NavLink to='/signin' className="font-normal text-teal-500 hover:text-teal-600">
+                                    Inicia sesión
                                 </NavLink>
                             </div>
                             <div
@@ -150,4 +169,4 @@ const LoginUser = () => {
     )
 }
 
-export default LoginUser;
+export default Signup;

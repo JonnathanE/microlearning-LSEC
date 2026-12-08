@@ -15,3 +15,7 @@ export const apiErrorMessage = (error: unknown, fallback = 'Hubo un error. Inten
     if (response?.status === 413) return TOO_LARGE;
     return fallback;
 };
+
+/** HTTP status of a failed API request, or undefined when there was no response */
+export const errorStatus = (error: unknown): number | undefined =>
+    axios.isAxiosError(error) ? error.response?.status : undefined;

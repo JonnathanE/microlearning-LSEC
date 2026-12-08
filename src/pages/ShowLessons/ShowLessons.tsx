@@ -17,7 +17,7 @@ const ShowLessons = () => {
 
     const { data, error, isFetching } = useQuery({ queryKey: ["lessons"], queryFn: getLessons });
 
-    const btndeleteLesson = (lessonId) => {
+    const btndeleteLesson = (lessonId: string) => {
         MySwal.fire({
             title: '¿Estas seguro?',
             text: "¡No podrás revertir esto!",
@@ -83,7 +83,7 @@ const ShowLessons = () => {
                                         {lesson._id}
                                     </td>
                                     <td className='py-4 px-6 flex items-center gap-2 whitespace-nowrap'>
-                                        <button onClick={(e) => btndeleteLesson(lesson._id, e)} className='px-2 py-2 text-red-700 bg-red-100 dark:bg-red-200 hover:bg-red-200 dark:hover:bg-red-300 dark:text-red-800 dark:hover:text-red-900 rounded-lg cursor-pointer'>
+                                        <button onClick={() => btndeleteLesson(lesson._id)} className='px-2 py-2 text-red-700 bg-red-100 dark:bg-red-200 hover:bg-red-200 dark:hover:bg-red-300 dark:text-red-800 dark:hover:text-red-900 rounded-lg cursor-pointer'>
                                             Eliminar
                                         </button>
                                         <NavLink to={`/admin/lesson/${lesson._id}`} className='me-1'>

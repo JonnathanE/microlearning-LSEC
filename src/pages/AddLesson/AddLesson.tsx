@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
+import type { Module } from '../../types/api';
 import { requiredString } from '../../utils/validation';
 import { imageFile, IMAGE_ACCEPT, MAX_ICON_SIZE } from '../../utils/imageFile';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -14,7 +15,7 @@ import withReactContent from 'sweetalert2-react-content';
 
 const AddLesson = () => {
 
-    const [modules, setModules] = useState([]);
+    const [modules, setModules] = useState<Module[]>([]);
     const [loading, setLoading] = useState(false);
 
     const MySwal = withReactContent(Swal)
@@ -30,10 +31,11 @@ const AddLesson = () => {
     const { register, handleSubmit, reset, formState: { errors } } = useForm({
         resolver: zodResolver(schema)
     });
+    type FormValues = z.output<typeof schema>;
 
     // submit method
-    const clickSubmit = async data => {
-        let formData = new FormData();
+    const clickSubmit = async (data: FormValues) => {
+        const formData = new FormData();
         setLoading(true);
         formData.append('name', data.name);
         formData.append('module', data.module);
@@ -42,11 +44,7 @@ const AddLesson = () => {
             await addLesson(formData);
             setLoading(false);
             MySwal.fire('¡Lección creado con éxito!', '', 'success');
-            reset({
-                name: '',
-                module: 'Selecciona Módulo',
-                icon: ''
-            });
+            reset();
         } catch (error) {
             setLoading(false);
             MySwal.fire({
@@ -75,7 +73,7 @@ const AddLesson = () => {
     }, [])
 
     // shows the validation error of the inputs
-    const errorValidator = (messageError) => (
+    const errorValidator = (messageError: string | undefined) => (
         <p style={{ color: '#ff0000' }}>{messageError}</p>
     )
 
@@ -95,7 +93,7 @@ const AddLesson = () => {
             </div>
             <div className='w-full sm:w-2/5 flex flex-col'>
                 <label>Módulo</label>
-                <select type='text' {...register('module')} className='dark:bg-gray-800' >
+                <select {...register('module')} className='dark:bg-gray-800' >
                     <option value=''>Selecciona Módulo</option>
                     {modules && modules.map((c, i) => (
                         <option key={i} value={c._id}>{c.name}</option>
