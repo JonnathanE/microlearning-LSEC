@@ -160,7 +160,7 @@ describe('Sesión expirada', () => {
 
     it('CP56 an invalid token ends the session', () => {
         cy.window().then(win => {
-            const user = JSON.parse(win.localStorage.getItem('user'))
+            const user = JSON.parse(win.localStorage.getItem('user') ?? '{}') as object
             win.localStorage.setItem('user', JSON.stringify({ ...user, token: 'expired' }))
         })
         cy.visit('/learn/progress')

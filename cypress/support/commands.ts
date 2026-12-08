@@ -1,12 +1,14 @@
-const api = path => `${Cypress.expose('apiUrl')}${path}`;
+import type { Credentials, ModuleInput, Session, SignupData } from '../../src/types/api';
 
-export const admin = {
+const api = (path: string) => `${Cypress.expose('apiUrl')}${path}`;
+
+export const admin: SignupData = {
     name: 'jonnathan',
     email: 'jonnathan@gmail.com',
     password: 'password1234',
 };
 
-export const student = {
+export const student: SignupData = {
     name: 'gwen',
     email: 'gwen@gmail.com',
     password: 'password1234',
@@ -26,8 +28,8 @@ Cypress.Commands.add('signupStudent', (user = student) => {
     cy.request('POST', api('/auth/signup'), user);
 });
 
-Cypress.Commands.add('loginAdmin', ({ email, password } = admin) => {
-    cy.request('POST', api('/auth/signinadmin'), { email, password }).then(({ body }) => {
+Cypress.Commands.add('loginAdmin', ({ email, password }: Credentials = admin) => {
+    cy.request<Session>('POST', api('/auth/signinadmin'), { email, password }).then(({ body }) => {
         window.localStorage.setItem('user', JSON.stringify(body));
         window.localStorage.setItem('auth', JSON.stringify(1));
     });
@@ -41,8 +43,8 @@ Cypress.Commands.add('setupAdmin', () => {
     cy.loginAdmin();
 });
 
-Cypress.Commands.add('createModule', ({ number, name }) => {
-    const { token } = JSON.parse(window.localStorage.getItem('user'));
+Cypress.Commands.add('createModule', ({ number, name }: ModuleInput) => {
+    const { token } = JSON.parse(window.localStorage.getItem('user') ?? '{}') as Session;
     cy.request({
         method: 'POST',
         url: api('/module'),
@@ -95,3 +97,26 @@ Cypress.Commands.add('createContent', ({ nameLesson }) => {
     cy.createMicro({ titleMicro: 'Exmple' });
     cy.createCard({ question: 'Example Question', correctAnswer: 'Manzana', wrongAnswer: 'Pera' });
 });
+
+declare global {
+    namespace Cypress {
+        interface Chainable {
+            /** empties the test database of the API */
+            resetDb(): Chainable<void>;
+            createAdmin(user?: SignupData): Chainable<void>;
+            signupStudent(user?: SignupData): Chainable<void>;
+            /** signs in through the API and opens the dashboard */
+            loginAdmin(credentials?: Credentials): Chainable<void>;
+            /** fresh database with an admin signed in */
+            setupAdmin(): Chainable<void>;
+            /** needs an admin signed in */
+            createModule(module: ModuleInput): Chainable<void>;
+            /** fresh database, an admin, a module and this lesson */
+            createLesson(lesson: { nameLesson: string }): Chainable<void>;
+            createMicro(micro: { titleMicro: string }): Chainable<void>;
+            createCard(card: { question: string; correctAnswer: string; wrongAnswer: string }): Chainable<void>;
+            /** a lesson with one learning capsule and one card */
+            createContent(content: { nameLesson: string }): Chainable<void>;
+        }
+    }
+}

@@ -7,7 +7,7 @@ describe('Module', () => {
     it('CP14 create a model', () => {
         cy.contains('Panel Administrativo')
         cy.visit('/admin/module/create')
-        cy.get('input:first').type(1)
+        cy.get('input:first').type('1')
         cy.get('input:last').type('Modulo Uno')
         cy.get('input[value="Crear"]').click()
         cy.get('.swal2-confirm').click()
@@ -25,7 +25,7 @@ describe('Module', () => {
     it('CP16 create module fails because it does not enter a name in input', () => {
         cy.contains('Panel Administrativo')
         cy.visit('/admin/module/create')
-        cy.get('input').eq(0).type(1)
+        cy.get('input').eq(0).type('1')
         cy.get('input[value="Crear"]').click()
         cy.contains('Requiere que ingrese un nombre para el módulo')
     });
@@ -38,7 +38,7 @@ describe('Module', () => {
         cy.createModule({ number: newModule.number, name: newModule.name })
         cy.contains('Panel Administrativo')
         cy.visit('/admin/module/create')
-        cy.get('input:first').type(1)
+        cy.get('input:first').type('1')
         cy.get('input:last').type('Modulo Dos')
         cy.get('input[value="Crear"]').click()
         cy.get('.swal2-confirm').click()
@@ -71,7 +71,7 @@ describe('Module', () => {
         cy.contains('tbody tr:first button', 'Modificar').click()
         cy.contains(newModule.name)
         // fill out form
-        cy.get('[data-testid="inputNumber"]').type(2)
+        cy.get('[data-testid="inputNumber"]').type('2')
         cy.get('[data-testid="inputName"]').type('Modulo Tres')
         // update
         cy.get('input[value="Actualizar"]').click()

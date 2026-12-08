@@ -31,7 +31,7 @@
     "preview": "vite preview",
     "test:run": "vitest run",
     "cypress:run": "cypress run",
-    "typecheck": "tsc"
+    "typecheck": "tsc && tsc -p cypress"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.5",
