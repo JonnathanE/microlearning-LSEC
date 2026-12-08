@@ -44,7 +44,7 @@ The API runs from its own repository. Its local `.env` uses `PORT=3000`, which c
 
 Packages with install scripts must be declared in `allowBuilds` (`pnpm-workspace.yaml`).
 
-Baseline: 18 tests fail, all from before the modernization. The failures predate the modernization (see phase 0 in the plan); do not treat them as regressions, but do not add new ones.
+Baseline: 18 tests fail, all from before the modernization (see phase 0 in the plan): do not treat them as regressions, but do not add new ones.
 
 Environment variables: `VITE_API_URL` (`<server>/api`, see `.env.example`), read only in `src/config.js`. Vite embeds it at build time.
 
