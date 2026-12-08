@@ -5,16 +5,7 @@ import { apiErrorMessage } from '../../api/errors';
 import ShowImage from '../../components/ShowImage/ShowImage';
 import Swal from 'sweetalert2';
 import withReactContent from 'sweetalert2-react-content';
-import tw from 'twin.macro';
 import LayoutAdmin from '../LayoutAdmin/LayoutAdmin';
-
-const Container = tw.div`
-    p-5 flex flex-col items-center gap-5
-`;
-
-const Title = tw.h2`
-    font-bold text-xl text-gray-600 dark:text-gray-400
-`;
 
 const ViewKnowledgeCard = () => {
 
@@ -75,14 +66,14 @@ const ViewKnowledgeCard = () => {
 
     return (
         <LayoutAdmin>
-            <Container>
+            <div className='p-5 flex flex-col items-center gap-5'>
                 <div className='w-full p-3 bg-white dark:bg-gray-800 drop-shadow-lg'>
-                    <Title className='text-start'>Ver información de la Tarjeta de Aprendizaje</Title>
+                    <h2 className='font-bold text-xl text-gray-600 dark:text-gray-400 text-start'>Ver información de la Tarjeta de Aprendizaje</h2>
                 </div>
                 <div className='w-full p-3 bg-white dark:bg-gray-800 drop-shadow-lg dark:text-white flex flex-col sm:flex-row gap-2'>
                     {card && cardLayoud()}
                 </div>
-            </Container>
+            </div>
         </LayoutAdmin>
     )
 }

@@ -1,6 +1,5 @@
 import { NavLink } from "react-router-dom";
 import useAuth from "../../auth/useAuth";
-import tw, { styled } from "twin.macro";
 import Navbar from "../../components/Navbar/Navbar";
 
 import logoFenasec from "../../img/logo_fenasec.png";
@@ -9,22 +8,11 @@ import logoUNL from "../../img/logo_unl.png";
 import logoLSEC from "../../img/logo_lsec.png";
 import starIcon from "../../img/star.svg";
 
-const Content = styled.div`
-  ${tw`
-            w-full min-h-screen font-sans text-gray-900 dark:bg-gray-800
-        `}
-  ${({ active }) => (active ? tw`overflow-hidden h-screen` : tw``)}
-`;
-
-const ImagesCardContainer = tw.div`
-    w-13 h-13 rounded-full border-4 border-white object-cover overflow-hidden
-`;
-
 const LandingPage = () => {
   const auth = useAuth();
 
   return (
-    <Content active={false}>
+    <div className="w-full min-h-screen font-sans text-gray-900 dark:bg-gray-800">
       <Navbar activeMenu="Home" />
 
       <div className="flex flex-wrap-reverse gap-y-24 justify-between py-12 px-6 mx-auto max-w-screen-xl sm:px-8 md:px-12 lg:px-16 xl:px-24">
@@ -90,15 +78,15 @@ const LandingPage = () => {
 
           <div className="absolute right-0 lg:-right-6 top-0 lg:top-28 flex flex-col py-5 px-7 rounded-2xl shadow-xl bg-white/80 backdrop-blur-xl hover:-translate-y-2 hover:shadow-2xl transition-all duration-300">
             <div className="flex -space-x-3">
-              <ImagesCardContainer>
+              <div className='w-13 h-13 rounded-full border-4 border-white object-cover overflow-hidden'>
                 <img src={logoUNL} alt="logo unl" />
-              </ImagesCardContainer>
-              <ImagesCardContainer>
+              </div>
+              <div className='w-13 h-13 rounded-full border-4 border-white object-cover overflow-hidden'>
                 <img src={logoFenasec} alt="logo fenasec" />
-              </ImagesCardContainer>
-              <ImagesCardContainer>
+              </div>
+              <div className='w-13 h-13 rounded-full border-4 border-white object-cover overflow-hidden'>
                 <img src={logoAscLoja} alt="logo lsec" />
-              </ImagesCardContainer>
+              </div>
             </div>
             <div className="pt-3 font-bold">Clientes felices</div>
             <div className="flex items-center text-gray-600 leading-relaxed">
@@ -122,7 +110,7 @@ const LandingPage = () => {
           </div>
         </div>
       </div>
-    </Content>
+    </div>
   );
 };
 

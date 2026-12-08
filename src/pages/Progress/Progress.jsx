@@ -1,27 +1,9 @@
 import { useState, useEffect } from 'react';
 import { getLessons } from '../../api/apiCallsAdmin';
 import { getCompleteLearn } from '../../api/apiCallsUser';
-import tw, { styled } from 'twin.macro';
 import Navbar from '../../components/Navbar/Navbar';
 import { Doughnut } from 'react-chartjs-2';
 import { FaCheckCircle, FaTimesCircle } from "react-icons/fa";
-
-const Content = styled.div`
-    ${tw`
-            w-full min-h-screen font-sans text-gray-900 dark:bg-gray-800
-        `
-    }
-    ${({ active }) => active ? tw`overflow-hidden h-screen` : tw``}
-`;
-
-const TableTd = styled.td`
-    ${tw`
-            py-4 px-6
-        `
-    }
-    ${({ state }) => state === 'completed' ? tw`text-green-700` : tw`text-red-700`}
-`;
-
 
 const Progress = () => {
 
@@ -87,7 +69,7 @@ const Progress = () => {
     }
 
     return (
-        <Content active={false}>
+        <div className='w-full min-h-screen font-sans text-gray-900 dark:bg-gray-800'>
 
             <Navbar activeMenu="Progress" />
 
@@ -121,8 +103,8 @@ const Progress = () => {
                                             <td className='py-4 px-6'>{lesson.name}</td>
                                             {
                                                 completeLesson.find(element => element === lesson._id)
-                                                    ? <TableTd state='completed'><FaCheckCircle /></TableTd>
-                                                    : <TableTd ><FaTimesCircle /></TableTd>
+                                                    ? <td className='py-4 px-6 text-green-700'><FaCheckCircle /></td>
+                                                    : <td className='py-4 px-6 text-red-700'><FaTimesCircle /></td>
                                             }
                                         </tr>
                                     ))}
@@ -132,7 +114,7 @@ const Progress = () => {
                     </div>
                 </div>
             </div>
-        </Content>
+        </div>
     )
 }
 

@@ -6,27 +6,10 @@ import { yupResolver } from '@hookform/resolvers/yup';
 // import { NavLink } from 'react-router-dom';
 import { addMicrolearning, getLessons } from '../../api/apiCallsAdmin';
 import { apiErrorMessage } from '../../api/errors';
-import tw from 'twin.macro';
 import LayoutAdmin from '../LayoutAdmin/LayoutAdmin';
 import Spinner from '../../components/Spinner/Spinner';
 import Swal from 'sweetalert2';
 import withReactContent from 'sweetalert2-react-content';
-
-const Container = tw.div`
-    p-5 flex flex-col items-center gap-5
-`;
-
-const Title = tw.h2`
-    font-bold text-xl text-gray-400
-`;
-
-const Form = tw.form`
-    flex flex-col gap-6 justify-center items-center mb-4
-`;
-
-const FormGroup = tw.div`
-    w-full sm:w-2/5 flex flex-col
-`;
 
 const AddMicrolearning = () => {
 
@@ -100,13 +83,13 @@ const AddMicrolearning = () => {
 
     // form structure
     const signInForm = () => (
-        <Form onSubmit={handleSubmit(clickSubmit)}>
-            <FormGroup>
+        <form className='flex flex-col gap-6 justify-center items-center mb-4' onSubmit={handleSubmit(clickSubmit)}>
+            <div className='w-full sm:w-2/5 flex flex-col'>
                 <label>Título de la Cápsulas de Aprendizaje</label>
                 <input type="text" {...register('title')} className='dark:bg-gray-800' data-testid='inputTitle' />
                 {errors.title && errorValidator(errors.title.message)}
-            </FormGroup>
-            <FormGroup>
+            </div>
+            <div className='w-full sm:w-2/5 flex flex-col'>
                 <label>Lección</label>
                 <select type='text' {...register('lesson')} className='dark:bg-gray-800' >
                     <option value=''>Selecciona una Lección</option>
@@ -115,24 +98,24 @@ const AddMicrolearning = () => {
                     ))}
                 </select>
                 {errors.lesson && errorValidator(errors.lesson.message)}
-            </FormGroup>
-            <FormGroup>
+            </div>
+            <div className='w-full sm:w-2/5 flex flex-col'>
                 <label htmlFor="imageFile">Imágen representativa
                 </label>
                 <input type='file' accept={IMAGE_ACCEPT} {...register('image')} id='imageFile' className='dark:bg-gray-800' />
                 {errors.image && errorValidator(errors.image.message)}
-            </FormGroup>
-            <FormGroup>
+            </div>
+            <div className='w-full sm:w-2/5 flex flex-col'>
                 <label htmlFor="gifFile">Gif
                 </label>
                 <input type='file' accept={IMAGE_ACCEPT} {...register('gif')} id='gifFile' className='dark:bg-gray-800' />
                 {errors.gif && errorValidator(errors.gif.message)}
-            </FormGroup>
+            </div>
             {/* <NavLink to='/admin/dashboard'>
                 <button type='button' className="btn btn-danger ms-4 me-4">Regresar</button>
             </NavLink> */}
             <input type='submit' className="w-36 p-3 rounded-xl bg-bookmark-cyan-500 hover:bg-bookmark-cyan-400 text-white font-bold cursor-pointer" value='Crear' />
-        </Form>
+        </form>
     )
 
     // shows loading when submit is executing
@@ -143,15 +126,15 @@ const AddMicrolearning = () => {
 
     return (
         <LayoutAdmin>
-            <Container>
+            <div className='p-5 flex flex-col items-center gap-5'>
                 <div className='w-full p-3 bg-white dark:bg-gray-800 drop-shadow-lg'>
-                    <Title className='text-start'>Crear Cápsulas de Aprendizaje</Title>
+                    <h2 className='font-bold text-xl text-gray-400 text-start'>Crear Cápsulas de Aprendizaje</h2>
                 </div>
                 <div className='w-full p-3 bg-white dark:bg-gray-800 drop-shadow-lg dark:text-white'>
                     {showLoading()}
                     {signInForm()}
                 </div>
-            </Container>
+            </div>
         </LayoutAdmin>
     )
 }

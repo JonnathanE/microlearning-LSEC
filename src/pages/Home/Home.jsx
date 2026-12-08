@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react';
 import { NavLink } from 'react-router-dom';
 import { useQuery } from 'react-query';
-import tw, { styled } from 'twin.macro';
 import { getModulesHome, getCompleteLearn } from '../../api/apiCallsUser';
 import Navbar from '../../components/Navbar/Navbar';
 import Alert from '../../components/Alert/Alert';
@@ -10,14 +9,6 @@ import { FaGraduationCap } from "react-icons/fa";
 import starIcon from '../../img/star.svg';
 import Backdrops from '../../components/Backdrops/BackdropTW';
 import Section from '../../components/Section/Section';
-
-const Content = styled.div`
-    ${tw`
-            w-full min-h-screen font-sans text-gray-900 dark:bg-gray-800
-        `
-    }
-    ${({ active }) => active ? tw`overflow-hidden h-screen` : tw``}
-`;
 
 const Home = () => {
 
@@ -52,7 +43,7 @@ const Home = () => {
     )
 
     return (
-        <Content active={false}>
+        <div className='w-full min-h-screen font-sans text-gray-900 dark:bg-gray-800'>
 
             <Navbar activeMenu="Learn" />
 
@@ -82,7 +73,7 @@ const Home = () => {
                     </div>
                 </div>
             </div>
-        </Content>
+        </div>
     )
 }
 

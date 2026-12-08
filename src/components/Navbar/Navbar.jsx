@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { NavLink, Link } from 'react-router-dom';
-import tw, { styled } from 'twin.macro';
 import ToggleDarkMode from '../ToggleDarkMode/ToggleDarkMode';
 import UserDropdown from '../UserDropdown/UserDropsown';
 import useAuth from '../../auth/useAuth';
@@ -14,28 +13,8 @@ import avatar from '../../img/user-avatar.png';
  * ! el el menu de hamburguesa al presionar click en home, no se cierra el menu
 */
 
-const NavMenu = styled.div`
-    ${tw`
-            inset-0 transition-all z-20 md:static md:bg-transparent md:flex items-center justify-center space-y-8 md:space-y-0 md:space-x-8 flex-col md:flex-row lg:space-x-14
-        `
-    }
-    ${({ active }) => active ? tw`fixed flex` : tw`hidden`}
-`;
-
-const NavItemWrapper = styled.div`
-    ${tw`
-            flex items-center gap-2
-        `
-    }
-`;
-
-const NavItem = styled.li`
-    ${tw`
-            text-lg md:text-base lg:text-lg font-medium
-        `
-    }
-    ${({ active }) => active && tw`text-bookmark-cyan-500`}
-`;
+const navItemClass = (active) =>
+    `group text-lg md:text-base lg:text-lg font-medium ${active ? 'text-bookmark-cyan-500' : ''}`;
 
 const Navbar = ({ activeMenu = "Home" }) => {
 
@@ -48,7 +27,7 @@ const Navbar = ({ activeMenu = "Home" }) => {
             <NavLink exact to='/learn' className='text-3xl md:text-4xl font-bold tracking-wide dark:text-white'>
                 LS<span className='text-bookmark-cyan-500'>EC</span>
             </NavLink>
-            <NavMenu active={sidebarOpen} className='bg-withe/70 backdrop-blur-xl dark:bg-gray-800/90'>
+            <div className={`inset-0 transition-all z-20 md:static md:bg-transparent md:flex items-center justify-center space-y-8 md:space-y-0 md:space-x-8 flex-col md:flex-row lg:space-x-14 bg-white/70 backdrop-blur-xl dark:bg-gray-800/90 ${sidebarOpen ? 'fixed flex' : 'hidden'}`}>
                 <ul className='flex flex-col md:flex-row items-center space-y-6 md:space-y-0 md:space-x-6 lg:md:-x-8 dark:text-white'>
 
                     {auth?.isLogged() &&
@@ -70,34 +49,34 @@ const Navbar = ({ activeMenu = "Home" }) => {
                         </>
                     }
 
-                    <NavItem active={activeMenu === 'Home'} className='group'>
-                        <NavItemWrapper>
+                    <li className={navItemClass(activeMenu === 'Home')}>
+                        <div className='flex items-center gap-2'>
                             <FaHome />
                             <NavLink to='/'>Home</NavLink>
-                        </NavItemWrapper>
+                        </div>
                         <div className='h-0.5 bg-bookmark-cyan-500 scale-x-0 group-hover:scale-100 transition-transform origin-left rounded-full duration-300 ease-out'></div>
-                    </NavItem>
+                    </li>
                     {auth?.isLogged()
                         ? <>
-                            <NavItem active={activeMenu === 'Learn'} className='group'>
-                                <NavItemWrapper>
+                            <li className={navItemClass(activeMenu === 'Learn')}>
+                                <div className='flex items-center gap-2'>
                                     <FaGraduationCap />
                                     <NavLink to='/learn'>Aprender</NavLink>
-                                </NavItemWrapper>
+                                </div>
                                 <div className='h-0.5 bg-bookmark-cyan-500 scale-x-0 group-hover:scale-100 transition-transform origin-left rounded-full duration-300 ease-out'></div>
-                            </NavItem>
-                            <NavItem active={activeMenu === 'Progress'} className='group'>
-                                <NavItemWrapper>
+                            </li>
+                            <li className={navItemClass(activeMenu === 'Progress')}>
+                                <div className='flex items-center gap-2'>
                                     <FaTrophy />
                                     <NavLink to='/learn/progress'>Progreso</NavLink>
-                                </NavItemWrapper>
+                                </div>
                                 <div className='h-0.5 bg-bookmark-cyan-500 scale-x-0 group-hover:scale-100 transition-transform origin-left rounded-full duration-300 ease-out'></div>
-                            </NavItem>
+                            </li>
                             <li className='group text-lg md:hidden font-medium'>
-                                <NavItemWrapper>
+                                <div className='flex items-center gap-2'>
                                     <FaSignOutAlt />
                                     <Link to='' onClick={auth.logout}>Cerrar sesión</Link>
-                                </NavItemWrapper>
+                                </div>
                                 <div className='h-0.5 bg-bookmark-cyan-500 scale-x-0 group-hover:scale-100 transition-transform origin-left rounded-full duration-300 ease-out'></div>
                             </li>
                         </>
@@ -114,7 +93,7 @@ const Navbar = ({ activeMenu = "Home" }) => {
                         </>
                     }
                 </ul>
-            </NavMenu>
+            </div>
             <div className='hidden md:flex md:flex-row items-center md:space-y-0 md:space-x-1'>
                 {auth?.isLogged()
                     ? <UserDropdown />

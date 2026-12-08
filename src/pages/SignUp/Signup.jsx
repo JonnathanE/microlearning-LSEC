@@ -5,7 +5,6 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import { useHistory, useLocation, NavLink } from 'react-router-dom';
 import { signupUser } from '../../api/apiCallsUser';
 import { apiErrorMessage } from '../../api/errors';
-import tw from 'twin.macro';
 import useAuth from '../../auth/useAuth';
 import Loader from '../../components/Loader/Loader';
 import Modal from '../../components/Modal/Modal';
@@ -19,18 +18,6 @@ import backgroundLsec from '../../img/logo_lsec.png';
 import lockIcon from '../../img/lock.svg';
 import emailIcon from '../../img/email.svg';
 
-
-const FormGroup = tw.div`
-    pt-6
-`;
-
-const InputWrapper = tw.div`
-    flex overflow-hidden items-center mt-2 w-full rounded-lg border border-gray-400 transition-all focus-within:shadow-lg focus-within:border-bookmark-cyan-500
-`;
-
-const IconWrapper = tw.div`
-    flex justify-center items-center pl-6
-`;
 
 const Signup = () => {
     // state
@@ -87,36 +74,36 @@ const Signup = () => {
     // form structure
     const signInForm = () => (
         <form onSubmit={handleSubmit(clickSubmit)}>
-            <FormGroup>
+            <div className='pt-6'>
                 <label className="font-light text-gray-800 dark:text-white">Nombre</label>
-                <InputWrapper>
-                    <IconWrapper>
+                <div className='flex overflow-hidden items-center mt-2 w-full rounded-lg border border-gray-400 transition-all focus-within:shadow-lg focus-within:border-bookmark-cyan-500'>
+                    <div className='flex justify-center items-center pl-6'>
                         <AiOutlineUser className='w-6 h-6 pointer-events-none text-gray-500' />
-                    </IconWrapper>
+                    </div>
                     <input type="text" {...register('name')} className='px-4 py-4.5 w-full focus:outline-none font-light border-0 focus:ring-0 dark:bg-gray-800' data-testid='name' />
-                </InputWrapper>
+                </div>
                 {errors.name && errorValidator(errors.name.message)}
-            </FormGroup>
-            <FormGroup>
+            </div>
+            <div className='pt-6'>
                 <label className="font-light text-gray-800 dark:text-white">Correo electrónico</label>
-                <InputWrapper>
-                    <IconWrapper>
+                <div className='flex overflow-hidden items-center mt-2 w-full rounded-lg border border-gray-400 transition-all focus-within:shadow-lg focus-within:border-bookmark-cyan-500'>
+                    <div className='flex justify-center items-center pl-6'>
                         <img src={emailIcon} alt='correo icono' className='w-6 h-6 pointer-events-none' />
-                    </IconWrapper>
+                    </div>
                     <input type="email" {...register('email')} className='px-4 py-4.5 w-full focus:outline-none font-light border-0 focus:ring-0 dark:bg-gray-800' data-testid='email' />
-                </InputWrapper>
+                </div>
                 {errors.email && errorValidator(errors.email.message)}
-            </FormGroup>
-            <FormGroup>
+            </div>
+            <div className='pt-6'>
                 <label className="font-light text-gray-800 dark:text-white">Contraseña</label>
-                <InputWrapper>
-                    <IconWrapper>
+                <div className='flex overflow-hidden items-center mt-2 w-full rounded-lg border border-gray-400 transition-all focus-within:shadow-lg focus-within:border-bookmark-cyan-500'>
+                    <div className='flex justify-center items-center pl-6'>
                         <img src={lockIcon} alt='contraseña icono' className='w-6 h-6 pointer-events-none' />
-                    </IconWrapper>
+                    </div>
                     <input type="password" {...register('password')} className='px-4 py-4.5 w-full focus:outline-none font-light border-0 focus:ring-0 dark:bg-gray-800' data-testid='password' />
-                </InputWrapper>
+                </div>
                 {errors.password && errorValidator(errors.password.message)}
-            </FormGroup>
+            </div>
             <div className='pt-8'>
                 <input type='submit' className="py-4 px-8 w-full text-white bg-bookmark-cyan-500 rounded-lg shadow-lg hover:bg-bookmark-cyan-400 focus:ring-4 focus:ring-cyan-100 focus:outline-none" value='Regístrate' data-testid='btnSubmit' />
             </div>

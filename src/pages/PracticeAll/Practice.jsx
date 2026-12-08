@@ -2,7 +2,6 @@ import { useState, useMemo, Suspense, lazy } from 'react';
 import { NavLink, useParams, Redirect } from 'react-router-dom';
 import { useQuery } from 'react-query';
 import { getAllCards } from '../../api/apiCallsUser';
-import tw, { styled as stylesTW } from 'twin.macro';
 import LinearProgress, { linearProgressClasses } from '@mui/material/LinearProgress';
 import { styled } from '@mui/material/styles';
 import Backdrops from '../../components/Backdrops/BackdropTW';
@@ -13,22 +12,16 @@ import { shuffle } from '../../utils/shuffle';
 
 const ShowImage = lazy(() => import('../../components/ShowImage/ShowImage'));
 
-const ButtonCheck = stylesTW.button`
-    ${tw`
-    flex justify-center items-center gap-3 w-full sm:w-44 h-13 px-8 bg-green-700 font-medium text-white rounded-xl whitespace-nowrap hover:shadow-primary transition-shadow duration-300 cursor-pointer
-        `
-    }
-    ${({ active }) => active ? tw`` : tw`bg-gray-500 cursor-not-allowed`}
-`;
+const buttonCheckClass = (active) =>
+    `flex justify-center items-center gap-3 w-full sm:w-44 h-13 px-8 font-medium text-white rounded-xl whitespace-nowrap hover:shadow-primary transition-shadow duration-300 ${active ? 'bg-green-700 cursor-pointer' : 'bg-gray-500 cursor-not-allowed'}`;
 
-const ContentBottom = stylesTW.div`
-    ${tw`
-            bottom-0 fixed w-screen flex flex-col sm:flex-row py-3 px-6 mx-auto sm:px-8 md:px-12 lg:px-16 xl:px-24 border-t-2 dark:border-gray-700 bg-white dark:bg-gray-800
-        `
-    }
-    ${({ severity }) => severity === 'bad' ? tw`text-red-700 bg-red-100 dark:bg-red-200 dark:text-red-800` : tw``}
-    ${({ severity }) => severity === 'good' ? tw`text-green-700 bg-green-100 dark:bg-green-200 dark:text-green-800` : tw``}
-`;
+const ANSWER_STYLES = {
+    good: 'text-green-700 bg-green-100 dark:bg-green-200 dark:text-green-800',
+    bad: 'text-red-700 bg-red-100 dark:bg-red-200 dark:text-red-800',
+};
+
+const contentBottomClass = (answer) =>
+    `bottom-0 fixed w-screen flex flex-col sm:flex-row py-3 px-6 mx-auto sm:px-8 md:px-12 lg:px-16 xl:px-24 border-t-2 dark:border-gray-700 ${ANSWER_STYLES[answer] ?? 'bg-white dark:bg-gray-800'}`;
 
 const BorderLinearProgress = styled(LinearProgress)(({ theme }) => ({
     height: 10,
@@ -133,13 +126,13 @@ const Practice = () => {
                     <span>Buen trabajo, sigue así</span>
                 </div>
             </div>
-            <ContentBottom>
+            <div className={contentBottomClass()}>
                 <div className='w-full h-full flex flex-col sm:flex-row gap-2 items-center justify-end'>
                     <NavLink className="flex justify-center items-center gap-3 w-full sm:w-44 h-13 px-8 bg-green-700 font-medium text-white rounded-xl whitespace-nowrap hover:shadow-primary transition-shadow duration-300 cursor-pointer" to='/learn'>
                         CONTINUAR
                     </NavLink>
                 </div>
-            </ContentBottom>
+            </div>
         </>
     )
 
@@ -214,7 +207,7 @@ const Practice = () => {
                                 }
                             </div>
                         </div>
-                        <ContentBottom severity={endAnswer}>
+                        <div className={contentBottomClass(endAnswer)}>
                             {endAnswer === 'good' &&
                                 <div className='w-full flex gap-5 items-center'>
                                     <AiFillCheckCircle className='h-13 w-13 text-green-700' />
@@ -232,15 +225,15 @@ const Practice = () => {
                             }
                             <div className='w-full h-full flex flex-col sm:flex-row gap-2 items-center justify-end'>
                                 {changeSlider
-                                    ? <ButtonCheck active={isSelected} disabled={!isSelected} onClick={() => onChangeSlide()}>
+                                    ? <button className={buttonCheckClass(isSelected)} disabled={!isSelected} onClick={() => onChangeSlide()}>
                                         CONTINUAR
-                                    </ButtonCheck>
-                                    : <ButtonCheck active={isSelected} disabled={!isSelected} onClick={() => nextContent()}>
+                                    </button>
+                                    : <button className={buttonCheckClass(isSelected)} disabled={!isSelected} onClick={() => nextContent()}>
                                         COMPROBAR
-                                    </ButtonCheck>
+                                    </button>
                                 }
                             </div>
-                        </ContentBottom>
+                        </div>
                     </>}
             </div>
         </>

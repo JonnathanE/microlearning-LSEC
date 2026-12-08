@@ -222,6 +222,17 @@ Una librería por commit, con tests y Cypress en verde entre cada una. Las versi
 
 Orden sugerido: quitar `twin.macro` → Tailwind 4 → quitar MUI → React 19 → React Router → TanStack Query → zod → el resto.
 
+- [x] Quitar `twin.macro`, `babel-plugin-macros`, `@rolldown/plugin-babel` y `@babel/core`. Vite ya no pasa `src/` por Babel.
+- [ ] Tailwind 4.
+- [ ] Quitar MUI y `@emotion/*`.
+- [ ] React 19.
+- [ ] React Router.
+- [ ] TanStack Query 5.
+- [ ] zod 4 en lugar de yup.
+- [ ] El resto (`react-hook-form`, `chart.js`, `axios`, `sweetalert2`, `react-icons`, `lottie-react`, Testing Library).
+
+**`twin.macro`:** los 77 componentes `tw.tag` se reemplazaron por el elemento con su `className`, y los 14 `styled` con props por mapas de clases o funciones que devuelven la clase. Se comparó el estilo computado de todos los elementos en 22 rutas (escritorio y móvil, claro y oscuro) contra `develop`: es idéntico salvo dos cambios. `shadow-md` en `ShowMicrolearning` ahora usa los valores del Tailwind del proyecto y no los del Tailwind interno de twin, y el menú móvil ahora tiene el fondo `bg-white/70` que pretendía (la clase tenía una errata, `bg-withe/70`).
+
 ## Fase 6 — TypeScript
 
 En el frontend se puede migrar por partes, con `allowJs` activo durante la transición.

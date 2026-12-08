@@ -3,18 +3,13 @@ import { getUsers } from '../../api/apiCallsAdmin';
 import LayoutAdmin from '../LayoutAdmin/LayoutAdmin';
 import Alert from '../../components/Alert/Alert';
 import Backdrops from '../../components/Backdrops/Backdrops';
-import tw, { styled } from 'twin.macro';
 import avatar from '../../img/user-avatar.png';
 
-const SpanRol = styled.span`
-    ${tw`
-            font-bold
-        `
-    }
-    ${({ rol }) => rol === 'student' ? tw`text-blue-800` : tw``}
-    ${({ rol }) => rol === 'moderator' ? tw`text-yellow-500` : tw``}
-    ${({ rol }) => rol === 'admin' ? tw`text-green-800` : tw``}
-`;
+const ROLE_COLORS = {
+    student: 'text-blue-800',
+    moderator: 'text-yellow-500',
+    admin: 'text-green-800',
+};
 
 const Showusers = () => {
 
@@ -60,7 +55,7 @@ const Showusers = () => {
                                         </td>
                                         <td className='py-4 px-6 flex flex-row gap-2'>
                                             {user.roles?.map(rol => (
-                                                <SpanRol key={rol._id} rol={rol.name}>{rol.name}</SpanRol>
+                                                <span key={rol._id} className={`font-bold ${ROLE_COLORS[rol.name] ?? ''}`}>{rol.name}</span>
                                             ))}
                                         </td>
                                     </tr>
