@@ -1,9 +1,9 @@
 import '@testing-library/jest-dom'
-import { render, fireEvent } from '@testing-library/react';
+import { render, fireEvent, type RenderResult } from '@testing-library/react';
 import UpdateLesson from './UpdateLesson';
 import { MemoryRouter } from 'react-router';
 
-let component
+let component: RenderResult
 
 beforeEach(() => {
     component = render(<MemoryRouter><UpdateLesson /></MemoryRouter>)
@@ -21,7 +21,7 @@ describe('<UpdateLesson />', () => {
     });
 
     test('CP25 input lesson name change', () => {
-        const inputName = component.getByTestId('inputName')
+        const inputName = component.getByTestId('inputName') as HTMLInputElement
         expect(inputName.value).toBe("");
         fireEvent.change(inputName, { target: { value: 'Name' } });
         expect(inputName.value).toBe('Name');

@@ -1,9 +1,9 @@
 import '@testing-library/jest-dom'
-import { render } from '@testing-library/react';
+import { render, type RenderResult } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import LandingPage from './LandingPage';
 
-let component
+let component: RenderResult
 
 beforeEach(() => {
     component = render(

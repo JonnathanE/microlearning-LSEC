@@ -1,9 +1,9 @@
 import '@testing-library/jest-dom'
-import { render } from '@testing-library/react';
+import { render, type RenderResult } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import ViewMicrolearning from './ViewMicrolearning';
 
-let component
+let component: RenderResult
 
 beforeEach(() => {
     component = render(<MemoryRouter><ViewMicrolearning /></MemoryRouter>)

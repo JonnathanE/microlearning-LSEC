@@ -16,14 +16,14 @@ describe('<LoginAdmin />', () => {
     });
 
     test('CP16 input email change', () => {
-        const inputEmail = screen.getByLabelText('email')
+        const inputEmail = screen.getByLabelText('email') as HTMLInputElement
         expect(inputEmail.value).toBe("");
         fireEvent.change(inputEmail, { target: { value: 'jonathan@test.com' } });
         expect(inputEmail.value).toBe('jonathan@test.com');
     });
 
     test('CP17 input password change', () => {
-        const inputPassword = screen.getByLabelText('password')
+        const inputPassword = screen.getByLabelText('password') as HTMLInputElement
         expect(inputPassword.value).toBe("");
         fireEvent.change(inputPassword, { target: { value: 'mypassword' } });
         expect(inputPassword.value).toBe('mypassword');

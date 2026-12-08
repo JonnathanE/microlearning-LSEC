@@ -1,9 +1,9 @@
 import '@testing-library/jest-dom'
-import { render, fireEvent } from '@testing-library/react';
+import { render, fireEvent, type RenderResult } from '@testing-library/react';
 import UpdateMicrolearning from './UpdateMicrolearning';
 import { MemoryRouter } from 'react-router';
 
-let component
+let component: RenderResult
 
 beforeEach(() => {
     component = render(<MemoryRouter><UpdateMicrolearning /></MemoryRouter>)
@@ -22,7 +22,7 @@ describe('<UpdateMicrolearning />', () => {
     });
 
     test('CP40 input title change', () => {
-        const inputName = component.getByTestId('inputTitle')
+        const inputName = component.getByTestId('inputTitle') as HTMLInputElement
         expect(inputName.value).toBe("");
         fireEvent.change(inputName, { target: { value: 'Name' } });
         expect(inputName.value).toBe('Name');

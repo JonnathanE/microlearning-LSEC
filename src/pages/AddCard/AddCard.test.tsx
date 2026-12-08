@@ -1,52 +1,53 @@
 import '@testing-library/jest-dom'
-import { render, fireEvent } from '@testing-library/react';
+import { render, fireEvent, type RenderResult } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
-import UpdateCard from './UpdateCard';
+import AddCard from './AddCard';
 
-let component
+let component: RenderResult
 
 beforeEach(() => {
     component = render(
         <MemoryRouter>
-            <UpdateCard />
+            <AddCard />
         </MemoryRouter>
     )
 })
 
-describe('<UpdateCard />', () => {
+describe('<AddCard />', () => {
 
-    test('CP53 renders content', () => {
+    test('CP48 renders content', () => {
         component.getByText('Pregunta')
         component.getByText('Lección')
+        component.getByText('Selecciona una Lección')
         component.getByText('Restpuesta correcta')
         component.getByText('Respuesta incorrecta')
-        component.getByText('Gif de la lengua de señas')
+        component.getByText('Gif')
         component.getByText('Regresar')
-        component.getByText('Actualizar')
+        component.getByText('Crear')
     });
 
-    test('CP54 input question change', () => {
-        const inputName = component.getByTestId('inputQuestion')
+    test('CP49 input question change', () => {
+        const inputName = component.getByTestId('inputQuestion') as HTMLInputElement
         expect(inputName.value).toBe("");
         fireEvent.change(inputName, { target: { value: 'Name' } });
         expect(inputName.value).toBe('Name');
     });
 
-    test('CP55 input CorrectAnswer change', () => {
-        const inputName = component.getByTestId('inputCorrectAnswer')
+    test('CP50 input CorrectAnswer change', () => {
+        const inputName = component.getByTestId('inputCorrectAnswer') as HTMLInputElement
         expect(inputName.value).toBe("");
         fireEvent.change(inputName, { target: { value: 'Name' } });
         expect(inputName.value).toBe('Name');
     });
 
-    test('CP56 input WrongAnswer change', () => {
-        const inputName = component.getByTestId('inputWrongAnswer')
+    test('CP51 input WrongAnswer change', () => {
+        const inputName = component.getByTestId('inputWrongAnswer') as HTMLInputElement
         expect(inputName.value).toBe("");
         fireEvent.change(inputName, { target: { value: 'Name' } });
         expect(inputName.value).toBe('Name');
     });
 
-    test('CP57 clicking the button regresar', () => {
+    test('CP52 clicking the button regresar', () => {
         const btnCrear = component.getByText('Regresar')
         fireEvent.click(btnCrear)
     });
