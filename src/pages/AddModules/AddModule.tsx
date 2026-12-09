@@ -51,9 +51,12 @@ const AddModule = () => {
     const signInForm = () => (
         <form className='flex flex-col gap-13 justify-center items-center mb-4' onSubmit={handleSubmit(clickSubmit)}>
             <div className='w-full sm:w-2/5 flex flex-col'>
-                <label className=''>Número de módulo</label>
+                <label htmlFor='number' className=''>
+                    Número de módulo
+                </label>
                 <input
                     type='number'
+                    id='number'
                     {...register('number')}
                     className='w-full border-t-0 border-r-0 border-l-0 border-b-2 border-b-gray-400 dark:bg-gray-800'
                     min={0}
@@ -62,9 +65,12 @@ const AddModule = () => {
                 {errors.number && errorValidator(errors.number.message)}
             </div>
             <div className='w-full sm:w-2/5 flex flex-col'>
-                <label className=''>Nombre</label>
+                <label htmlFor='name' className=''>
+                    Nombre
+                </label>
                 <input
                     type='text'
+                    id='name'
                     {...register('name')}
                     className='w-full border-t-0 border-r-0 border-l-0 border-b-2 border-b-gray-400 dark:bg-gray-800'
                     aria-label='nombre del modulo'

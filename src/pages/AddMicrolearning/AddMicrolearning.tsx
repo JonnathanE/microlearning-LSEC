@@ -73,13 +73,19 @@ const AddMicrolearning = () => {
     const signInForm = () => (
         <form className='flex flex-col gap-6 justify-center items-center mb-4' onSubmit={handleSubmit(clickSubmit)}>
             <div className='w-full sm:w-2/5 flex flex-col'>
-                <label>Título de la Cápsulas de Aprendizaje</label>
-                <input type='text' {...register('title')} className='dark:bg-gray-800' data-testid='inputTitle' />
+                <label htmlFor='title'>Título de la Cápsulas de Aprendizaje</label>
+                <input
+                    type='text'
+                    id='title'
+                    {...register('title')}
+                    className='dark:bg-gray-800'
+                    data-testid='inputTitle'
+                />
                 {errors.title && errorValidator(errors.title.message)}
             </div>
             <div className='w-full sm:w-2/5 flex flex-col'>
-                <label>Lección</label>
-                <select {...register('lesson')} className='dark:bg-gray-800'>
+                <label htmlFor='lesson'>Lección</label>
+                <select id='lesson' {...register('lesson')} className='dark:bg-gray-800'>
                     <option value=''>Selecciona una Lección</option>
                     {lessons?.map((c, i) => (
                         <option key={i} value={c._id}>

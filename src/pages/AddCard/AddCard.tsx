@@ -75,13 +75,19 @@ const AddCard = () => {
     const signInForm = () => (
         <form className='flex flex-col gap-6 justify-center items-center mb-4' onSubmit={handleSubmit(clickSubmit)}>
             <div className='w-full sm:w-2/5 flex flex-col'>
-                <label>Pregunta</label>
-                <input type='text' {...register('question')} className='dark:bg-gray-800' data-testid='inputQuestion' />
+                <label htmlFor='question'>Pregunta</label>
+                <input
+                    type='text'
+                    id='question'
+                    {...register('question')}
+                    className='dark:bg-gray-800'
+                    data-testid='inputQuestion'
+                />
                 {errors.question && errorValidator(errors.question.message)}
             </div>
             <div className='w-full sm:w-2/5 flex flex-col'>
-                <label>Lección</label>
-                <select {...register('lesson')} className='dark:bg-gray-800'>
+                <label htmlFor='lesson'>Lección</label>
+                <select id='lesson' {...register('lesson')} className='dark:bg-gray-800'>
                     <option value=''>Selecciona una Lección</option>
                     {lessons?.map((c, i) => (
                         <option key={i} value={c._id}>
@@ -92,9 +98,10 @@ const AddCard = () => {
                 {errors.lesson && errorValidator(errors.lesson.message)}
             </div>
             <div className='w-full sm:w-2/5 flex flex-col'>
-                <label>Restpuesta correcta</label>
+                <label htmlFor='correctAnswer'>Restpuesta correcta</label>
                 <input
                     type='text'
+                    id='correctAnswer'
                     {...register('correctAnswer')}
                     className='dark:bg-gray-800'
                     data-testid='inputCorrectAnswer'
@@ -102,9 +109,10 @@ const AddCard = () => {
                 {errors.correctAnswer && errorValidator(errors.correctAnswer.message)}
             </div>
             <div className='w-full sm:w-2/5 flex flex-col'>
-                <label>Respuesta incorrecta</label>
+                <label htmlFor='wrongAnswer'>Respuesta incorrecta</label>
                 <input
                     type='text'
+                    id='wrongAnswer'
                     {...register('wrongAnswer')}
                     className='dark:bg-gray-800'
                     data-testid='inputWrongAnswer'

@@ -86,9 +86,10 @@ const UpdateMicrolearning = () => {
             onSubmit={handleSubmit(clickSubmit)}
         >
             <div className='w-full lg:w-5/6 flex flex-col'>
-                <label>Título del Microcontenio</label>
+                <label htmlFor='title'>Título del Microcontenio</label>
                 <input
                     type='text'
+                    id='title'
                     {...register('title')}
                     defaultValue={microlearning?.title}
                     className='dark:bg-gray-800'
@@ -97,8 +98,8 @@ const UpdateMicrolearning = () => {
                 {errors.title && errorValidator(errors.title.message)}
             </div>
             <div className='w-full lg:w-5/6 flex flex-col'>
-                <label>Lección</label>
-                <select {...register('lesson')} className='dark:bg-gray-800'>
+                <label htmlFor='lesson'>Lección</label>
+                <select id='lesson' {...register('lesson')} className='dark:bg-gray-800'>
                     <option value={singleLesson?._id ?? ''}>{singleLesson?.name ?? 'Seleccione un módulo'}</option>
                     {lessons?.map((c, i) => (
                         <option key={i} value={c._id}>

@@ -85,9 +85,10 @@ const UpdateLesson = () => {
             onSubmit={handleSubmit(clickSubmit)}
         >
             <div className='w-full lg:w-5/6 flex flex-col'>
-                <label>Nombre de la lección</label>
+                <label htmlFor='name'>Nombre de la lección</label>
                 <input
                     type='text'
+                    id='name'
                     {...register('name')}
                     defaultValue={lesson?.name}
                     className='dark:bg-gray-800'
@@ -96,8 +97,8 @@ const UpdateLesson = () => {
                 {errors.name && errorValidator(errors.name.message)}
             </div>
             <div className='w-full lg:w-5/6 flex flex-col'>
-                <label>Módulo</label>
-                <select {...register('module')} className='dark:bg-gray-800'>
+                <label htmlFor='module'>Módulo</label>
+                <select id='module' {...register('module')} className='dark:bg-gray-800'>
                     <option value={singleModule?._id ?? ''}>{singleModule?.name ?? 'Seleccione un módulo'}</option>
                     {modules?.map((c, i) => (
                         <option key={i} value={c._id}>

@@ -72,9 +72,10 @@ const UpdateModule = () => {
     const signInForm = () => (
         <form className='flex flex-col gap-6 justify-center items-center mb-4' onSubmit={handleSubmit(clickSubmit)}>
             <div className='w-full sm:w-2/5 flex flex-col'>
-                <label>Número de módulo</label>
+                <label htmlFor='number'>Número de módulo</label>
                 <input
                     type='number'
+                    id='number'
                     {...register('number')}
                     defaultValue={module?.number}
                     className='dark:bg-gray-800'
@@ -84,9 +85,10 @@ const UpdateModule = () => {
                 {errors.number && errorValidator(errors.number.message)}
             </div>
             <div className='w-full sm:w-2/5 flex flex-col'>
-                <label>Nombre</label>
+                <label htmlFor='name'>Nombre</label>
                 <input
                     type='text'
+                    id='name'
                     {...register('name')}
                     defaultValue={module?.name}
                     className='dark:bg-gray-800'

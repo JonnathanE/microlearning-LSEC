@@ -69,13 +69,16 @@ const LoginUser = () => {
     const signInForm = () => (
         <form onSubmit={handleSubmit(clickSubmit)}>
             <div className='pt-6'>
-                <label className='font-light text-gray-800 dark:text-white'>Correo electrónico</label>
+                <label htmlFor='email' className='font-light text-gray-800 dark:text-white'>
+                    Correo electrónico
+                </label>
                 <div className='flex overflow-hidden items-center mt-2 w-full rounded-lg border border-gray-400 transition-all focus-within:shadow-lg focus-within:border-bookmark-cyan-500'>
                     <div className='flex justify-center items-center pl-6'>
                         <img src={emailIcon} alt='correo icono' className='w-6 h-6 pointer-events-none' />
                     </div>
                     <input
                         type='email'
+                        id='email'
                         {...register('email')}
                         className='px-4 py-4.5 w-full focus:outline-hidden font-light border-0 focus:ring-0 dark:bg-gray-800'
                         aria-label='email'
@@ -84,13 +87,16 @@ const LoginUser = () => {
                 {errors.email && errorValidator(errors.email.message)}
             </div>
             <div className='pt-6'>
-                <label className='font-light text-gray-800 dark:text-white'>Contraseña</label>
+                <label htmlFor='password' className='font-light text-gray-800 dark:text-white'>
+                    Contraseña
+                </label>
                 <div className='flex overflow-hidden items-center mt-2 w-full rounded-lg border border-gray-400 transition-all focus-within:shadow-lg focus-within:border-bookmark-cyan-500'>
                     <div className='flex justify-center items-center pl-6'>
                         <img src={lockIcon} alt='contraseña icono' className='w-6 h-6 pointer-events-none' />
                     </div>
                     <input
                         type='password'
+                        id='password'
                         {...register('password')}
                         className='px-4 py-4.5 w-full focus:outline-hidden font-light border-0 focus:ring-0 dark:bg-gray-800'
                         aria-label='password'

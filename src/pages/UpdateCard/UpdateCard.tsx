@@ -87,9 +87,10 @@ const UpdateCard = () => {
             onSubmit={handleSubmit(clickSubmit)}
         >
             <div className='w-full lg:w-5/6 flex flex-col'>
-                <label>Pregunta</label>
+                <label htmlFor='question'>Pregunta</label>
                 <input
                     type='text'
+                    id='question'
                     {...register('question')}
                     defaultValue={card?.question}
                     className='dark:bg-gray-800'
@@ -98,8 +99,8 @@ const UpdateCard = () => {
                 {errors.question && errorValidator(errors.question.message)}
             </div>
             <div className='w-full lg:w-5/6 flex flex-col'>
-                <label>Lección</label>
-                <select {...register('lesson')} className='dark:bg-gray-800'>
+                <label htmlFor='lesson'>Lección</label>
+                <select id='lesson' {...register('lesson')} className='dark:bg-gray-800'>
                     <option value={singleLesson?._id ?? ''}>{singleLesson?.name ?? 'Seleccione un módulo'}</option>
                     {lessons?.map((c, i) => (
                         <option key={i} value={c._id}>
@@ -110,9 +111,10 @@ const UpdateCard = () => {
                 {errors.lesson && errorValidator(errors.lesson.message)}
             </div>
             <div className='w-full lg:w-5/6 flex flex-col'>
-                <label>Restpuesta correcta</label>
+                <label htmlFor='correctAnswer'>Restpuesta correcta</label>
                 <input
                     type='text'
+                    id='correctAnswer'
                     {...register('correctAnswer')}
                     defaultValue={card?.correctAnswer}
                     className='dark:bg-gray-800'
@@ -121,9 +123,10 @@ const UpdateCard = () => {
                 {errors.correctAnswer && errorValidator(errors.correctAnswer.message)}
             </div>
             <div className='w-full lg:w-5/6 flex flex-col'>
-                <label>Respuesta incorrecta</label>
+                <label htmlFor='wrongAnswer'>Respuesta incorrecta</label>
                 <input
                     type='text'
+                    id='wrongAnswer'
                     {...register('wrongAnswer')}
                     defaultValue={card?.wrongAnswer}
                     className='dark:bg-gray-800'

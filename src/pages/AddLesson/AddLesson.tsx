@@ -83,13 +83,19 @@ const AddLesson = () => {
                 {errors.icon && errorValidator(errors.icon.message)}
             </div>
             <div className='w-full sm:w-2/5 flex flex-col'>
-                <label>Nombre de la lección</label>
-                <input type='text' {...register('name')} className='dark:bg-gray-800' data-testid='inputName' />
+                <label htmlFor='name'>Nombre de la lección</label>
+                <input
+                    type='text'
+                    id='name'
+                    {...register('name')}
+                    className='dark:bg-gray-800'
+                    data-testid='inputName'
+                />
                 {errors.name && errorValidator(errors.name.message)}
             </div>
             <div className='w-full sm:w-2/5 flex flex-col'>
-                <label>Módulo</label>
-                <select {...register('module')} className='dark:bg-gray-800'>
+                <label htmlFor='module'>Módulo</label>
+                <select id='module' {...register('module')} className='dark:bg-gray-800'>
                     <option value=''>Selecciona Módulo</option>
                     {modules?.map((c, i) => (
                         <option key={i} value={c._id}>
