@@ -132,35 +132,32 @@ const LearningCapsule = () => {
                     className='h-screen sm:h-[350px] flex absolute left-0 transition duration-1000 ease-out'
                     style={{ transform: `translateX(-${currentSlide * 100}vw)` }}
                 >
-                    {items.length > 0 && (
-                        <>
-                            {items.map((d, i) => (
-                                <div key={i} className='w-screen flex items-center justify-center'>
-                                    <div id='item' className='w-screen h-full flex flex-col items-center'>
-                                        <h2 className='text-center font-bold text-3xl'>{d.title}</h2>
-                                        <div className='w-full flex flex-col sm:flex-row items-center justify-center sm:justify-around gap-2  sm:gap-8 py-3 px-6 mx-auto max-w-(--breakpoint-xl) sm:px-8 md:px-12 lg:px-16 xl:px-24'>
-                                            <Suspense fallback={<div>Loading...</div>}>
-                                                <ShowImage
-                                                    styles='w-32 h-32 sm:w-72 sm:h-72 rounded-lg'
-                                                    name={d.title}
-                                                    url={d.image_url?.url}
-                                                    alternative='Cargando Imagen ...'
-                                                />
-                                            </Suspense>
-                                            <Suspense fallback={<div>Loading...</div>}>
-                                                <ShowImage
-                                                    styles='w-72 h-72 sm:w-96 sm:h-96'
-                                                    name={d.title}
-                                                    url={d.gif_url?.url}
-                                                    alternative='Cargando Gif ...'
-                                                />
-                                            </Suspense>
-                                        </div>
+                    {items.length > 0 &&
+                        items.map((d, i) => (
+                            <div key={i} className='w-screen flex items-center justify-center'>
+                                <div id='item' className='w-screen h-full flex flex-col items-center'>
+                                    <h2 className='text-center font-bold text-3xl'>{d.title}</h2>
+                                    <div className='w-full flex flex-col sm:flex-row items-center justify-center sm:justify-around gap-2  sm:gap-8 py-3 px-6 mx-auto max-w-(--breakpoint-xl) sm:px-8 md:px-12 lg:px-16 xl:px-24'>
+                                        <Suspense fallback={<div>Loading...</div>}>
+                                            <ShowImage
+                                                styles='w-32 h-32 sm:w-72 sm:h-72 rounded-lg'
+                                                name={d.title}
+                                                url={d.image_url?.url}
+                                                alternative='Cargando Imagen ...'
+                                            />
+                                        </Suspense>
+                                        <Suspense fallback={<div>Loading...</div>}>
+                                            <ShowImage
+                                                styles='w-72 h-72 sm:w-96 sm:h-96'
+                                                name={d.title}
+                                                url={d.gif_url?.url}
+                                                alternative='Cargando Gif ...'
+                                            />
+                                        </Suspense>
                                     </div>
                                 </div>
-                            ))}
-                        </>
-                    )}
+                            </div>
+                        ))}
                 </div>
             </div>
 

@@ -39,44 +39,43 @@ const Section = ({ moduleId, completeLesson }: SectionProps) => {
 
     return (
         <div className='flex flex-row flex-wrap justify-around'>
-            {lessons &&
-                lessons.map((lesson) => (
-                    <div key={lesson._id} className='w-32 mb-10 flex flex-col items-center gap-1'>
+            {lessons?.map((lesson) => (
+                <div key={lesson._id} className='w-32 mb-10 flex flex-col items-center gap-1'>
+                    <div
+                        className='w-28 h-32 flex flex-col items-center justify-center'
+                        onClick={() => clicKLesson(lesson._id)}
+                    >
                         <div
-                            className='w-28 h-32 flex flex-col items-center justify-center'
-                            onClick={() => clicKLesson(lesson._id)}
+                            className={`w-[72px] h-[72px] flex items-center justify-center rounded-full overflow-hidden object-cover ${completeLesson.includes(lesson._id) ? 'bg-green-600' : 'bg-gray-400'}`}
                         >
-                            <div
-                                className={`w-[72px] h-[72px] flex items-center justify-center rounded-full overflow-hidden object-cover ${completeLesson.includes(lesson._id) ? 'bg-green-600' : 'bg-gray-400'}`}
-                            >
-                                <img
-                                    src={lesson.icon_url?.url}
-                                    alt={lesson.name}
-                                    className='w-[55px] h-[55px] object-cover'
-                                />
-                            </div>
-                            <p className='wrap-break-word font-bold text-center dark:text-white'>{lesson.name}</p>
+                            <img
+                                src={lesson.icon_url?.url}
+                                alt={lesson.name}
+                                className='w-[55px] h-[55px] object-cover'
+                            />
                         </div>
-                        <button
-                            className='px-2 py-1 rounded-2xl text-white font-bold bg-bookmark-cyan-500 hover:bg-bookmark-cyan-400'
-                            onClick={() => clicKLesson(lesson._id)}
-                            data-testid='btn-user-learn'
-                        >
-                            Aprender
-                        </button>
-                        <button
-                            className={
-                                completeLesson.includes(lesson._id)
-                                    ? `px-2 py-1 rounded-2xl text-white font-bold bg-green-600 hover:bg-green-500`
-                                    : `px-2 py-1 rounded-2xl text-white font-bold bg-bookmark-cyan-500 hover:bg-bookmark-cyan-400`
-                            }
-                            onClick={() => clicKPractice(lesson._id)}
-                            data-testid='btn-user-practice'
-                        >
-                            Practicar
-                        </button>
+                        <p className='wrap-break-word font-bold text-center dark:text-white'>{lesson.name}</p>
                     </div>
-                ))}
+                    <button
+                        className='px-2 py-1 rounded-2xl text-white font-bold bg-bookmark-cyan-500 hover:bg-bookmark-cyan-400'
+                        onClick={() => clicKLesson(lesson._id)}
+                        data-testid='btn-user-learn'
+                    >
+                        Aprender
+                    </button>
+                    <button
+                        className={
+                            completeLesson.includes(lesson._id)
+                                ? `px-2 py-1 rounded-2xl text-white font-bold bg-green-600 hover:bg-green-500`
+                                : `px-2 py-1 rounded-2xl text-white font-bold bg-bookmark-cyan-500 hover:bg-bookmark-cyan-400`
+                        }
+                        onClick={() => clicKPractice(lesson._id)}
+                        data-testid='btn-user-practice'
+                    >
+                        Practicar
+                    </button>
+                </div>
+            ))}
         </div>
     );
 };

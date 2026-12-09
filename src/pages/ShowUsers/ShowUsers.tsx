@@ -35,32 +35,28 @@ const Showusers = () => {
                             </tr>
                         </thead>
                         <tbody>
-                            {data &&
-                                data.map((user, i) => (
-                                    <tr key={i} className='bg-white border-b dark:bg-gray-800 dark:border-gray-700'>
-                                        <th className='py-4 px-6 font-medium text-gray-900 whitespace-nowrap dark:text-white'>
-                                            {user._id}
-                                        </th>
-                                        <td className='flex items-center py-4 px-6 text-gray-900 whitespace-nowrap dark:text-white'>
-                                            <img className='w-10 h-10 rounded-full' src={avatar} alt='Avatar' />
-                                            <div className='pl-3'>
-                                                <div className='text-base font-semibold'>{user.name}</div>
-                                                <div className='font-normal text-gray-500'>{user.email}</div>
-                                            </div>
-                                        </td>
-                                        <td className='py-4 px-6'>{user.email}</td>
-                                        <td className='py-4 px-6 flex flex-row gap-2'>
-                                            {user.roles?.map((rol) => (
-                                                <span
-                                                    key={rol._id}
-                                                    className={`font-bold ${ROLE_COLORS[rol.name] ?? ''}`}
-                                                >
-                                                    {rol.name}
-                                                </span>
-                                            ))}
-                                        </td>
-                                    </tr>
-                                ))}
+                            {data?.map((user, i) => (
+                                <tr key={i} className='bg-white border-b dark:bg-gray-800 dark:border-gray-700'>
+                                    <th className='py-4 px-6 font-medium text-gray-900 whitespace-nowrap dark:text-white'>
+                                        {user._id}
+                                    </th>
+                                    <td className='flex items-center py-4 px-6 text-gray-900 whitespace-nowrap dark:text-white'>
+                                        <img className='w-10 h-10 rounded-full' src={avatar} alt='Avatar' />
+                                        <div className='pl-3'>
+                                            <div className='text-base font-semibold'>{user.name}</div>
+                                            <div className='font-normal text-gray-500'>{user.email}</div>
+                                        </div>
+                                    </td>
+                                    <td className='py-4 px-6'>{user.email}</td>
+                                    <td className='py-4 px-6 flex flex-row gap-2'>
+                                        {user.roles?.map((rol) => (
+                                            <span key={rol._id} className={`font-bold ${ROLE_COLORS[rol.name] ?? ''}`}>
+                                                {rol.name}
+                                            </span>
+                                        ))}
+                                    </td>
+                                </tr>
+                            ))}
                         </tbody>
                     </table>
                 </div>

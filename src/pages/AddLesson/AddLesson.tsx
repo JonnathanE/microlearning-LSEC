@@ -91,12 +91,11 @@ const AddLesson = () => {
                 <label>Módulo</label>
                 <select {...register('module')} className='dark:bg-gray-800'>
                     <option value=''>Selecciona Módulo</option>
-                    {modules &&
-                        modules.map((c, i) => (
-                            <option key={i} value={c._id}>
-                                {c.name}
-                            </option>
-                        ))}
+                    {modules?.map((c, i) => (
+                        <option key={i} value={c._id}>
+                            {c.name}
+                        </option>
+                    ))}
                 </select>
                 {errors.module && errorValidator(errors.module.message)}
             </div>

@@ -51,18 +51,17 @@ const Home = () => {
 
             <div className='flex flex-wrap-reverse gap-y-24 justify-between py-12 px-6 mx-auto max-w-(--breakpoint-xl) sm:px-8 md:px-12 lg:px-16 xl:px-24'>
                 <div className='relative z-10 w-full md:w-3/4'>
-                    {data &&
-                        data.map((module) => (
-                            <div key={module._id} className='flex flex-col sm:mr-7 items-center mb-10'>
-                                <div className='relative w-[90px] h-[90px]  rounded-full flex justify-center items-center'>
-                                    <img src={starIcon} alt='' className='absolute' />
-                                    <p className='text-xl font-bold z-10'>{module.number}</p>
-                                </div>
-                                <div className='w-full lg:max-w-full mt-2 px-3 py-6 overflow-hidden  dark:bg-gray-700 border rounded-lg shadow-lg border-gray-300'>
-                                    <Section moduleId={module._id} completeLesson={completeLearn} />
-                                </div>
+                    {data?.map((module) => (
+                        <div key={module._id} className='flex flex-col sm:mr-7 items-center mb-10'>
+                            <div className='relative w-[90px] h-[90px]  rounded-full flex justify-center items-center'>
+                                <img src={starIcon} alt='' className='absolute' />
+                                <p className='text-xl font-bold z-10'>{module.number}</p>
                             </div>
-                        ))}
+                            <div className='w-full lg:max-w-full mt-2 px-3 py-6 overflow-hidden  dark:bg-gray-700 border rounded-lg shadow-lg border-gray-300'>
+                                <Section moduleId={module._id} completeLesson={completeLearn} />
+                            </div>
+                        </div>
+                    ))}
                 </div>
                 <div className='hidden relative w-full md:w-1/4 md:flex flex-col justify-between'>
                     <div className='w-full px-3 py-3 border border-gray-200 rounded-lg drop-shadow-lg'>

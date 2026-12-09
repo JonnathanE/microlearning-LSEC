@@ -115,22 +115,20 @@ const LoginAdmin = () => {
         );
 
     return (
-        <>
-            <div className='w-full min-h-screen font-sans text-gray-900 dark:bg-gray-800'>
-                <div className='flex flex-col items-center py-5 px-6 mx-auto max-w-(--breakpoint-xl) sm:px-8 md:px-12 lg:px-16 xl:px-24'>
-                    <h1 className='my-5 font-bold text-xl text-center dark:text-white'>
-                        Inicio de sesión para administrador
-                    </h1>
-                    {error && (
-                        <div className='pt-1'>
-                            <Alert severity='error'>{error}</Alert>
-                        </div>
-                    )}
-                    {showLoading()}
-                    <div className='w-80 border border-gray-400 rounded-lg px-3 py-8'>{signInForm()}</div>
-                </div>
+        <div className='w-full min-h-screen font-sans text-gray-900 dark:bg-gray-800'>
+            <div className='flex flex-col items-center py-5 px-6 mx-auto max-w-(--breakpoint-xl) sm:px-8 md:px-12 lg:px-16 xl:px-24'>
+                <h1 className='my-5 font-bold text-xl text-center dark:text-white'>
+                    Inicio de sesión para administrador
+                </h1>
+                {error && (
+                    <div className='pt-1'>
+                        <Alert severity='error'>{error}</Alert>
+                    </div>
+                )}
+                {showLoading()}
+                <div className='w-80 border border-gray-400 rounded-lg px-3 py-8'>{signInForm()}</div>
             </div>
-        </>
+        </div>
     );
 };
 

@@ -167,108 +167,101 @@ const Practice = () => {
     );
 
     return (
-        <>
-            <div className='w-screen h-screen flex flex-col overflow-x-hidden font-sans text-gray-900 dark:bg-gray-800 dark:text-white'>
-                {isFetching && <Backdrops />}
-                {items.length === 0 && showMessageNoContent()}
-                {error && showError()}
-                {redirectUser()}
+        <div className='w-screen h-screen flex flex-col overflow-x-hidden font-sans text-gray-900 dark:bg-gray-800 dark:text-white'>
+            {isFetching && <Backdrops />}
+            {items.length === 0 && showMessageNoContent()}
+            {error && showError()}
+            {redirectUser()}
 
-                {isFinish ? (
-                    showFinish()
-                ) : (
-                    <>
-                        <div className='w-screen py-3 px-6 mx-auto max-w-(--breakpoint-xl) sm:px-8 md:px-12 lg:px-16 xl:px-24 '>
-                            {progress()}
-                        </div>
-                        <div className='relative h-screen'>
-                            <div
-                                id='slider'
-                                className='h-screen sm:h-[350px] flex absolute left-0 transition duration-1000 ease-out'
-                                style={{ transform: `translateX(-${currentSlide * 100}vw)` }}
-                            >
-                                {items.length > 0 && (
-                                    <>
-                                        {items.map((d, i) => (
-                                            <div key={i} className='w-screen flex items-center justify-center'>
-                                                <div id='item' className='w-screen h-full flex flex-col items-center'>
-                                                    <h2 className='text-center font-bold text-3xl'>{d.question}</h2>
-                                                    <div className='w-full flex flex-col items-center justify-center sm:justify-around gap-2  sm:gap-8 py-3 px-6 mx-auto max-w-(--breakpoint-xl) sm:px-8 md:px-12 lg:px-16 xl:px-24'>
-                                                        <Suspense fallback={<div>Loading...</div>}>
-                                                            <ShowImage
-                                                                styles='w-60 h-60 sm:w-72 sm:h-72'
-                                                                name={d.question}
-                                                                url={d.gif_url?.url}
-                                                                alternative='Cargando Gif ...'
+            {isFinish ? (
+                showFinish()
+            ) : (
+                <>
+                    <div className='w-screen py-3 px-6 mx-auto max-w-(--breakpoint-xl) sm:px-8 md:px-12 lg:px-16 xl:px-24 '>
+                        {progress()}
+                    </div>
+                    <div className='relative h-screen'>
+                        <div
+                            id='slider'
+                            className='h-screen sm:h-[350px] flex absolute left-0 transition duration-1000 ease-out'
+                            style={{ transform: `translateX(-${currentSlide * 100}vw)` }}
+                        >
+                            {items.length > 0 &&
+                                items.map((d, i) => (
+                                    <div key={i} className='w-screen flex items-center justify-center'>
+                                        <div id='item' className='w-screen h-full flex flex-col items-center'>
+                                            <h2 className='text-center font-bold text-3xl'>{d.question}</h2>
+                                            <div className='w-full flex flex-col items-center justify-center sm:justify-around gap-2  sm:gap-8 py-3 px-6 mx-auto max-w-(--breakpoint-xl) sm:px-8 md:px-12 lg:px-16 xl:px-24'>
+                                                <Suspense fallback={<div>Loading...</div>}>
+                                                    <ShowImage
+                                                        styles='w-60 h-60 sm:w-72 sm:h-72'
+                                                        name={d.question}
+                                                        url={d.gif_url?.url}
+                                                        alternative='Cargando Gif ...'
+                                                    />
+                                                </Suspense>
+                                                <div className='w w-full flex flex-col sm:flex-row items-center justify-around gap-1 flex-wrap'>
+                                                    {answers[i]?.map((answer) => (
+                                                        <label
+                                                            key={answer}
+                                                            className='flex justify-center items-center gap-2 w-full sm:w-72 h-13 px-8 cursor-pointer bg-bookmark-cyan-500 font-medium text-white rounded-xl whitespace-nowrap hover:shadow-primary transition-shadow duration-300'
+                                                        >
+                                                            <input
+                                                                type='radio'
+                                                                name='answer'
+                                                                value={answer}
+                                                                onChange={onChangeValue}
+                                                                className='w-5 h-5 text-orange-500 bg-white rounded-sm border border-gray-400 focus:outline-hidden focus:ring-orange-500'
                                                             />
-                                                        </Suspense>
-                                                        <div className='w w-full flex flex-col sm:flex-row items-center justify-around gap-1 flex-wrap'>
-                                                            {answers[i]?.map((answer) => (
-                                                                <label
-                                                                    key={answer}
-                                                                    className='flex justify-center items-center gap-2 w-full sm:w-72 h-13 px-8 cursor-pointer bg-bookmark-cyan-500 font-medium text-white rounded-xl whitespace-nowrap hover:shadow-primary transition-shadow duration-300'
-                                                                >
-                                                                    <input
-                                                                        type='radio'
-                                                                        name='answer'
-                                                                        value={answer}
-                                                                        onChange={onChangeValue}
-                                                                        className='w-5 h-5 text-orange-500 bg-white rounded-sm border border-gray-400 focus:outline-hidden focus:ring-orange-500'
-                                                                    />
-                                                                    {answer}
-                                                                </label>
-                                                            ))}
-                                                        </div>
-                                                    </div>
+                                                            {answer}
+                                                        </label>
+                                                    ))}
                                                 </div>
                                             </div>
-                                        ))}
-                                    </>
-                                )}
-                            </div>
-                        </div>
-                        <div className={contentBottomClass(endAnswer)}>
-                            {endAnswer === 'good' && (
-                                <div className='w-full flex gap-5 items-center'>
-                                    <AiFillCheckCircle className='h-13 w-13 text-green-700' />
-                                    <span className='font-bold text-lg text-green-700'>¡Excelente!</span>
-                                </div>
-                            )}
-                            {endAnswer === 'bad' && (
-                                <div className='w-full flex gap-5 items-center'>
-                                    <AiFillCloseCircle className='h-13 w-13 text-red-700' />
-                                    <div className='flex flex-col'>
-                                        <span className='font-bold text-lg text-red-700'>
-                                            ¡Ups! Respuesta Correcta:
-                                        </span>
-                                        <span className=' text-red-700'>{items[currentSlide]?.correctAnswer}</span>
+                                        </div>
                                     </div>
-                                </div>
-                            )}
-                            <div className='w-full h-full flex flex-col sm:flex-row gap-2 items-center justify-end'>
-                                {changeSlider ? (
-                                    <button
-                                        className={buttonCheckClass(isSelected)}
-                                        disabled={!isSelected}
-                                        onClick={() => onChangeSlide()}
-                                    >
-                                        CONTINUAR
-                                    </button>
-                                ) : (
-                                    <button
-                                        className={buttonCheckClass(isSelected)}
-                                        disabled={!isSelected}
-                                        onClick={() => nextContent()}
-                                    >
-                                        COMPROBAR
-                                    </button>
-                                )}
-                            </div>
+                                ))}
                         </div>
-                    </>
-                )}
-            </div>
-        </>
+                    </div>
+                    <div className={contentBottomClass(endAnswer)}>
+                        {endAnswer === 'good' && (
+                            <div className='w-full flex gap-5 items-center'>
+                                <AiFillCheckCircle className='h-13 w-13 text-green-700' />
+                                <span className='font-bold text-lg text-green-700'>¡Excelente!</span>
+                            </div>
+                        )}
+                        {endAnswer === 'bad' && (
+                            <div className='w-full flex gap-5 items-center'>
+                                <AiFillCloseCircle className='h-13 w-13 text-red-700' />
+                                <div className='flex flex-col'>
+                                    <span className='font-bold text-lg text-red-700'>¡Ups! Respuesta Correcta:</span>
+                                    <span className=' text-red-700'>{items[currentSlide]?.correctAnswer}</span>
+                                </div>
+                            </div>
+                        )}
+                        <div className='w-full h-full flex flex-col sm:flex-row gap-2 items-center justify-end'>
+                            {changeSlider ? (
+                                <button
+                                    className={buttonCheckClass(isSelected)}
+                                    disabled={!isSelected}
+                                    onClick={() => onChangeSlide()}
+                                >
+                                    CONTINUAR
+                                </button>
+                            ) : (
+                                <button
+                                    className={buttonCheckClass(isSelected)}
+                                    disabled={!isSelected}
+                                    onClick={() => nextContent()}
+                                >
+                                    COMPROBAR
+                                </button>
+                            )}
+                        </div>
+                    </div>
+                </>
+            )}
+        </div>
     );
 };
 
