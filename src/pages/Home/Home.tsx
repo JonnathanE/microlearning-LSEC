@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { FaGraduationCap } from 'react-icons/fa';
 import { NavLink } from 'react-router';
 import { getCompleteLearn, getModulesHome } from '../../api/apiCallsUser';
@@ -14,18 +14,18 @@ const Home = () => {
 
     const { data, error, isFetching } = useQuery({ queryKey: ['home', 'modules'], queryFn: getModulesHome });
 
-    const loadCompleteLearn = async () => {
+    const loadCompleteLearn = useCallback(async () => {
         try {
             const res = await getCompleteLearn();
             setCompleteLearn(res.lesson);
         } catch {
             // an expired session (401) is handled by the API client
         }
-    };
+    }, []);
 
     useEffect(() => {
         loadCompleteLearn();
-    }, []);
+    }, [loadCompleteLearn]);
 
     // show backend error alert
     const showError = () => (

@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useParams } from 'react-router';
 import { z } from 'zod';
@@ -53,16 +53,17 @@ const UpdateCard = () => {
         }
     };
 
-    const allLesons = async () => {
+    const allLesons = useCallback(async () => {
         try {
             const res = await getLessons();
             setLessons(res);
         } catch (error) {
             alertApiError(error, 'Hubo un error al cargar las lecciones. Intente de nuevo.');
         }
-    };
+    }, []);
 
-    const loadSingleCard = async (cardId: string) => {
+    const loadSingleCard = useCallback(async () => {
+        if (!cardId) return;
         try {
             const res = await getCardById(cardId);
             setCard(res);
@@ -70,12 +71,12 @@ const UpdateCard = () => {
         } catch (error) {
             alertApiError(error, 'Hubo un error al cargar los datos. Intente de nuevo.');
         }
-    };
+    }, [cardId]);
 
     useEffect(() => {
         allLesons();
-        loadSingleCard(cardId!);
-    }, []);
+        loadSingleCard();
+    }, [allLesons, loadSingleCard]);
 
     // shows the validation error of the inputs
     const errorValidator = (messageError: string | undefined) => <p style={{ color: '#ff0000' }}>{messageError}</p>;

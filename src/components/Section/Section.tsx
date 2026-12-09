@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 import { getLessonsHome } from '../../api/apiCallsUser';
 import type { Lesson } from '../../types/api';
@@ -16,14 +16,14 @@ const Section = ({ moduleId, completeLesson }: SectionProps) => {
     const location = useLocation();
     const previusObjectUrl = (location.state as { from?: string } | null)?.from;
 
-    const loadLessons = async () => {
+    const loadLessons = useCallback(async () => {
         try {
             const res = await getLessonsHome(moduleId);
             setLessons(res);
         } catch (error) {
             console.log(error);
         }
-    };
+    }, [moduleId]);
 
     const clicKLesson = (lessonId: string) => {
         navigate(previusObjectUrl || `/learn/${lessonId}`);
@@ -35,7 +35,7 @@ const Section = ({ moduleId, completeLesson }: SectionProps) => {
 
     useEffect(() => {
         loadLessons();
-    }, []);
+    }, [loadLessons]);
 
     return (
         <div className='flex flex-row flex-wrap justify-around'>

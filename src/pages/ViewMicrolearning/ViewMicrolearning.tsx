@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { NavLink, useParams } from 'react-router';
 import { getMicrolearningById } from '../../api/apiCallsAdmin';
 import ShowImage from '../../components/ShowImage/ShowImage';
@@ -13,7 +13,8 @@ const ViewMicrolearning = () => {
     // get param moduleId for url
     const { microId } = useParams();
 
-    const loadSingleMicrolearning = async (microId: string) => {
+    const loadSingleMicrolearning = useCallback(async () => {
+        if (!microId) return;
         try {
             const res = await getMicrolearningById(microId);
             setMicrolearning(res);
@@ -21,11 +22,11 @@ const ViewMicrolearning = () => {
         } catch (error) {
             alertApiError(error, 'Hubo un error al cargar los datos. Intente de nuevo.');
         }
-    };
+    }, [microId]);
 
     useEffect(() => {
-        loadSingleMicrolearning(microId!);
-    }, []);
+        loadSingleMicrolearning();
+    }, [loadSingleMicrolearning]);
 
     const card = (microlearning: Microlearning<Lesson>) => (
         <div className='w-full flex flex-col lg:flex-row justify-around'>

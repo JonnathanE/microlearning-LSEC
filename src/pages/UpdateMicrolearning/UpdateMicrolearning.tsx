@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useParams } from 'react-router';
 import { z } from 'zod';
@@ -52,16 +52,17 @@ const UpdateMicrolearning = () => {
         }
     };
 
-    const allLesons = async () => {
+    const allLesons = useCallback(async () => {
         try {
             const res = await getLessons();
             setLessons(res);
         } catch (error) {
             alertApiError(error, 'Hubo un error al actualizar los datos. Intente de nuevo.');
         }
-    };
+    }, []);
 
-    const loadSingleMicrolearning = async (microId: string) => {
+    const loadSingleMicrolearning = useCallback(async () => {
+        if (!microId) return;
         try {
             const res = await getMicrolearningById(microId);
             setMicrolearning(res);
@@ -69,12 +70,12 @@ const UpdateMicrolearning = () => {
         } catch (error) {
             alertApiError(error, 'Hubo un error al cargar los datos. Intente de nuevo');
         }
-    };
+    }, [microId]);
 
     useEffect(() => {
         allLesons();
-        loadSingleMicrolearning(microId!);
-    }, []);
+        loadSingleMicrolearning();
+    }, [allLesons, loadSingleMicrolearning]);
 
     // shows the validation error of the inputs
     const errorValidator = (messageError: string | undefined) => <p style={{ color: '#ff0000' }}>{messageError}</p>;

@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useParams } from 'react-router';
 import { z } from 'zod';
@@ -51,16 +51,17 @@ const UpdateLesson = () => {
         }
     };
 
-    const allModules = async () => {
+    const allModules = useCallback(async () => {
         try {
             const res = await getModules();
             setModules(res);
         } catch (error) {
             alertApiError(error, 'Hubo un error al cargar los módulos. Intente de nuevo.');
         }
-    };
+    }, []);
 
-    const loadSingleLesson = async (lessonId: string) => {
+    const loadSingleLesson = useCallback(async () => {
+        if (!lessonId) return;
         try {
             const res = await getLessonById(lessonId);
             setLesson(res);
@@ -68,12 +69,12 @@ const UpdateLesson = () => {
         } catch (error) {
             alertApiError(error, 'No se cargaron los datos. Intente de nuevo.');
         }
-    };
+    }, [lessonId]);
 
     useEffect(() => {
         allModules();
-        loadSingleLesson(lessonId!);
-    }, []);
+        loadSingleLesson();
+    }, [allModules, loadSingleLesson]);
 
     // shows the validation error of the inputs
     const errorValidator = (messageError: string | undefined) => <p style={{ color: '#ff0000' }}>{messageError}</p>;
@@ -133,7 +134,7 @@ const UpdateLesson = () => {
                 <div className='w-full p-3 bg-white dark:bg-gray-800 drop-shadow-lg dark:text-white flex flex-col sm:flex-row gap-2'>
                     {showLoading()}
                     <div className='flex-1 border p-2'>
-                        {lesson && <UpdateIcon lesson={lesson} onUpdated={() => loadSingleLesson(lessonId!)} />}
+                        {lesson && <UpdateIcon lesson={lesson} onUpdated={() => loadSingleLesson()} />}
                     </div>
                     <div className='flex-1 border p-2'>{lessonForm()}</div>
                 </div>

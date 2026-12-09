@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 // import { NavLink } from 'react-router';
@@ -55,18 +55,18 @@ const AddCard = () => {
         }
     };
 
-    const loadLessons = async () => {
+    const loadLessons = useCallback(async () => {
         try {
             const res = await getLessons();
             setLessons(res);
         } catch (error) {
             alertApiError(error, 'No se cargaron las lecciones. Intente de nuevo.');
         }
-    };
+    }, []);
 
     useEffect(() => {
         loadLessons();
-    }, []);
+    }, [loadLessons]);
 
     // shows the validation error of the inputs
     const errorValidator = (messageError: string | undefined) => <p style={{ color: '#ff0000' }}>{messageError}</p>;

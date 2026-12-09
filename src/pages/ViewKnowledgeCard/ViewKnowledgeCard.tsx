@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { NavLink, useParams } from 'react-router';
 import { getCardById } from '../../api/apiCallsAdmin';
 import ShowImage from '../../components/ShowImage/ShowImage';
@@ -13,7 +13,8 @@ const ViewKnowledgeCard = () => {
     // get param moduleId for url
     const { cardId } = useParams();
 
-    const loadSingleCard = async (cardId: string) => {
+    const loadSingleCard = useCallback(async () => {
+        if (!cardId) return;
         try {
             const res = await getCardById(cardId);
             setCard(res);
@@ -21,11 +22,11 @@ const ViewKnowledgeCard = () => {
         } catch (error) {
             alertApiError(error, 'Hubo un error al cargar los datos. Intente de nuevo');
         }
-    };
+    }, [cardId]);
 
     useEffect(() => {
-        loadSingleCard(cardId!);
-    }, []);
+        loadSingleCard();
+    }, [loadSingleCard]);
 
     const cardLayoud = (card: Card<Lesson>) => (
         <div className='w-full flex flex-col lg:flex-row justify-around'>

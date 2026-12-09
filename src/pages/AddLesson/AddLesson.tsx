@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 // import { NavLink } from 'react-router';
@@ -51,18 +51,18 @@ const AddLesson = () => {
         }
     };
 
-    const init = async () => {
+    const init = useCallback(async () => {
         try {
             const res = await getModules();
             setModules(res);
         } catch (error) {
             alertApiError(error, 'No se cargaron los módulos. Intente de nuevo.');
         }
-    };
+    }, []);
 
     useEffect(() => {
         init();
-    }, []);
+    }, [init]);
 
     // shows the validation error of the inputs
     const errorValidator = (messageError: string | undefined) => <p style={{ color: '#ff0000' }}>{messageError}</p>;

@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useParams } from 'react-router';
 import { z } from 'zod';
@@ -34,18 +34,19 @@ const UpdateModule = () => {
     type FormValues = z.output<typeof schema>;
 
     // load moduel for API
-    const loadSingleModule = async (moduelId: string) => {
+    const loadSingleModule = useCallback(async () => {
+        if (!moduleId) return;
         try {
-            const res = await getModuleById(moduelId);
+            const res = await getModuleById(moduleId);
             setModule(res);
         } catch (error) {
             alertApiError(error, 'Lo sentimos, no se pudieron encontrar los datos');
         }
-    };
+    }, [moduleId]);
 
     useEffect(() => {
-        loadSingleModule(moduleId!);
-    }, []);
+        loadSingleModule();
+    }, [loadSingleModule]);
 
     // submit method
     const clickSubmit = async (data: FormValues) => {
@@ -61,7 +62,7 @@ const UpdateModule = () => {
             setLoading(false);
             // a duplicated number or name answers 409 with its own message
             alertApiError(error, 'Hubo un error al actualizar el módulo. Intente de nuevo.');
-            loadSingleModule(moduleId!);
+            loadSingleModule();
         }
     };
 

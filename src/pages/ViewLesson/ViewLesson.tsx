@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { NavLink, useParams } from 'react-router';
 import { getLessonById } from '../../api/apiCallsAdmin';
 import ShowImage from '../../components/ShowImage/ShowImage';
@@ -13,7 +13,8 @@ const ViewLesson = () => {
     // get param moduleId for url
     const { lessonId } = useParams();
 
-    const loadSingleLesson = async (lessonId: string) => {
+    const loadSingleLesson = useCallback(async () => {
+        if (!lessonId) return;
         try {
             const res = await getLessonById(lessonId);
             setLesson(res);
@@ -21,11 +22,11 @@ const ViewLesson = () => {
         } catch (error) {
             alertApiError(error, 'No se encontraron los datos. Intente de nuevo.');
         }
-    };
+    }, [lessonId]);
 
     useEffect(() => {
-        loadSingleLesson(lessonId!);
-    }, []);
+        loadSingleLesson();
+    }, [loadSingleLesson]);
 
     const card = (lesson: Lesson<Module>) => (
         <div className='w-full flex flex-col lg:flex-row justify-around'>

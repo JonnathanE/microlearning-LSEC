@@ -14,26 +14,26 @@ const Progress = () => {
     const [lessons, setLessons] = useState<Lesson<Module>[]>([]);
     const [completeLesson, setCopleteLesson] = useState<string[]>([]);
 
-    const loadLessons = async () => {
-        try {
-            const res = await getLessons();
-            setLessons(res);
-            loadCompleteLearn();
-        } catch (error) {
-            console.log(error);
-        }
-    };
-
-    const loadCompleteLearn = async () => {
-        try {
-            const res = await getCompleteLearn();
-            setCopleteLesson(res.lesson);
-        } catch {
-            // an expired session (401) is handled by the API client
-        }
-    };
-
     useEffect(() => {
+        const loadLessons = async () => {
+            try {
+                const res = await getLessons();
+                setLessons(res);
+                loadCompleteLearn();
+            } catch (error) {
+                console.log(error);
+            }
+        };
+
+        const loadCompleteLearn = async () => {
+            try {
+                const res = await getCompleteLearn();
+                setCopleteLesson(res.lesson);
+            } catch {
+                // an expired session (401) is handled by the API client
+            }
+        };
+
         loadLessons();
     }, []);
 
