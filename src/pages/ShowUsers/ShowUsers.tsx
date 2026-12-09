@@ -1,9 +1,9 @@
 import { useQuery } from '@tanstack/react-query';
 import { getUsers } from '../../api/apiCallsAdmin';
-import LayoutAdmin from '../LayoutAdmin/LayoutAdmin';
 import Alert from '../../components/Alert/Alert';
 import Backdrops from '../../components/Backdrops/Backdrops';
 import avatar from '../../img/user-avatar.png';
+import LayoutAdmin from '../LayoutAdmin/LayoutAdmin';
 
 const ROLE_COLORS = {
     student: 'text-blue-800',

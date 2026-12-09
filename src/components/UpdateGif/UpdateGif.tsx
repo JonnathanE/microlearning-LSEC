@@ -1,13 +1,13 @@
+import { zodResolver } from '@hookform/resolvers/zod';
 import { useState } from 'react';
-import type { Lesson, Microlearning } from '../../types/api';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
-import { imageFile, IMAGE_ACCEPT } from '../../utils/imageFile';
-import { zodResolver } from '@hookform/resolvers/zod';
 import { updateMicrolearningGif } from '../../api/apiCallsAdmin';
-import { alertSuccess, alertApiError, confirmSave } from '../../utils/alerts';
-import Spinner from '../Spinner/Spinner';
+import type { Lesson, Microlearning } from '../../types/api';
+import { alertApiError, alertSuccess, confirmSave } from '../../utils/alerts';
+import { IMAGE_ACCEPT, imageFile } from '../../utils/imageFile';
 import ShowImage from '../ShowImage/ShowImage';
+import Spinner from '../Spinner/Spinner';
 
 const UpdateImage = ({ content }: { content: Pick<Microlearning<Lesson>, '_id' | 'gif_url'> }) => {
     const [loading, setLoading] = useState(false);

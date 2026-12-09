@@ -1,15 +1,15 @@
-import { useState, Suspense, lazy } from 'react';
-import { NavLink, useParams, Navigate } from 'react-router';
-import { useQuery, keepPreviousData } from '@tanstack/react-query';
-import { getAllLearnContent, addCompleteLearn } from '../../api/apiCallsUser';
+import { keepPreviousData, useQuery } from '@tanstack/react-query';
+import { lazy, Suspense, useState } from 'react';
+import { AiOutlineClose } from 'react-icons/ai';
+import { FaAngleLeft, FaAngleRight, FaGraduationCap } from 'react-icons/fa';
+import { Navigate, NavLink, useParams } from 'react-router';
+import { addCompleteLearn, getAllLearnContent } from '../../api/apiCallsUser';
 import { apiErrorMessage, errorStatus } from '../../api/errors';
-import { alertError } from '../../utils/alerts';
 import Alert from '../../components/Alert/Alert';
 import Backdrops from '../../components/Backdrops/BackdropTW';
-import { FaAngleRight, FaAngleLeft, FaGraduationCap } from 'react-icons/fa';
-import { AiOutlineClose } from 'react-icons/ai';
-
 import ProgressBar from '../../components/ProgressBar/ProgressBar';
+import { alertError } from '../../utils/alerts';
+
 const ShowImage = lazy(() => import('../../components/ShowImage/ShowImage'));
 
 const LearningCapsule = () => {

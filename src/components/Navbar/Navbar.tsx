@@ -1,11 +1,10 @@
 import { useState } from 'react';
-import { NavLink, Link } from 'react-router';
+import { FaGraduationCap, FaHome, FaSignOutAlt, FaTrophy } from 'react-icons/fa';
+import { Link, NavLink } from 'react-router';
+import useAuth from '../../auth/useAuth';
+import avatar from '../../img/user-avatar.png';
 import ToggleDarkMode from '../ToggleDarkMode/ToggleDarkMode';
 import UserDropdown from '../UserDropdown/UserDropsown';
-import useAuth from '../../auth/useAuth';
-
-import { FaGraduationCap, FaTrophy, FaHome, FaSignOutAlt } from 'react-icons/fa';
-import avatar from '../../img/user-avatar.png';
 
 /**
  * TODO: Crear la funcionalidad de obtener datos del usuario desde la API

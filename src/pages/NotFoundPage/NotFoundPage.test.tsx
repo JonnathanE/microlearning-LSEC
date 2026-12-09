@@ -1,7 +1,7 @@
 import '@testing-library/jest-dom';
 import { render, screen } from '@testing-library/react';
-import NotFoundPage from './NotFoundPage';
 import { MemoryRouter } from 'react-router';
+import NotFoundPage from './NotFoundPage';
 
 beforeEach(() => {
     render(

@@ -1,5 +1,5 @@
 import '@testing-library/jest-dom';
-import { render, type RenderResult } from '@testing-library/react';
+import { type RenderResult, render } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import ViewMicrolearning from './ViewMicrolearning';
 

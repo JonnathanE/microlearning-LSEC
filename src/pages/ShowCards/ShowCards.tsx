@@ -1,10 +1,10 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { NavLink } from 'react-router';
-import { getCards, deleteCard } from '../../api/apiCallsAdmin';
-import { alertApiError, confirmDelete, alertDeleted } from '../../utils/alerts';
-import LayoutAdmin from '../LayoutAdmin/LayoutAdmin';
-import Backdrops from '../../components/Backdrops/Backdrops';
+import { deleteCard, getCards } from '../../api/apiCallsAdmin';
 import Alert from '../../components/Alert/Alert';
+import Backdrops from '../../components/Backdrops/Backdrops';
+import { alertApiError, alertDeleted, confirmDelete } from '../../utils/alerts';
+import LayoutAdmin from '../LayoutAdmin/LayoutAdmin';
 
 const ShowCards = () => {
     const queryClient = useQueryClient();

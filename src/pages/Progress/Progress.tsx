@@ -1,11 +1,11 @@
-import { useState, useEffect } from 'react';
-import type { Lesson, Module } from '../../types/api';
+import { ArcElement, Chart as ChartJS, Legend, Title, Tooltip } from 'chart.js';
+import { useEffect, useState } from 'react';
+import { Doughnut } from 'react-chartjs-2';
+import { FaCheckCircle, FaTimesCircle } from 'react-icons/fa';
 import { getLessons } from '../../api/apiCallsAdmin';
 import { getCompleteLearn } from '../../api/apiCallsUser';
 import Navbar from '../../components/Navbar/Navbar';
-import { Chart as ChartJS, ArcElement, Legend, Title, Tooltip } from 'chart.js';
-import { Doughnut } from 'react-chartjs-2';
-import { FaCheckCircle, FaTimesCircle } from 'react-icons/fa';
+import type { Lesson, Module } from '../../types/api';
 
 // Chart.js 4 only bundles the parts that are registered
 ChartJS.register(ArcElement, Legend, Title, Tooltip);

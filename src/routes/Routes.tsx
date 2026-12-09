@@ -1,38 +1,36 @@
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router';
-
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router';
+import AddCard from '../pages/AddCard/AddCard';
+import AddLesson from '../pages/AddLesson/AddLesson';
+import AddMicrolearning from '../pages/AddMicrolearning/AddMicrolearning';
+import AddModule from '../pages/AddModules/AddModule';
+import DashBoard from '../pages/DashBoard/DashBoard';
+import Home from '../pages/Home/Home';
 // view components
 import LandingPage from '../pages/LandingPage/LandingPage';
-import LoginUser from '../pages/LoginUser/LoginUser';
-import Signup from '../pages/SignUp/Signup';
-import LoginAdmin from '../pages/LoginAdmin/LoginAdmin';
-import DashBoard from '../pages/DashBoard/DashBoard';
-import ShowModules from '../pages/ShowModules/ShowModules';
-import UpdateModule from '../pages/UpdateModule/UpdateModule';
-import AddModule from '../pages/AddModules/AddModule';
-import ShowLessons from '../pages/ShowLessons/ShowLessons';
-import AddLesson from '../pages/AddLesson/AddLesson';
-import UpdateLesson from '../pages/UpdateLesson/UpdateLesson';
-import ViewLesson from '../pages/ViewLesson/ViewLesson';
-import ShowMicrolearning from '../pages/ShowMicrolearning/ShowMicrolearning';
-import AddMicrolearning from '../pages/AddMicrolearning/AddMicrolearning';
-import UpdateMicrolearning from '../pages/UpdateMicrolearning/UpdateMicrolearning';
-import ViewMicrolearning from '../pages/ViewMicrolearning/ViewMicrolearning';
-import ShowCards from '../pages/ShowCards/ShowCards';
-import AddCard from '../pages/AddCard/AddCard';
-import UpdateCard from '../pages/UpdateCard/UpdateCard';
-import ViewKnowledgeCard from '../pages/ViewKnowledgeCard/ViewKnowledgeCard';
-import ShowUsers from '../pages/ShowUsers/ShowUsers';
-import NotFoundPage from '../pages/NotFoundPage/NotFoundPage';
-import Home from '../pages/Home/Home';
 import LearningCapsule from '../pages/LearningCapsuleAll/LearningCapsule';
-
-import Progress from '../pages/Progress/Progress';
+import LoginAdmin from '../pages/LoginAdmin/LoginAdmin';
+import LoginUser from '../pages/LoginUser/LoginUser';
+import NotFoundPage from '../pages/NotFoundPage/NotFoundPage';
 import Practice from '../pages/PracticeAll/Practice';
+import Progress from '../pages/Progress/Progress';
+import ShowCards from '../pages/ShowCards/ShowCards';
+import ShowLessons from '../pages/ShowLessons/ShowLessons';
+import ShowMicrolearning from '../pages/ShowMicrolearning/ShowMicrolearning';
+import ShowModules from '../pages/ShowModules/ShowModules';
+import ShowUsers from '../pages/ShowUsers/ShowUsers';
+import Signup from '../pages/SignUp/Signup';
+import UpdateCard from '../pages/UpdateCard/UpdateCard';
+import UpdateLesson from '../pages/UpdateLesson/UpdateLesson';
+import UpdateMicrolearning from '../pages/UpdateMicrolearning/UpdateMicrolearning';
+import UpdateModule from '../pages/UpdateModule/UpdateModule';
+import ViewKnowledgeCard from '../pages/ViewKnowledgeCard/ViewKnowledgeCard';
+import ViewLesson from '../pages/ViewLesson/ViewLesson';
+import ViewMicrolearning from '../pages/ViewMicrolearning/ViewMicrolearning';
 
 import PrivateRouteAdmin from './PrivateRouteAdmin';
+import PrivateRouteStudent from './PrivateRouteStudent';
 import PublicRouteAdmin from './PublicRouteAdmin';
 import PublicRouteStudent from './PublicRouteStudent';
-import PrivateRouteStudent from './PrivateRouteStudent';
 
 const AppRoutes = () => {
     return (

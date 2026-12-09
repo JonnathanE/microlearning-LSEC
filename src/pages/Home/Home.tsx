@@ -1,14 +1,13 @@
-import { useState, useEffect } from 'react';
-import { NavLink } from 'react-router';
 import { useQuery } from '@tanstack/react-query';
-import { getModulesHome, getCompleteLearn } from '../../api/apiCallsUser';
-import Navbar from '../../components/Navbar/Navbar';
-import Alert from '../../components/Alert/Alert';
-
+import { useEffect, useState } from 'react';
 import { FaGraduationCap } from 'react-icons/fa';
-import starIcon from '../../img/star.svg';
+import { NavLink } from 'react-router';
+import { getCompleteLearn, getModulesHome } from '../../api/apiCallsUser';
+import Alert from '../../components/Alert/Alert';
 import Backdrops from '../../components/Backdrops/BackdropTW';
+import Navbar from '../../components/Navbar/Navbar';
 import Section from '../../components/Section/Section';
+import starIcon from '../../img/star.svg';
 
 const Home = () => {
     const [completeLearn, setCompleteLearn] = useState<string[]>([]);

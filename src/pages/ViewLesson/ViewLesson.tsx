@@ -1,9 +1,9 @@
-import { useState, useEffect } from 'react';
-import type { Lesson, Module } from '../../types/api';
+import { useEffect, useState } from 'react';
 import { NavLink, useParams } from 'react-router';
 import { getLessonById } from '../../api/apiCallsAdmin';
-import { alertApiError } from '../../utils/alerts';
 import ShowImage from '../../components/ShowImage/ShowImage';
+import type { Lesson, Module } from '../../types/api';
+import { alertApiError } from '../../utils/alerts';
 import LayoutAdmin from '../LayoutAdmin/LayoutAdmin';
 
 const ViewLesson = () => {

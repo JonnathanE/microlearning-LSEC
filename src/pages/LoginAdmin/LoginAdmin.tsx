@@ -1,17 +1,17 @@
-import { useState } from 'react';
-import { useNavigate, useLocation } from 'react-router';
-import { useForm } from 'react-hook-form';
-import { z } from 'zod';
-import { requiredString, requiredEmail } from '../../utils/validation';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { useState } from 'react';
+import { useForm } from 'react-hook-form';
+import { useLocation, useNavigate } from 'react-router';
+import { z } from 'zod';
 import { loginAdmin } from '../../api/apiCallsAdmin';
 import { apiErrorMessage } from '../../api/errors';
 import useAuth from '../../auth/useAuth';
+import Alert from '../../components/Alert/Alert';
 import Loader from '../../components/Loader/Loader';
 import Modal from '../../components/Modal/Modal';
-import Alert from '../../components/Alert/Alert';
-import lockIcon from '../../img/lock.svg';
 import emailIcon from '../../img/email.svg';
+import lockIcon from '../../img/lock.svg';
+import { requiredEmail, requiredString } from '../../utils/validation';
 
 const LoginAdmin = () => {
     // state

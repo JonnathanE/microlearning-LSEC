@@ -1,15 +1,15 @@
-import { useState, useEffect } from 'react';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
-import type { Module } from '../../types/api';
-import { requiredString } from '../../utils/validation';
-import { imageFile, IMAGE_ACCEPT, MAX_ICON_SIZE } from '../../utils/imageFile';
-import { zodResolver } from '@hookform/resolvers/zod';
 // import { NavLink } from 'react-router';
 import { addLesson, getModules } from '../../api/apiCallsAdmin';
-import { alertSuccess, alertApiError } from '../../utils/alerts';
-import LayoutAdmin from '../LayoutAdmin/LayoutAdmin';
 import Spinner from '../../components/Spinner/Spinner';
+import type { Module } from '../../types/api';
+import { alertApiError, alertSuccess } from '../../utils/alerts';
+import { IMAGE_ACCEPT, imageFile, MAX_ICON_SIZE } from '../../utils/imageFile';
+import { requiredString } from '../../utils/validation';
+import LayoutAdmin from '../LayoutAdmin/LayoutAdmin';
 
 const AddLesson = () => {
     const [modules, setModules] = useState<Module[]>([]);

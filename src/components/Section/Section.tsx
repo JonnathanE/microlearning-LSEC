@@ -1,5 +1,5 @@
-import { useState, useEffect } from 'react';
-import { useNavigate, useLocation } from 'react-router';
+import { useEffect, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router';
 import { getLessonsHome } from '../../api/apiCallsUser';
 import type { Lesson } from '../../types/api';
 

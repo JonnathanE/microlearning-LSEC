@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
-import Sidebar from '../../components/Sidebar/Sidebar';
 import NavbarAdmin from '../../components/NavbarAdmin/NavbarAdmin';
+import Sidebar from '../../components/Sidebar/Sidebar';
 
 const LayoutAdmin = ({ children }: { children: ReactNode }) => {
     return (

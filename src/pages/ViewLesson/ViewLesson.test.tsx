@@ -1,7 +1,7 @@
 import '@testing-library/jest-dom';
-import { render, type RenderResult } from '@testing-library/react';
-import ViewLesson from './ViewLesson';
+import { type RenderResult, render } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
+import ViewLesson from './ViewLesson';
 
 let component: RenderResult;
 

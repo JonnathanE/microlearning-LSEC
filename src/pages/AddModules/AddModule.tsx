@@ -1,13 +1,13 @@
+import { zodResolver } from '@hookform/resolvers/zod';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
-import { requiredString, positiveInteger } from '../../utils/validation';
-import { zodResolver } from '@hookform/resolvers/zod';
 // import { NavLink } from 'react-router';
 import { addModule } from '../../api/apiCallsAdmin';
-import { alertSuccess, alertApiError, confirmAction } from '../../utils/alerts';
-import LayoutAdmin from '../LayoutAdmin/LayoutAdmin';
 import Spinner from '../../components/Spinner/Spinner';
+import { alertApiError, alertSuccess, confirmAction } from '../../utils/alerts';
+import { positiveInteger, requiredString } from '../../utils/validation';
+import LayoutAdmin from '../LayoutAdmin/LayoutAdmin';
 
 const AddModule = () => {
     const [loading, setLoading] = useState(false);

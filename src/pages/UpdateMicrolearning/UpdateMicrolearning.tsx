@@ -1,16 +1,16 @@
-import { useState, useEffect } from 'react';
-import { useForm } from 'react-hook-form';
-import { z } from 'zod';
-import type { Lesson, Microlearning, Module } from '../../types/api';
-import { requiredString } from '../../utils/validation';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { useEffect, useState } from 'react';
+import { useForm } from 'react-hook-form';
 import { useParams } from 'react-router';
-import { updateMicrolearning, getLessons, getMicrolearningById } from '../../api/apiCallsAdmin';
-import { alertSuccess, alertApiError, confirmSave } from '../../utils/alerts';
-import LayoutAdmin from '../LayoutAdmin/LayoutAdmin';
+import { z } from 'zod';
+import { getLessons, getMicrolearningById, updateMicrolearning } from '../../api/apiCallsAdmin';
 import Spinner from '../../components/Spinner/Spinner';
-import UpdateImage from '../../components/UpdateImage/UpdateImage';
 import UpdateGif from '../../components/UpdateGif/UpdateGif';
+import UpdateImage from '../../components/UpdateImage/UpdateImage';
+import type { Lesson, Microlearning, Module } from '../../types/api';
+import { alertApiError, alertSuccess, confirmSave } from '../../utils/alerts';
+import { requiredString } from '../../utils/validation';
+import LayoutAdmin from '../LayoutAdmin/LayoutAdmin';
 
 const UpdateMicrolearning = () => {
     const [lessons, setLessons] = useState<Lesson<Module>[]>([]);

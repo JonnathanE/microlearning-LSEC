@@ -1,7 +1,7 @@
 import '@testing-library/jest-dom';
-import { render, fireEvent, type RenderResult } from '@testing-library/react';
-import UpdateModule from './UpdateModule';
+import { fireEvent, type RenderResult, render } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
+import UpdateModule from './UpdateModule';
 
 let component: RenderResult;
 

@@ -1,8 +1,8 @@
-import useAuth from '../../auth/useAuth';
-import { NavLink } from 'react-router';
-import LayoutAdmin from '../LayoutAdmin/LayoutAdmin';
+import { FaList, FaPlus, FaTable } from 'react-icons/fa';
 import { MdPersonOutline } from 'react-icons/md';
-import { FaTable, FaList, FaPlus } from 'react-icons/fa';
+import { NavLink } from 'react-router';
+import useAuth from '../../auth/useAuth';
+import LayoutAdmin from '../LayoutAdmin/LayoutAdmin';
 
 const DashBoard = () => {
     const auth = useAuth();

@@ -1,11 +1,10 @@
 import { NavLink } from 'react-router';
 import useAuth from '../../auth/useAuth';
 import Navbar from '../../components/Navbar/Navbar';
-
-import logoFenasec from '../../img/logo_fenasec.png';
 import logoAscLoja from '../../img/asociacion-sordos-loja.jpg';
-import logoUNL from '../../img/logo_unl.png';
+import logoFenasec from '../../img/logo_fenasec.png';
 import logoLSEC from '../../img/logo_lsec.png';
+import logoUNL from '../../img/logo_unl.png';
 import starIcon from '../../img/star.svg';
 
 const LandingPage = () => {

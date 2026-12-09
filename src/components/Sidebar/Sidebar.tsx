@@ -1,8 +1,8 @@
 import { IconContext } from 'react-icons';
-import { NavLink, Link } from 'react-router';
-import useAuth from '../../auth/useAuth';
-import { MdAccountCircle, MdDashboard, MdExitToApp, MdPersonOutline, MdSettingsApplications } from 'react-icons/md';
 import { FaList, FaPlus } from 'react-icons/fa';
+import { MdAccountCircle, MdDashboard, MdExitToApp, MdPersonOutline, MdSettingsApplications } from 'react-icons/md';
+import { Link, NavLink } from 'react-router';
+import useAuth from '../../auth/useAuth';
 
 const Sidebar = () => {
     const auth = useAuth();

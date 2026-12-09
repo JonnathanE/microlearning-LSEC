@@ -1,7 +1,6 @@
 import useDarkMode from '../../hook/useDarkMode';
-
-import Sun from '../../img/sun.png';
 import Moon from '../../img/moon.png';
+import Sun from '../../img/sun.png';
 
 const ToggleDarkMode = () => {
     const [colorTheme, setTheme] = useDarkMode();

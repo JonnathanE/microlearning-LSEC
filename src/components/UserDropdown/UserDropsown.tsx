@@ -1,10 +1,11 @@
 import { useState } from 'react';
+import { FaSignOutAlt } from 'react-icons/fa';
 import { Link } from 'react-router';
 import useAuth from '../../auth/useAuth';
 import useClickAway from '../../hook/useClickAway';
-import ToggleDarkMode from '../ToggleDarkMode/ToggleDarkMode';
 import avatar from '../../img/user-avatar.png';
-import { FaSignOutAlt } from 'react-icons/fa';
+import ToggleDarkMode from '../ToggleDarkMode/ToggleDarkMode';
+
 // import { BsGear } from "react-icons/bs";
 
 const UserDropsown = () => {

@@ -1,23 +1,23 @@
+import { zodResolver } from '@hookform/resolvers/zod';
+import { Lottie } from 'lottie-react';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
+import { NavLink, useLocation, useNavigate } from 'react-router';
 import { z } from 'zod';
-import { requiredString, requiredEmail } from '../../utils/validation';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { useNavigate, useLocation, NavLink } from 'react-router';
+import animationBg from '../../animation/107800-login-leady.json';
 import { signupUser } from '../../api/apiCallsUser';
 import { apiErrorMessage } from '../../api/errors';
 import useAuth from '../../auth/useAuth';
+import Alert from '../../components/Alert/Alert';
 import Loader from '../../components/Loader/Loader';
 import Modal from '../../components/Modal/Modal';
-import Alert from '../../components/Alert/Alert';
-import { Lottie } from 'lottie-react';
-import animationBg from '../../animation/107800-login-leady.json';
+import { requiredEmail, requiredString } from '../../utils/validation';
 // import ToggleDarkMode from '../../components/ToggleDarkMode/ToggleDarkMode';
 
 import { AiOutlineUser } from 'react-icons/ai';
-import backgroundLsec from '../../img/logo_lsec.png';
-import lockIcon from '../../img/lock.svg';
 import emailIcon from '../../img/email.svg';
+import lockIcon from '../../img/lock.svg';
+import backgroundLsec from '../../img/logo_lsec.png';
 
 const Signup = () => {
     // state

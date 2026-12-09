@@ -1,11 +1,11 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { NavLink } from 'react-router';
-import { getMicrolearnings, deleteMicrolearning } from '../../api/apiCallsAdmin';
-import { alertApiError, confirmDelete, alertDeleted } from '../../utils/alerts';
-import LayoutAdmin from '../LayoutAdmin/LayoutAdmin';
-import Backdrops from '../../components/Backdrops/Backdrops';
+import { deleteMicrolearning, getMicrolearnings } from '../../api/apiCallsAdmin';
 import Alert from '../../components/Alert/Alert';
+import Backdrops from '../../components/Backdrops/Backdrops';
 import ShowImage from '../../components/ShowImage/ShowImage';
+import { alertApiError, alertDeleted, confirmDelete } from '../../utils/alerts';
+import LayoutAdmin from '../LayoutAdmin/LayoutAdmin';
 
 const ShowMicrolearning = () => {
     const queryClient = useQueryClient();

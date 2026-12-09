@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react';
 import { IconContext } from 'react-icons';
-import { MdInfoOutline, MdErrorOutline } from 'react-icons/md';
-import { IoMdCheckmarkCircleOutline } from 'react-icons/io';
 import { AiOutlineWarning } from 'react-icons/ai';
+import { IoMdCheckmarkCircleOutline } from 'react-icons/io';
+import { MdErrorOutline, MdInfoOutline } from 'react-icons/md';
 
 export type Severity = 'info' | 'error' | 'success' | 'warning' | 'dark';
 

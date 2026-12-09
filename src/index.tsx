@@ -1,9 +1,8 @@
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import AppRoutes from './routes/Routes';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-
 import AuthProvider from './auth/AuthProvider';
+import AppRoutes from './routes/Routes';
 
 import './index.css';
 

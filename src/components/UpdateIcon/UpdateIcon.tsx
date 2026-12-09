@@ -1,11 +1,11 @@
+import { zodResolver } from '@hookform/resolvers/zod';
 import { useState } from 'react';
-import type { Lesson, Module } from '../../types/api';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
-import { imageFile, IMAGE_ACCEPT, MAX_ICON_SIZE } from '../../utils/imageFile';
-import { zodResolver } from '@hookform/resolvers/zod';
 import { updateLessonIcon } from '../../api/apiCallsAdmin';
-import { alertSuccess, alertApiError, confirmSave } from '../../utils/alerts';
+import type { Lesson, Module } from '../../types/api';
+import { alertApiError, alertSuccess, confirmSave } from '../../utils/alerts';
+import { IMAGE_ACCEPT, imageFile, MAX_ICON_SIZE } from '../../utils/imageFile';
 import ShowImage from '../ShowImage/ShowImage';
 import Spinner from '../Spinner/Spinner';
 

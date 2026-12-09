@@ -1,12 +1,12 @@
-import { useState, useMemo, Suspense, lazy, type ChangeEvent } from 'react';
-import { NavLink, useParams, Navigate } from 'react-router';
-import { useQuery, keepPreviousData } from '@tanstack/react-query';
-import { getAllCards } from '../../api/apiCallsUser';
-import ProgressBar from '../../components/ProgressBar/ProgressBar';
-import Backdrops from '../../components/Backdrops/BackdropTW';
-import Alert from '../../components/Alert/Alert';
-import { AiOutlineClose, AiFillCheckCircle, AiFillCloseCircle } from 'react-icons/ai';
+import { keepPreviousData, useQuery } from '@tanstack/react-query';
+import { type ChangeEvent, lazy, Suspense, useMemo, useState } from 'react';
+import { AiFillCheckCircle, AiFillCloseCircle, AiOutlineClose } from 'react-icons/ai';
 import { FaGraduationCap } from 'react-icons/fa';
+import { Navigate, NavLink, useParams } from 'react-router';
+import { getAllCards } from '../../api/apiCallsUser';
+import Alert from '../../components/Alert/Alert';
+import Backdrops from '../../components/Backdrops/BackdropTW';
+import ProgressBar from '../../components/ProgressBar/ProgressBar';
 import { shuffle } from '../../utils/shuffle';
 
 const ShowImage = lazy(() => import('../../components/ShowImage/ShowImage'));

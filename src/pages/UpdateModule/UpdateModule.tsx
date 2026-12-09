@@ -1,14 +1,14 @@
-import { useState, useEffect } from 'react';
-import { useForm } from 'react-hook-form';
-import { z } from 'zod';
-import type { Module } from '../../types/api';
-import { requiredString, positiveInteger } from '../../utils/validation';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { useEffect, useState } from 'react';
+import { useForm } from 'react-hook-form';
 import { useParams } from 'react-router';
-import { updateModule, getModuleById } from '../../api/apiCallsAdmin';
-import { alertSuccess, alertApiError, confirmSave } from '../../utils/alerts';
-import LayoutAdmin from '../LayoutAdmin/LayoutAdmin';
+import { z } from 'zod';
+import { getModuleById, updateModule } from '../../api/apiCallsAdmin';
 import Spinner from '../../components/Spinner/Spinner';
+import type { Module } from '../../types/api';
+import { alertApiError, alertSuccess, confirmSave } from '../../utils/alerts';
+import { positiveInteger, requiredString } from '../../utils/validation';
+import LayoutAdmin from '../LayoutAdmin/LayoutAdmin';
 
 const UpdateModule = () => {
     const [module, setModule] = useState<Module | null>(null);

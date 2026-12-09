@@ -1,15 +1,15 @@
-import { useState, useEffect } from 'react';
-import { useForm } from 'react-hook-form';
-import { z } from 'zod';
-import type { Lesson, Module } from '../../types/api';
-import { requiredString } from '../../utils/validation';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { useEffect, useState } from 'react';
+import { useForm } from 'react-hook-form';
 import { useParams } from 'react-router';
-import { getLessonById, updateLesson, getModules } from '../../api/apiCallsAdmin';
-import { alertSuccess, alertApiError, confirmSave } from '../../utils/alerts';
-import LayoutAdmin from '../LayoutAdmin/LayoutAdmin';
+import { z } from 'zod';
+import { getLessonById, getModules, updateLesson } from '../../api/apiCallsAdmin';
 import Spinner from '../../components/Spinner/Spinner';
 import UpdateIcon from '../../components/UpdateIcon/UpdateIcon';
+import type { Lesson, Module } from '../../types/api';
+import { alertApiError, alertSuccess, confirmSave } from '../../utils/alerts';
+import { requiredString } from '../../utils/validation';
+import LayoutAdmin from '../LayoutAdmin/LayoutAdmin';
 
 const UpdateLesson = () => {
     const [modules, setModules] = useState<Module[]>([]);

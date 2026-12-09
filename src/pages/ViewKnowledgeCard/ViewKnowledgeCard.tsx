@@ -1,9 +1,9 @@
-import { useState, useEffect } from 'react';
-import type { Card, Lesson } from '../../types/api';
+import { useEffect, useState } from 'react';
 import { NavLink, useParams } from 'react-router';
 import { getCardById } from '../../api/apiCallsAdmin';
-import { alertApiError } from '../../utils/alerts';
 import ShowImage from '../../components/ShowImage/ShowImage';
+import type { Card, Lesson } from '../../types/api';
+import { alertApiError } from '../../utils/alerts';
 import LayoutAdmin from '../LayoutAdmin/LayoutAdmin';
 
 const ViewKnowledgeCard = () => {
