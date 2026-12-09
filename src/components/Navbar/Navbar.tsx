@@ -130,8 +130,10 @@ const Navbar = ({ activeMenu = 'Home' }: { activeMenu?: Menu }) => {
                 type='button'
                 onClick={() => setSidebarOpen(!sidebarOpen)}
                 className='block md:hidden relative z-30'
+                aria-label='Menú'
             >
                 <svg
+                    aria-hidden='true'
                     viewBox='0 0 24 24'
                     fill='none'
                     xmlns='http://www.w3.org/2000/svg'

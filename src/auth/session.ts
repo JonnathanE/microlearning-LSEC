@@ -38,7 +38,9 @@ export const saveAdmin = () => {
 export const clearSession = (reason: SessionEndReason = 'logout') => {
     localStorage.removeItem(USER_KEY);
     localStorage.removeItem(ADMIN_KEY);
-    listeners.forEach((listener) => listener(reason));
+    for (const listener of listeners) {
+        listener(reason);
+    }
 };
 
 /**

@@ -1,4 +1,4 @@
-import { keepPreviousData, useQuery } from '@tanstack/react-query';
+import { keepPreviousData, skipToken, useQuery } from '@tanstack/react-query';
 import { lazy, Suspense, useState } from 'react';
 import { AiOutlineClose } from 'react-icons/ai';
 import { FaAngleLeft, FaAngleRight, FaGraduationCap } from 'react-icons/fa';
@@ -20,7 +20,7 @@ const LearningCapsule = () => {
 
     const { data, error, isFetching } = useQuery({
         queryKey: ['learnAll', lessonId],
-        queryFn: () => getAllLearnContent(lessonId!),
+        queryFn: lessonId ? () => getAllLearnContent(lessonId) : skipToken,
         placeholderData: keepPreviousData,
         staleTime: 5000,
         refetchOnWindowFocus: false,
@@ -40,8 +40,9 @@ const LearningCapsule = () => {
     };
 
     const redirectLearnFinal = async () => {
+        if (!lessonId) return;
         try {
-            await addCompleteLearn(lessonId!);
+            await addCompleteLearn(lessonId);
             setRedirectToReferrer(true);
         } catch (error) {
             // an expired session (401) is handled by the API client

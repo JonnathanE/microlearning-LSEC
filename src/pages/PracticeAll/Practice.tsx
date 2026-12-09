@@ -1,4 +1,4 @@
-import { keepPreviousData, useQuery } from '@tanstack/react-query';
+import { keepPreviousData, skipToken, useQuery } from '@tanstack/react-query';
 import { type ChangeEvent, lazy, Suspense, useMemo, useState } from 'react';
 import { AiFillCheckCircle, AiFillCloseCircle, AiOutlineClose } from 'react-icons/ai';
 import { FaGraduationCap } from 'react-icons/fa';
@@ -38,7 +38,7 @@ const Practice = () => {
 
     const { data, error, isFetching } = useQuery({
         queryKey: ['practiceAll', lessonId],
-        queryFn: () => getAllCards(lessonId!),
+        queryFn: lessonId ? () => getAllCards(lessonId) : skipToken,
         placeholderData: keepPreviousData,
         staleTime: 5000,
         refetchOnWindowFocus: false,
