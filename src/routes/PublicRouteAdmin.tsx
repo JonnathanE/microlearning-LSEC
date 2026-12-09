@@ -7,6 +7,6 @@ const PublicRouteAdmin = ({ children }: { children: ReactNode }) => {
     const auth = useAuth();
 
     return !auth.isAdmin() ? children : <Navigate to='/admin/dashboard' replace />;
-}
+};
 
 export default PublicRouteAdmin;

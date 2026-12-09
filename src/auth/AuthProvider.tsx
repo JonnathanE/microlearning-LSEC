@@ -1,7 +1,7 @@
-import { createContext, useEffect, useState, type ReactNode } from 'react';
+import { createContext, type ReactNode, useEffect, useState } from 'react';
 import type { Session } from '../types/api';
-import { clearSession, getUser, isAdminSession, onSessionEnd, saveAdmin, saveUser } from './session';
 import { alertInfo } from '../utils/alerts';
+import { clearSession, getUser, isAdminSession, onSessionEnd, saveAdmin, saveUser } from './session';
 
 export interface Auth {
     user: Session | null;
@@ -25,19 +25,22 @@ const signedOut: Auth = {
 export const AuthContext = createContext<Auth>(signedOut);
 
 const AuthProvider = ({ children }: { children: ReactNode }) => {
-
     const [user, setUser] = useState(getUser);
     const [admin, setAdmin] = useState(isAdminSession);
 
     // the session can also end outside React, when the API rejects an expired token;
     // the route guards then redirect to the sign in page
-    useEffect(() => onSessionEnd(reason => {
-        setUser(null);
-        setAdmin(false);
-        if (reason === 'expired') {
-            alertInfo('Sesión terminada', 'Su sesión expiró. Inicie sesión de nuevo para continuar.');
-        }
-    }), []);
+    useEffect(
+        () =>
+            onSessionEnd((reason) => {
+                setUser(null);
+                setAdmin(false);
+                if (reason === 'expired') {
+                    alertInfo('Sesión terminada', 'Su sesión expiró. Inicie sesión de nuevo para continuar.');
+                }
+            }),
+        [],
+    );
 
     const contextValue: Auth = {
         user,
@@ -59,12 +62,10 @@ const AuthProvider = ({ children }: { children: ReactNode }) => {
         },
         isAdmin() {
             return admin;
-        }
+        },
     };
 
-    return <AuthContext.Provider value={contextValue}>
-        {children}
-    </AuthContext.Provider>;
+    return <AuthContext.Provider value={contextValue}>{children}</AuthContext.Provider>;
 };
 
 export default AuthProvider;

@@ -1,18 +1,17 @@
-import { useState, useEffect } from 'react';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useCallback, useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
-import type { Module } from '../../types/api';
-import { requiredString } from '../../utils/validation';
-import { imageFile, IMAGE_ACCEPT, MAX_ICON_SIZE } from '../../utils/imageFile';
-import { zodResolver } from '@hookform/resolvers/zod';
 // import { NavLink } from 'react-router';
 import { addLesson, getModules } from '../../api/apiCallsAdmin';
-import { alertSuccess, alertApiError } from '../../utils/alerts';
-import LayoutAdmin from '../LayoutAdmin/LayoutAdmin';
 import Spinner from '../../components/Spinner/Spinner';
+import type { Module } from '../../types/api';
+import { alertApiError, alertSuccess } from '../../utils/alerts';
+import { IMAGE_ACCEPT, imageFile, MAX_ICON_SIZE } from '../../utils/imageFile';
+import { requiredString } from '../../utils/validation';
+import LayoutAdmin from '../LayoutAdmin/LayoutAdmin';
 
 const AddLesson = () => {
-
     const [modules, setModules] = useState<Module[]>([]);
     const [loading, setLoading] = useState(false);
 
@@ -20,12 +19,17 @@ const AddLesson = () => {
     const schema = z.object({
         name: requiredString('El nombre de la lección es requerido'),
         module: requiredString('Debe de elegir un módulo'),
-        icon: imageFile('el ícono', MAX_ICON_SIZE)
+        icon: imageFile('el ícono', MAX_ICON_SIZE),
     });
 
     // initialize the React Hook Form methods
-    const { register, handleSubmit, reset, formState: { errors } } = useForm({
-        resolver: zodResolver(schema)
+    const {
+        register,
+        handleSubmit,
+        reset,
+        formState: { errors },
+    } = useForm({
+        resolver: zodResolver(schema),
     });
     type FormValues = z.output<typeof schema>;
 
@@ -47,60 +51,70 @@ const AddLesson = () => {
         }
     };
 
-    const init = async () => {
+    const init = useCallback(async () => {
         try {
             const res = await getModules();
             setModules(res);
         } catch (error) {
             alertApiError(error, 'No se cargaron los módulos. Intente de nuevo.');
         }
-    }
+    }, []);
 
     useEffect(() => {
         init();
-    }, [])
+    }, [init]);
 
     // shows the validation error of the inputs
-    const errorValidator = (messageError: string | undefined) => (
-        <p style={{ color: '#ff0000' }}>{messageError}</p>
-    )
+    const errorValidator = (messageError: string | undefined) => <p style={{ color: '#ff0000' }}>{messageError}</p>;
 
     // form structure
     const signInForm = () => (
         <form className='flex flex-col gap-13 justify-center items-center mb-4' onSubmit={handleSubmit(clickSubmit)}>
             <div className='w-full sm:w-2/5 flex flex-col'>
-                <label htmlFor="iconFile">Icono
-                </label>
-                <input type='file' accept={IMAGE_ACCEPT} {...register('icon')} id='iconFile' className='' data-testid='inputFileIcon' />
+                <label htmlFor='iconFile'>Icono</label>
+                <input
+                    type='file'
+                    accept={IMAGE_ACCEPT}
+                    {...register('icon')}
+                    id='iconFile'
+                    className=''
+                    data-testid='inputFileIcon'
+                />
                 {errors.icon && errorValidator(errors.icon.message)}
             </div>
             <div className='w-full sm:w-2/5 flex flex-col'>
-                <label>Nombre de la lección</label>
-                <input type="text" {...register('name')} className='dark:bg-gray-800' data-testid='inputName' />
+                <label htmlFor='name'>Nombre de la lección</label>
+                <input
+                    type='text'
+                    id='name'
+                    {...register('name')}
+                    className='dark:bg-gray-800'
+                    data-testid='inputName'
+                />
                 {errors.name && errorValidator(errors.name.message)}
             </div>
             <div className='w-full sm:w-2/5 flex flex-col'>
-                <label>Módulo</label>
-                <select {...register('module')} className='dark:bg-gray-800' >
+                <label htmlFor='module'>Módulo</label>
+                <select id='module' {...register('module')} className='dark:bg-gray-800'>
                     <option value=''>Selecciona Módulo</option>
-                    {modules && modules.map((c, i) => (
-                        <option key={i} value={c._id}>{c.name}</option>
+                    {modules?.map((c) => (
+                        <option key={c._id} value={c._id}>
+                            {c.name}
+                        </option>
                     ))}
                 </select>
                 {errors.module && errorValidator(errors.module.message)}
             </div>
-            {/* <NavLink to='/admin/dashboard'>
-                <button type='button' className="btn btn-danger ms-4 me-4">Regresar</button>
-            </NavLink> */}
-            <input type='submit' className="w-36 p-3 rounded-xl bg-bookmark-cyan-500 hover:bg-bookmark-cyan-400 text-white font-bold cursor-pointer" value="Crear" />
+            <input
+                type='submit'
+                className='w-36 p-3 rounded-xl bg-bookmark-cyan-500 hover:bg-bookmark-cyan-400 text-white font-bold cursor-pointer'
+                value='Crear'
+            />
         </form>
-    )
+    );
 
     // shows loading when submit is executing
-    const showLoading = () =>
-        loading && (
-            <Spinner />
-        )
+    const showLoading = () => loading && <Spinner />;
 
     return (
         <LayoutAdmin>
@@ -114,7 +128,7 @@ const AddLesson = () => {
                 </div>
             </div>
         </LayoutAdmin>
-    )
-}
+    );
+};
 
 export default AddLesson;

@@ -30,9 +30,12 @@
     "preview": "vite preview",
     "test:run": "vitest run",
     "cypress:run": "cypress run",
-    "typecheck": "tsc && tsc -p cypress"
+    "typecheck": "tsc && tsc -p cypress",
+    "lint": "biome check .",
+    "format": "biome check --write ."
   },
   "devDependencies": {
+    "@biomejs/biome": "2.6.4",
     "@tailwindcss/vite": "^4.3.5",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/jest-dom": "^8.0.0",

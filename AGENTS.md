@@ -7,7 +7,7 @@ Web application to teach Ecuadorian Sign Language (LSEC) through microlearning. 
 
 ## Current state (update as phases complete)
 
-- Phases 0–6 done. Next: phase 7, quality and release. TypeScript (strict), React 19, Vite 8, pnpm, Node 26, React Router 8 (declarative mode), TanStack Query 5, Tailwind 4 (`@tailwindcss/vite`), react-hook-form + zod 4, Vitest + Testing Library, Cypress 16. Works against API `v3.0.0`.
+- Phases 0–6 done; phase 7 done except the release (`release/4.0.0`, tag `v4.0.0`). TypeScript (strict), React 19, Vite 8, pnpm, Node 26, React Router 8 (declarative mode), TanStack Query 5, Tailwind 4 (`@tailwindcss/vite`), react-hook-form + zod 4, Vitest + Testing Library, Cypress 16, Biome, GitHub Actions. Works against API `v3.0.0`.
 - Target: Node 26, pnpm, Vite, Docker, React 19, TanStack Query, Tailwind 4 without MUI or twin.macro, zod, Vitest, Biome, TypeScript (strict).
 - Phase order: 0 baseline → 1 pnpm + cleanup → 2 Vite + Vitest → 3 Docker → 4 API 3.0 → 5 libraries → 6 TypeScript → 7 quality + release. Do not jump ahead.
 - Out of scope: refresh token, cookies, API versioning and gamification, which belong to `docs/PLAN-EVOLUCION.md` in the API repo.
@@ -20,6 +20,7 @@ pnpm dev               # Vite dev server (port 3000)
 pnpm build             # production build into ./dist
 pnpm preview           # serve ./dist on port 3000
 pnpm typecheck         # tsc on src/ and cypress/
+pnpm lint              # Biome: lint + format check (pnpm format applies the fixes)
 pnpm test:run          # Vitest, single run (pnpm test = watch mode)
 pnpm cypress:run       # E2E tests (headless); cypress:open for the UI. See "E2E tests" below
 
@@ -45,7 +46,7 @@ The API runs from its own repository. Its local `.env` uses `PORT=3000`, which c
 
 Packages with install scripts must be declared in `allowBuilds` (`pnpm-workspace.yaml`).
 
-Baseline: 18 tests fail, all from before the modernization (see phase 0 in the plan): do not treat them as regressions, but do not add new ones.
+All Vitest tests pass, without the API: keep it that way (CI runs `pnpm lint`, `pnpm typecheck`, `pnpm build`, `pnpm test:run` and the Cypress specs on every push and PR).
 
 Environment variables: `VITE_API_URL` (`<server>/api`, see `.env.example`), read only in `src/config.ts`. Vite embeds it at build time.
 
@@ -53,7 +54,7 @@ Environment variables: `VITE_API_URL` (`<server>/api`, see `.env.example`), read
 
 ```
 src/index.tsx      entry point (loaded from /index.html): QueryClient, AuthProvider and Routes
-src/routes/        Routes.tsx and guards (Private/Public + Student/Admin) that wrap the page element
+src/routes/        Routes.tsx (pages loaded with React.lazy, except the landing page) and guards (Private/Public + Student/Admin) that wrap the page element
 src/auth/          session.ts (only module that touches localStorage 'user'/'auth'), AuthProvider, useAuth
 src/api/           requestMethods (apiClient + interceptors), errors (apiErrorMessage), apiCallsUser, apiCallsAdmin
 src/utils/         validation (zod helpers for required fields), imageFile (zod rule with the API upload limits), alerts (sweetalert2 notices), shuffle
@@ -75,7 +76,8 @@ Domain: `Module` → has `Lesson`s → each lesson has `Microlearning`s (learnin
 - Pages do not handle 401: the `apiClient` interceptor ends the session and the route guards redirect.
 - Forms validate with zod and `zodResolver`. Use the helpers in `src/utils/validation.ts` for required fields, and `imageFile(...)` with `IMAGE_ACCEPT` from `src/utils/imageFile.ts` for file inputs (it gives the selected `File`). Type the form values with `z.output<typeof schema>`.
 - All API calls go through `src/api/`; pages do not call axios directly.
-- Match the style of the surrounding file (4-space indentation).
+- Formatting and lint are Biome's (`pnpm format`): 4-space indentation, single quotes, 120 columns. Fix lint findings rather than disabling rules; no `console.*` in `src/`.
+- Loaders called from `useEffect` are `useCallback`s with their real dependencies (see `UpdateLesson.tsx`); list items use `_id` as `key`.
 
 ## Git
 
@@ -100,3 +102,4 @@ Domain: `Module` → has `Lesson`s → each lesson has `Microlearning`s (learnin
 - Chart.js 4 only draws what is registered: `Progress.tsx` registers `ArcElement`, `Legend`, `Title` and `Tooltip`; a new chart type needs its own elements.
 - `StrictMode` runs effects twice in development (React 18+), so data loads can show two requests in the dev server; production runs them once.
 - Cypress needs the API's `/api/testing/admin` route (in the API's `develop` since its PR #5, not in `v3.0.0`): the public signup only creates students.
+- `src/setupTests.ts` mocks `lottie-react` (lottie-web needs a canvas, which jsdom lacks) and `window.matchMedia` (sweetalert2 uses it).

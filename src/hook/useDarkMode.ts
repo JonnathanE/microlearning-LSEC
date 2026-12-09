@@ -6,7 +6,6 @@ export type Theme = 'light' | 'dark';
  * Applies the theme to <html> and remembers it. Returns the theme to switch to and the setter.
  */
 export default function useDarkMode() {
-
     const [theme, setTheme] = useState<Theme>(localStorage.theme === 'dark' ? 'dark' : 'light');
     const colorTheme: Theme = theme === 'dark' ? 'light' : 'dark';
 

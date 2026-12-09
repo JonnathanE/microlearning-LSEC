@@ -1,13 +1,10 @@
-import '@testing-library/jest-dom'
+import '@testing-library/jest-dom';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
-import {
-    QueryClient,
-    QueryClientProvider,
-} from '@tanstack/react-query';
 import ShowModules from './ShowModules';
 
-const queryClient = new QueryClient()
+const queryClient = new QueryClient();
 
 beforeEach(() => {
     render(
@@ -15,14 +12,12 @@ beforeEach(() => {
             <MemoryRouter>
                 <ShowModules />
             </MemoryRouter>
-        </QueryClientProvider>
-    )
-})
+        </QueryClientProvider>,
+    );
+});
 
 describe('<ShowModules />', () => {
-
     test('CP18 render show modules', () => {
-        screen.getByText('Crear Módulo')
+        screen.getByText('Crear Módulo');
     });
-
 });

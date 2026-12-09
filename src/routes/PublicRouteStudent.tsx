@@ -7,6 +7,6 @@ const PublicRouteStudent = ({ children }: { children: ReactNode }) => {
     const auth = useAuth();
 
     return !auth.isLogged() ? children : <Navigate to='/' replace />;
-}
+};
 
 export default PublicRouteStudent;

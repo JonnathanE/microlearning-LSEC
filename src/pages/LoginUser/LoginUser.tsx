@@ -1,22 +1,23 @@
+import { zodResolver } from '@hookform/resolvers/zod';
+import { Lottie } from 'lottie-react';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
+import { NavLink, useLocation, useNavigate } from 'react-router';
 import { z } from 'zod';
-import { requiredString, requiredEmail } from '../../utils/validation';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { useNavigate, useLocation, NavLink } from 'react-router';
-import useAuth from '../../auth/useAuth';
+import animationBg from '../../animation/85795-man-and-woman-say-hi.json';
 import { loginUser } from '../../api/apiCallsUser';
 import { apiErrorMessage } from '../../api/errors';
-import { Lottie } from "lottie-react";
-import animationBg from '../../animation/85795-man-and-woman-say-hi.json';
+import useAuth from '../../auth/useAuth';
+import Alert from '../../components/Alert/Alert';
 
 import Loader from '../../components/Loader/Loader';
 import Modal from '../../components/Modal/Modal';
-import Alert from '../../components/Alert/Alert';
+import { requiredEmail, requiredString } from '../../utils/validation';
+
 // import ToggleDarkMode from '../../components/ToggleDarkMode/ToggleDarkMode';
 
-import lockIcon from '../../img/lock.svg';
 import emailIcon from '../../img/email.svg';
+import lockIcon from '../../img/lock.svg';
 
 const LoginUser = () => {
     // state
@@ -26,18 +27,24 @@ const LoginUser = () => {
     const auth = useAuth();
     const navigate = useNavigate();
     const location = useLocation();
-    const previusObjectUrl = location.state?.from;
-
+    const previousUrl = location.state?.from;
 
     // zod schema to validate inputs
     const schema = z.object({
-        email: requiredEmail('El correo electrónico es un campo obligatorio', 'El correo electrónico debe ser un correo electrónico válido'),
+        email: requiredEmail(
+            'El correo electrónico es un campo obligatorio',
+            'El correo electrónico debe ser un correo electrónico válido',
+        ),
         password: requiredString('La contraseña es un campo requerido'),
     });
 
     // initialize the React Hook Form methods
-    const { register, handleSubmit, formState: { errors } } = useForm({
-        resolver: zodResolver(schema)
+    const {
+        register,
+        handleSubmit,
+        formState: { errors },
+    } = useForm({
+        resolver: zodResolver(schema),
     });
     type FormValues = z.output<typeof schema>;
 
@@ -48,7 +55,7 @@ const LoginUser = () => {
         try {
             const res = await loginUser(data);
             auth.login(res);
-            navigate(previusObjectUrl || '/learn')
+            navigate(previousUrl || '/learn');
         } catch (error) {
             setError(apiErrorMessage(error, 'No se pudo conectar con el servidor. Intente de nuevo.'));
             setLoading(false);
@@ -56,39 +63,59 @@ const LoginUser = () => {
     };
 
     // shows the validation error of the inputs
-    const errorValidator = (messageError: string | undefined) => (
-        <p style={{ color: '#ff0000' }}>{messageError}</p>
-    )
+    const errorValidator = (messageError: string | undefined) => <p style={{ color: '#ff0000' }}>{messageError}</p>;
 
     // form structure
     const signInForm = () => (
         <form onSubmit={handleSubmit(clickSubmit)}>
             <div className='pt-6'>
-                <label className="font-light text-gray-800 dark:text-white">Correo electrónico</label>
+                <label htmlFor='email' className='font-light text-gray-800 dark:text-white'>
+                    Correo electrónico
+                </label>
                 <div className='flex overflow-hidden items-center mt-2 w-full rounded-lg border border-gray-400 transition-all focus-within:shadow-lg focus-within:border-bookmark-cyan-500'>
                     <div className='flex justify-center items-center pl-6'>
                         <img src={emailIcon} alt='correo icono' className='w-6 h-6 pointer-events-none' />
                     </div>
-                    <input type="email" {...register('email')} className='px-4 py-4.5 w-full focus:outline-hidden font-light border-0 focus:ring-0 dark:bg-gray-800' aria-label='email' />
+                    <input
+                        type='email'
+                        id='email'
+                        {...register('email')}
+                        className='px-4 py-4.5 w-full focus:outline-hidden font-light border-0 focus:ring-0 dark:bg-gray-800'
+                        aria-label='email'
+                    />
                 </div>
                 {errors.email && errorValidator(errors.email.message)}
             </div>
             <div className='pt-6'>
-                <label className="font-light text-gray-800 dark:text-white">Contraseña</label>
+                <label htmlFor='password' className='font-light text-gray-800 dark:text-white'>
+                    Contraseña
+                </label>
                 <div className='flex overflow-hidden items-center mt-2 w-full rounded-lg border border-gray-400 transition-all focus-within:shadow-lg focus-within:border-bookmark-cyan-500'>
                     <div className='flex justify-center items-center pl-6'>
                         <img src={lockIcon} alt='contraseña icono' className='w-6 h-6 pointer-events-none' />
                     </div>
-                    <input type="password" {...register('password')} className='px-4 py-4.5 w-full focus:outline-hidden font-light border-0 focus:ring-0 dark:bg-gray-800' aria-label='password' />
+                    <input
+                        type='password'
+                        id='password'
+                        {...register('password')}
+                        className='px-4 py-4.5 w-full focus:outline-hidden font-light border-0 focus:ring-0 dark:bg-gray-800'
+                        aria-label='password'
+                    />
                 </div>
                 {errors.password && errorValidator(errors.password.message)}
             </div>
 
             <div className='pt-8'>
-                <input type='submit' className="py-4 px-8 w-full text-white bg-bookmark-cyan-500 rounded-lg shadow-lg hover:bg-bookmark-cyan-400 focus:ring-4 focus:ring-cyan-100 focus:outline-hidden" value='Iniciar sesión' aria-label='iniciar sesion' data-testid='form-login-button' />
+                <input
+                    type='submit'
+                    className='py-4 px-8 w-full text-white bg-bookmark-cyan-500 rounded-lg shadow-lg hover:bg-bookmark-cyan-400 focus:ring-4 focus:ring-cyan-100 focus:outline-hidden'
+                    value='Iniciar sesión'
+                    aria-label='iniciar sesion'
+                    data-testid='form-login-button'
+                />
             </div>
         </form>
-    )
+    );
 
     // shows loading when submit is executing
     const showLoading = () =>
@@ -96,11 +123,10 @@ const LoginUser = () => {
             <Modal>
                 <Loader />
             </Modal>
-        )
+        );
 
     return (
         <div className='flex justify-between min-h-screen font-sans text-gray-900 dark:text-white dark:bg-gray-800'>
-
             {showLoading()}
 
             <div className='hidden relative w-1/2 lg:flex text-center'>
@@ -109,34 +135,39 @@ const LoginUser = () => {
 
             <div className='flex-1 mx-auto max-w-2xl'>
                 <div className='flex flex-col px-8 pt-10 lg:px-14 xl:px-24'>
-                    <NavLink end to='/' className='text-3xl md:text-4xl font-bold tracking-wide dark:text-white self-center md:self-end'>
+                    <NavLink
+                        end
+                        to='/'
+                        className='text-3xl md:text-4xl font-bold tracking-wide dark:text-white self-center md:self-end'
+                    >
                         LS<span className='text-bookmark-cyan-500'>EC</span>
                     </NavLink>
                     {/* <div className='pt-5 self-center md:self-end'>
                         <ToggleDarkMode />
                     </div> */}
                     <div className='pt-20 pb-6'>
-                        <h1 className="text-3xl font-bold tracking-wide leading-loose whitespace-nowrap">
-                            Hola 👋
-                        </h1>
-                        <span className="font-light text-gray-500 dark:text-gray-400">
-                            Bienvenid@ de nuevo.
-                        </span>
+                        <h1 className='text-3xl font-bold tracking-wide leading-loose whitespace-nowrap'>Hola 👋</h1>
+                        <span className='font-light text-gray-500 dark:text-gray-400'>Bienvenid@ de nuevo.</span>
 
-                        {error && <div className='pt-5'><Alert severity='error'>{error}</Alert></div>}
+                        {error && (
+                            <div className='pt-5'>
+                                <Alert severity='error'>{error}</Alert>
+                            </div>
+                        )}
 
                         {signInForm()}
 
-                        <div className="pt-4">
-                            <div className="font-light text-center text-gray-500 dark:text-gray-400">
-                                ¿No tienes una cuenta? <NavLink to='/signup' className="font-normal text-teal-500 hover:text-teal-600">
+                        <div className='pt-4'>
+                            <div className='font-light text-center text-gray-500 dark:text-gray-400'>
+                                ¿No tienes una cuenta?{' '}
+                                <NavLink to='/signup' className='font-normal text-teal-500 hover:text-teal-600'>
                                     Regístrate
                                 </NavLink>
                             </div>
-                            <div
-                                className="flex flex-wrap gap-y-2 justify-between items-center pt-14 text-center whitespace-nowrap"
-                            >
-                                <span className="flex-1 text-gray-500 dark:text-gray-400">© 2021 JEDE. All rights reserved.</span>
+                            <div className='flex flex-wrap gap-y-2 justify-between items-center pt-14 text-center whitespace-nowrap'>
+                                <span className='flex-1 text-gray-500 dark:text-gray-400'>
+                                    © 2021 JEDE. All rights reserved.
+                                </span>
                                 {/* <span className="flex flex-1 justify-center items-center space-x-1">
                                     <a href="#" className="text-gray-500 hover:text-gray-600">Terms of Service</a>
                                     <span className="text-gray-500">&#183;</span>
@@ -148,7 +179,7 @@ const LoginUser = () => {
                 </div>
             </div>
         </div>
-    )
-}
+    );
+};
 
 export default LoginUser;

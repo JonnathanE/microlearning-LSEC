@@ -8,6 +8,6 @@ const PrivateRouteAdmin = ({ children }: { children: ReactNode }) => {
     const location = useLocation();
 
     return auth.isAdmin() ? children : <Navigate to='/admin/signin' state={{ from: location }} replace />;
-}
+};
 
 export default PrivateRouteAdmin;

@@ -1,18 +1,17 @@
-import { useState, useEffect } from 'react';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useCallback, useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
-import type { Lesson, Module } from '../../types/api';
-import { requiredString } from '../../utils/validation';
-import { imageFile, IMAGE_ACCEPT } from '../../utils/imageFile';
-import { zodResolver } from '@hookform/resolvers/zod';
 // import { NavLink } from 'react-router';
-import { getLessons, addCard } from '../../api/apiCallsAdmin';
-import { alertSuccess, alertApiError } from '../../utils/alerts';
-import LayoutAdmin from '../LayoutAdmin/LayoutAdmin';
+import { addCard, getLessons } from '../../api/apiCallsAdmin';
 import Spinner from '../../components/Spinner/Spinner';
+import type { Lesson, Module } from '../../types/api';
+import { alertApiError, alertSuccess } from '../../utils/alerts';
+import { IMAGE_ACCEPT, imageFile } from '../../utils/imageFile';
+import { requiredString } from '../../utils/validation';
+import LayoutAdmin from '../LayoutAdmin/LayoutAdmin';
 
 const AddCard = () => {
-
     const [lessons, setLessons] = useState<Lesson<Module>[]>([]);
     const [loading, setLoading] = useState(false);
 
@@ -22,12 +21,17 @@ const AddCard = () => {
         lesson: requiredString('Debe de elegir la lección a la que pertenece'),
         correctAnswer: requiredString('Debe de ingresar la respuesta correcta a evaluar'),
         wrongAnswer: requiredString('Debe de ingresar una respuesta incorrecta o alterantiva'),
-        gif: imageFile('el GIF')
+        gif: imageFile('el GIF'),
     });
 
     // initialize the React Hook Form methods
-    const { register, handleSubmit, reset, formState: { errors } } = useForm({
-        resolver: zodResolver(schema)
+    const {
+        register,
+        handleSubmit,
+        reset,
+        formState: { errors },
+    } = useForm({
+        resolver: zodResolver(schema),
     });
     type FormValues = z.output<typeof schema>;
 
@@ -51,70 +55,91 @@ const AddCard = () => {
         }
     };
 
-    const loadLessons = async () => {
+    const loadLessons = useCallback(async () => {
         try {
             const res = await getLessons();
             setLessons(res);
         } catch (error) {
             alertApiError(error, 'No se cargaron las lecciones. Intente de nuevo.');
         }
-    }
+    }, []);
 
     useEffect(() => {
         loadLessons();
-    }, [])
+    }, [loadLessons]);
 
     // shows the validation error of the inputs
-    const errorValidator = (messageError: string | undefined) => (
-        <p style={{ color: '#ff0000' }}>{messageError}</p>
-    )
+    const errorValidator = (messageError: string | undefined) => <p style={{ color: '#ff0000' }}>{messageError}</p>;
 
     // form structure
     const signInForm = () => (
         <form className='flex flex-col gap-6 justify-center items-center mb-4' onSubmit={handleSubmit(clickSubmit)}>
             <div className='w-full sm:w-2/5 flex flex-col'>
-                <label>Pregunta</label>
-                <input type="text" {...register('question')} className='dark:bg-gray-800' data-testid='inputQuestion' />
+                <label htmlFor='question'>Pregunta</label>
+                <input
+                    type='text'
+                    id='question'
+                    {...register('question')}
+                    className='dark:bg-gray-800'
+                    data-testid='inputQuestion'
+                />
                 {errors.question && errorValidator(errors.question.message)}
             </div>
             <div className='w-full sm:w-2/5 flex flex-col'>
-                <label>Lección</label>
-                <select {...register('lesson')} className='dark:bg-gray-800' >
+                <label htmlFor='lesson'>Lección</label>
+                <select id='lesson' {...register('lesson')} className='dark:bg-gray-800'>
                     <option value=''>Selecciona una Lección</option>
-                    {lessons && lessons.map((c, i) => (
-                        <option key={i} value={c._id}>{c.name}</option>
+                    {lessons?.map((c) => (
+                        <option key={c._id} value={c._id}>
+                            {c.name}
+                        </option>
                     ))}
                 </select>
                 {errors.lesson && errorValidator(errors.lesson.message)}
             </div>
             <div className='w-full sm:w-2/5 flex flex-col'>
-                <label>Restpuesta correcta</label>
-                <input type="text" {...register('correctAnswer')} className='dark:bg-gray-800' data-testid='inputCorrectAnswer' />
+                <label htmlFor='correctAnswer'>Respuesta correcta</label>
+                <input
+                    type='text'
+                    id='correctAnswer'
+                    {...register('correctAnswer')}
+                    className='dark:bg-gray-800'
+                    data-testid='inputCorrectAnswer'
+                />
                 {errors.correctAnswer && errorValidator(errors.correctAnswer.message)}
             </div>
             <div className='w-full sm:w-2/5 flex flex-col'>
-                <label>Respuesta incorrecta</label>
-                <input type="text" {...register('wrongAnswer')} className='dark:bg-gray-800' data-testid='inputWrongAnswer' />
+                <label htmlFor='wrongAnswer'>Respuesta incorrecta</label>
+                <input
+                    type='text'
+                    id='wrongAnswer'
+                    {...register('wrongAnswer')}
+                    className='dark:bg-gray-800'
+                    data-testid='inputWrongAnswer'
+                />
                 {errors.wrongAnswer && errorValidator(errors.wrongAnswer.message)}
             </div>
             <div className='w-full sm:w-2/5 flex flex-col'>
-                <label htmlFor="gifFile">Gif
-                </label>
-                <input type='file' accept={IMAGE_ACCEPT} {...register('gif')} id='gifFile' className='dark:bg-gray-800' />
+                <label htmlFor='gifFile'>Gif</label>
+                <input
+                    type='file'
+                    accept={IMAGE_ACCEPT}
+                    {...register('gif')}
+                    id='gifFile'
+                    className='dark:bg-gray-800'
+                />
                 {errors.gif && errorValidator(errors.gif.message)}
             </div>
-            {/* <NavLink to='/admin/dashboard'>
-                <button type='button' className="btn btn-danger ms-4 me-4">Regresar</button>
-            </NavLink> */}
-            <input type='submit' className="w-36 p-3 rounded-xl bg-bookmark-cyan-500 hover:bg-bookmark-cyan-400 text-white font-bold cursor-pointer" value='Crear' />
+            <input
+                type='submit'
+                className='w-36 p-3 rounded-xl bg-bookmark-cyan-500 hover:bg-bookmark-cyan-400 text-white font-bold cursor-pointer'
+                value='Crear'
+            />
         </form>
-    )
+    );
 
     // shows loading when submit is executing
-    const showLoading = () =>
-        loading && (
-            <Spinner />
-        )
+    const showLoading = () => loading && <Spinner />;
 
     return (
         <LayoutAdmin>
@@ -128,7 +153,7 @@ const AddCard = () => {
                 </div>
             </div>
         </LayoutAdmin>
-    )
-}
+    );
+};
 
 export default AddCard;

@@ -1,12 +1,14 @@
-import { render, screen, fireEvent } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import useClickAway from './useClickAway';
 
 const Box = ({ onClickAway }: { onClickAway: () => void }) => {
     const ref = useClickAway(onClickAway);
     return (
         <>
-            <div ref={ref}><button>dentro</button></div>
-            <button>fuera</button>
+            <div ref={ref}>
+                <button type='button'>dentro</button>
+            </div>
+            <button type='button'>fuera</button>
         </>
     );
 };

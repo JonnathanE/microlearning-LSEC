@@ -1,5 +1,5 @@
 import type { z } from 'zod';
-import { requiredString, requiredEmail, positiveInteger } from './validation';
+import { positiveInteger, requiredEmail, requiredString } from './validation';
 
 const validate = (schema: z.ZodType, value: unknown) => {
     const result = schema.safeParse(value);

@@ -1,13 +1,10 @@
-import '@testing-library/jest-dom'
+import '@testing-library/jest-dom';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
-import {
-    QueryClient,
-    QueryClientProvider,
-} from '@tanstack/react-query';
 import ShowUsers from './ShowUsers';
 
-const queryClient = new QueryClient()
+const queryClient = new QueryClient();
 
 beforeEach(() => {
     render(
@@ -15,14 +12,12 @@ beforeEach(() => {
             <MemoryRouter>
                 <ShowUsers />
             </MemoryRouter>
-        </QueryClientProvider>
-    )
-})
+        </QueryClientProvider>,
+    );
+});
 
 describe('<ShowUsers />', () => {
-
     test('CP28 render show users', () => {
-        screen.getByText('Crear Módulo')
+        screen.getByText('Crear Módulo');
     });
-
 });

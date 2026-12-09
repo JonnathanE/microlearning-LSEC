@@ -1,13 +1,10 @@
-import '@testing-library/jest-dom'
+import '@testing-library/jest-dom';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { render, screen } from '@testing-library/react';
-import {
-    QueryClient,
-    QueryClientProvider,
-} from '@tanstack/react-query';
-import Home from './Home';
 import { MemoryRouter } from 'react-router';
+import Home from './Home';
 
-const queryClient = new QueryClient()
+const queryClient = new QueryClient();
 
 beforeEach(() => {
     render(
@@ -15,14 +12,12 @@ beforeEach(() => {
             <MemoryRouter>
                 <Home />
             </MemoryRouter>
-        </QueryClientProvider>
-    )
-})
+        </QueryClientProvider>,
+    );
+});
 
 describe('<Home />', () => {
-
     test('CP30 renders content', () => {
-        screen.getByText('Iniciar Sesión')
+        screen.getByText(/El éxito requiere de persistencia/);
     });
-
 });

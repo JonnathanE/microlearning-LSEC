@@ -1,13 +1,10 @@
-import '@testing-library/jest-dom'
+import '@testing-library/jest-dom';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
-import {
-    QueryClient,
-    QueryClientProvider,
-} from '@tanstack/react-query';
 import ShowCards from './ShowCards';
 
-const queryClient = new QueryClient()
+const queryClient = new QueryClient();
 
 beforeEach(() => {
     render(
@@ -15,14 +12,12 @@ beforeEach(() => {
             <MemoryRouter>
                 <ShowCards />
             </MemoryRouter>
-        </QueryClientProvider>
-    )
-})
+        </QueryClientProvider>,
+    );
+});
 
 describe('<ShowCards />', () => {
-
     test('CP47 render show card', () => {
-        screen.getByText('Crear Módulo')
+        screen.getByText('Crear Módulo');
     });
-
 });
