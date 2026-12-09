@@ -1,101 +1,117 @@
 # Microlearning LSEC
 
-The following project is a web application dedicated to teaching Ecuadorian sign language through microlearning.
+A web application to teach Ecuadorian Sign Language (LSEC) through microlearning.
 
-The project is built in React. The API are below:
+The project is built with React and TypeScript. The API is in its own repository:
 
 - API: https://github.com/JonnathanE/api-microlearning-LSEC
-- DEMO: https://learn-lsec.herokuapp.com/
 
-## Screenshot
+## About this version
 
-![FireShot Capture 016 - LSEC App - react-web-jede herokuapp com](https://user-images.githubusercontent.com/33469147/184988559-4c83d403-7fc6-4ccb-974b-2333bca5ff79.png)
+This is a new, modernized version of the project, which was originally built as a university thesis.
 
-![image](https://user-images.githubusercontent.com/33469147/184989020-80b9cb5c-4f47-4453-a26f-dbb858644e79.png)
+The original thesis version is preserved unchanged in the [`master-legacy`](https://github.com/JonnathanE/microlearning-LSEC/tree/master-legacy) branch and the [`v-tesis`](https://github.com/JonnathanE/microlearning-LSEC/tree/v-tesis) tag.
 
-![image](https://user-images.githubusercontent.com/33469147/184989122-dff64906-d2dc-45f7-8409-163aac31c627.png)
+## Screenshots
 
+![Landing page](https://user-images.githubusercontent.com/33469147/184988559-4c83d403-7fc6-4ccb-974b-2333bca5ff79.png)
 
+![Lessons of a student](https://user-images.githubusercontent.com/33469147/184989020-80b9cb5c-4f47-4453-a26f-dbb858644e79.png)
+
+![Administration dashboard](https://user-images.githubusercontent.com/33469147/184989122-dff64906-d2dc-45f7-8409-163aac31c627.png)
 
 ## Tech Stack
 
-**Client:** React, Vite, Tailwind
+**Client:** React 19, TypeScript, Vite, React Router, TanStack Query, Tailwind CSS 4, react-hook-form + zod
 
-**Server:** Node, Express, MongoDB
+**Server:** Node 26, TypeScript, Express 5, MongoDB (see the API repository)
 
+**Tooling:** pnpm, Vitest + Testing Library, Cypress, Biome, Docker
+
+## Requirements
+
+- Node.js 26 (see `.nvmrc`)
+- pnpm 12 (`npm install -g pnpm@12`)
+- Docker with Docker Compose, to run the app or the API in containers
+- The [API](https://github.com/JonnathanE/api-microlearning-LSEC), running on `http://localhost:5000`
 
 ## Environment Variables
 
-To run this project, you will need to add the following environment variables to your .env file
+Copy `.env.example` to `.env`:
 
-`VITE_API_URL` = (the backend server url: serverURL/api). Copy `.env.example` to `.env`.
+```bash
+cp .env.example .env
+```
 
-Vite embeds this value at build time.
-    
+| Variable | Description |
+|---|---|
+| `VITE_API_URL` | URL of the API, ending in `/api` (e.g. `http://localhost:5000/api`) |
+
+Vite embeds the value in the code at build time: changing it requires a new build.
+
+The API must allow the frontend's origin in its `CORS_ORIGINS` (`http://localhost:3000` by default).
 
 ## Run Locally
 
-Clone the project
-
 ```bash
-  git clone https://github.com/JonnathanE/microlearning-LSEC.git
+git clone https://github.com/JonnathanE/microlearning-LSEC.git
+cd microlearning-LSEC
+pnpm install
+pnpm dev        # http://localhost:3000
 ```
 
-Go to the project directory
+Set `CYPRESS_INSTALL_BINARY=0` before `pnpm install` to skip downloading Cypress.
+
+The API runs from its own repository. Start it on port 5000 so that it does not clash with the frontend:
 
 ```bash
-  cd microlearning-LSEC
+# in the API repository
+PORT=5000 docker compose up -d
 ```
-
-Install dependencies
-
-```bash
-  pnpm install
-```
-
-Start the development server
-
-```bash
-  pnpm dev
-```
-  
-
 
 ## Run with Docker
 
-The API runs from its own repository and must be reachable at `http://localhost:5000`.
-
 ```bash
-  # Development server with hot reload on http://localhost:3000
-  docker compose up --build web
+# Development server with hot reload on http://localhost:3000
+docker compose up --build web
 
-  # Production image (nginx) on http://localhost:8080
-  docker compose --profile prod up --build web-prod
+# Production image (nginx) on http://localhost:8080
+docker compose --profile prod up --build web-prod
 ```
 
-`VITE_API_URL` defaults to `http://localhost:5000/api`. For the production image it is a build argument, so changing it requires rebuilding.
+`VITE_API_URL` defaults to `http://localhost:5000/api`. For the production image it is a build argument (`--build-arg VITE_API_URL=...`), so changing it requires rebuilding.
 
-## Available Scripts
+## Running Tests
 
-In the project directory, you can run:
+Unit and component tests (Vitest):
 
-### `pnpm dev`
+```bash
+pnpm test        # watch mode
+pnpm test:run    # single run
+```
 
-Runs the app in development mode with Vite.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+End-to-end tests (Cypress) need the API in test mode, which exposes `/api/testing` and does not upload files to Cloudinary, and the production build of the frontend:
 
-### `pnpm test`
+```bash
+# in the API repository
+NODE_ENV=test PORT=5000 docker compose up -d
 
-Runs Vitest in watch mode. `pnpm test:run` runs the suite once.
+# here
+pnpm build
+pnpm preview          # in another terminal, on http://localhost:3000
+pnpm cypress:run      # or pnpm cypress:open for the interactive runner
+```
 
-### `pnpm build`
+Run them against `pnpm preview` rather than `pnpm dev`: with the dev server, the browser stops loading pages after about ten tests in the same spec.
 
-Builds the app for production into the `dist` folder.
+## Lint, Types and Build
 
-### `pnpm preview`
+```bash
+pnpm lint        # Biome: lint and format check
+pnpm format      # Biome: apply the fixes and formatting
+pnpm typecheck   # TypeScript, for src/ and cypress/
+pnpm build       # production build into dist/
+pnpm preview     # serve dist/ on http://localhost:3000
+```
 
-Serves the production build locally on port 3000.
-
-### `pnpm cypress:open`
-
-Open Cypress to perform e2e testing. To do this you must run `pnpm dev`.
+GitHub Actions runs the lint, the type check, the build and the Vitest suite on every push and pull request, and the Cypress specs against the API's `develop` branch.
