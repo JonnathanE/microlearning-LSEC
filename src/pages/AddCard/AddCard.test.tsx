@@ -21,7 +21,6 @@ describe('<AddCard />', () => {
         component.getByText('Respuesta correcta');
         component.getByText('Respuesta incorrecta');
         component.getByText('Gif');
-        component.getByText('Regresar');
         component.getByText('Crear');
     });
 
@@ -44,10 +43,5 @@ describe('<AddCard />', () => {
         expect(inputName.value).toBe('');
         fireEvent.change(inputName, { target: { value: 'Name' } });
         expect(inputName.value).toBe('Name');
-    });
-
-    test('CP52 clicking the button regresar', () => {
-        const btnCrear = component.getByText('Regresar');
-        fireEvent.click(btnCrear);
     });
 });

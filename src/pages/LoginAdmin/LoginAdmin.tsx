@@ -66,7 +66,7 @@ const LoginAdmin = () => {
         <form onSubmit={handleSubmit(clickSubmit)}>
             <div>
                 <label htmlFor='email' className='font-light text-gray-800 dark:text-white'>
-                    Correo electrótrico
+                    Correo electrónico
                 </label>
                 <div className='flex overflow-hidden items-center mt-2 w-full rounded-lg border border-gray-400 transition-all focus-within:shadow-lg focus-within:border-bookmark-cyan-500'>
                     <div className='flex justify-center items-center pl-6'>

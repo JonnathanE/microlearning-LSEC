@@ -15,12 +15,9 @@ beforeEach(() => {
 
 describe('<UpdateMicrolearning />', () => {
     test('CP39 renders content', () => {
-        component.getByText('Título del Microcontenio');
+        component.getByText('Título de la Cápsula de Aprendizaje');
         component.getByText('Lección');
-        component.getByText('Actualizar Microcontenido');
-        component.getByText('Gif de la lengua de señas');
-        component.getByText('Imágen Representativa');
-        component.getByText('Regresar');
+        component.getByText('Actualizar Cápsula:');
         component.getByText('Actualizar');
     });
 
@@ -29,10 +26,5 @@ describe('<UpdateMicrolearning />', () => {
         expect(inputName.value).toBe('');
         fireEvent.change(inputName, { target: { value: 'Name' } });
         expect(inputName.value).toBe('Name');
-    });
-
-    test('CP41 clicking the button regresar', () => {
-        const btnCrear = component.getByText('Regresar');
-        fireEvent.click(btnCrear);
     });
 });

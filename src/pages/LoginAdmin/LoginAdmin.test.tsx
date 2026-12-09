@@ -13,8 +13,8 @@ beforeEach(() => {
 
 describe('<LoginAdmin />', () => {
     test('CP15 render login user', () => {
-        screen.getByText('Email');
-        screen.getByText('Password');
+        screen.getByText('Correo electrónico');
+        screen.getByText('Contraseña');
         screen.getByLabelText('iniciar sesion');
     });
 

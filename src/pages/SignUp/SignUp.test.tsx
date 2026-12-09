@@ -13,10 +13,10 @@ beforeEach(() => {
 
 describe('<SignUp />', () => {
     test('CP01 render signup user', () => {
-        screen.getByText('Email');
-        screen.getByText('Password');
+        screen.getByText('Correo electrónico');
+        screen.getByText('Contraseña');
         screen.getByTestId('btnSubmit');
-        screen.getByTestId('linkLogin');
+        expect(screen.getByRole('link', { name: 'Inicia sesión' })).toHaveAttribute('href', '/signin');
     });
 
     test('CP02 input name change', () => {

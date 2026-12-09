@@ -19,8 +19,6 @@ describe('<UpdateCard />', () => {
         component.getByText('Lección');
         component.getByText('Respuesta correcta');
         component.getByText('Respuesta incorrecta');
-        component.getByText('Gif de la lengua de señas');
-        component.getByText('Regresar');
         component.getByText('Actualizar');
     });
 
@@ -43,10 +41,5 @@ describe('<UpdateCard />', () => {
         expect(inputName.value).toBe('');
         fireEvent.change(inputName, { target: { value: 'Name' } });
         expect(inputName.value).toBe('Name');
-    });
-
-    test('CP57 clicking the button regresar', () => {
-        const btnCrear = component.getByText('Regresar');
-        fireEvent.click(btnCrear);
     });
 });

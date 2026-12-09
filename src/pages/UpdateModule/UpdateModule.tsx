@@ -97,9 +97,6 @@ const UpdateModule = () => {
                 />
                 {errors.name && errorValidator(errors.name.message)}
             </div>
-            {/* <NavLink to='/admin/showmodules'>
-                        <button type='button' className="btn btn-danger ms-4 me-4">Regresar</button>
-                    </NavLink> */}
             <input
                 type='submit'
                 className='w-36 p-3 rounded-xl bg-bookmark-cyan-500 hover:bg-bookmark-cyan-400 text-white font-bold cursor-pointer'

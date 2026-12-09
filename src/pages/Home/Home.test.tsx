@@ -18,6 +18,6 @@ beforeEach(() => {
 
 describe('<Home />', () => {
     test('CP30 renders content', () => {
-        screen.getByText('Iniciar Sesión');
+        screen.getByText(/El éxito requiere de persistencia/);
     });
 });

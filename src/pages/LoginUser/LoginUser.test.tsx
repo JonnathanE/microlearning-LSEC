@@ -13,10 +13,10 @@ beforeEach(() => {
 
 describe('<LoginUser />', () => {
     test('CP05 render login user', () => {
-        screen.getByText('Email');
-        screen.getByText('Password');
+        screen.getByText('Correo electrónico');
+        screen.getByText('Contraseña');
         screen.getByLabelText('iniciar sesion');
-        screen.getByTestId('linkRegister');
+        expect(screen.getByRole('link', { name: 'Regístrate' })).toHaveAttribute('href', '/signup');
     });
 
     test('CP06 input email change', () => {
@@ -27,7 +27,7 @@ describe('<LoginUser />', () => {
     });
 
     test('CP07 input password change', () => {
-        const inputPassword = screen.getByLabelText('email') as HTMLInputElement;
+        const inputPassword = screen.getByLabelText('password') as HTMLInputElement;
         expect(inputPassword.value).toBe('');
         fireEvent.change(inputPassword, { target: { value: 'mypassword' } });
         expect(inputPassword.value).toBe('mypassword');

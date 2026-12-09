@@ -73,7 +73,7 @@ const AddMicrolearning = () => {
     const signInForm = () => (
         <form className='flex flex-col gap-6 justify-center items-center mb-4' onSubmit={handleSubmit(clickSubmit)}>
             <div className='w-full sm:w-2/5 flex flex-col'>
-                <label htmlFor='title'>Título de la Cápsulas de Aprendizaje</label>
+                <label htmlFor='title'>Título de la Cápsula de Aprendizaje</label>
                 <input
                     type='text'
                     id='title'
@@ -117,9 +117,6 @@ const AddMicrolearning = () => {
                 />
                 {errors.gif && errorValidator(errors.gif.message)}
             </div>
-            {/* <NavLink to='/admin/dashboard'>
-                <button type='button' className="btn btn-danger ms-4 me-4">Regresar</button>
-            </NavLink> */}
             <input
                 type='submit'
                 className='w-36 p-3 rounded-xl bg-bookmark-cyan-500 hover:bg-bookmark-cyan-400 text-white font-bold cursor-pointer'

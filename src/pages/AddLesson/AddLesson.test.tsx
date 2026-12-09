@@ -19,7 +19,6 @@ describe('<AddLesson />', () => {
         component.getByText('Nombre de la lección');
         component.getByText('Módulo');
         component.getByText('Selecciona Módulo');
-        component.getByText('Regresar');
         component.getByText('Crear');
     });
 
@@ -28,10 +27,5 @@ describe('<AddLesson />', () => {
         expect(inputName.value).toBe('');
         fireEvent.change(inputName, { target: { value: 'Name' } });
         expect(inputName.value).toBe('Name');
-    });
-
-    test('CP14 clicking the button regresar', () => {
-        const btnCrear = component.getByText('Regresar');
-        fireEvent.click(btnCrear);
     });
 });

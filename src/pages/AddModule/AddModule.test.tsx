@@ -18,7 +18,6 @@ describe('<AddModule />', () => {
         component.getByText('Crear nuevo módulo');
         component.getByText('Número de módulo');
         component.getByText('Nombre');
-        component.getByText('Regresar');
         component.getByText('Crear');
     });
 
@@ -34,10 +33,5 @@ describe('<AddModule />', () => {
         expect(inputName.value).toBe('');
         fireEvent.change(inputName, { target: { value: 'Modulo 1' } });
         expect(inputName.value).toBe('Modulo 1');
-    });
-
-    test('CP11 clicking the button regresar', () => {
-        const btnCrear = component.getByText('Regresar');
-        fireEvent.click(btnCrear);
     });
 });
