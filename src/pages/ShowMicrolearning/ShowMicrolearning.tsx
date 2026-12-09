@@ -42,10 +42,10 @@ const ShowMicrolearning = () => {
                             </tr>
                         </thead>
                         <tbody>
-                            {data?.map((micro, i) => (
+                            {data?.map((micro) => (
                                 <tr
                                     className='bg-white border-b dark:bg-gray-800 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-600'
-                                    key={i}
+                                    key={micro._id}
                                 >
                                     <th className='py-4 px-6 font-medium text-gray-900 whitespace-nowrap dark:text-white'>
                                         {micro._id}

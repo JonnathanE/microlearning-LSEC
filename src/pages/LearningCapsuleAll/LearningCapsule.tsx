@@ -133,8 +133,8 @@ const LearningCapsule = () => {
                     style={{ transform: `translateX(-${currentSlide * 100}vw)` }}
                 >
                     {items.length > 0 &&
-                        items.map((d, i) => (
-                            <div key={i} className='w-screen flex items-center justify-center'>
+                        items.map((d) => (
+                            <div key={d._id} className='w-screen flex items-center justify-center'>
                                 <div id='item' className='w-screen h-full flex flex-col items-center'>
                                     <h2 className='text-center font-bold text-3xl'>{d.title}</h2>
                                     <div className='w-full flex flex-col sm:flex-row items-center justify-center sm:justify-around gap-2  sm:gap-8 py-3 px-6 mx-auto max-w-(--breakpoint-xl) sm:px-8 md:px-12 lg:px-16 xl:px-24'>

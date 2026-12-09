@@ -89,8 +89,8 @@ const AddCard = () => {
                 <label htmlFor='lesson'>Lección</label>
                 <select id='lesson' {...register('lesson')} className='dark:bg-gray-800'>
                     <option value=''>Selecciona una Lección</option>
-                    {lessons?.map((c, i) => (
-                        <option key={i} value={c._id}>
+                    {lessons?.map((c) => (
+                        <option key={c._id} value={c._id}>
                             {c.name}
                         </option>
                     ))}

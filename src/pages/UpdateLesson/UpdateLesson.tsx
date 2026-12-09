@@ -101,8 +101,8 @@ const UpdateLesson = () => {
                 <label htmlFor='module'>Módulo</label>
                 <select id='module' {...register('module')} className='dark:bg-gray-800'>
                     <option value={singleModule?._id ?? ''}>{singleModule?.name ?? 'Seleccione un módulo'}</option>
-                    {modules?.map((c, i) => (
-                        <option key={i} value={c._id}>
+                    {modules?.map((c) => (
+                        <option key={c._id} value={c._id}>
                             {c.name}
                         </option>
                     ))}

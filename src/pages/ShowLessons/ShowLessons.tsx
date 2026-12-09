@@ -43,8 +43,11 @@ const ShowLessons = () => {
                             </tr>
                         </thead>
                         <tbody>
-                            {data?.map((lesson, i) => (
-                                <tr key={i} className='bg-white border-b dark:bg-gray-800 dark:border-gray-700'>
+                            {data?.map((lesson) => (
+                                <tr
+                                    key={lesson._id}
+                                    className='bg-white border-b dark:bg-gray-800 dark:border-gray-700'
+                                >
                                     <th className='py-4 px-6 font-medium text-gray-900 whitespace-nowrap dark:text-white'>
                                         {lesson.module ? lesson.module.number : 'No asignado'}
                                     </th>
