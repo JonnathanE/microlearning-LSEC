@@ -12,7 +12,6 @@ import LayoutAdmin from '../LayoutAdmin/LayoutAdmin';
 import Spinner from '../../components/Spinner/Spinner';
 
 const AddCard = () => {
-
     const [lessons, setLessons] = useState<Lesson<Module>[]>([]);
     const [loading, setLoading] = useState(false);
 
@@ -22,12 +21,17 @@ const AddCard = () => {
         lesson: requiredString('Debe de elegir la lección a la que pertenece'),
         correctAnswer: requiredString('Debe de ingresar la respuesta correcta a evaluar'),
         wrongAnswer: requiredString('Debe de ingresar una respuesta incorrecta o alterantiva'),
-        gif: imageFile('el GIF')
+        gif: imageFile('el GIF'),
     });
 
     // initialize the React Hook Form methods
-    const { register, handleSubmit, reset, formState: { errors } } = useForm({
-        resolver: zodResolver(schema)
+    const {
+        register,
+        handleSubmit,
+        reset,
+        formState: { errors },
+    } = useForm({
+        resolver: zodResolver(schema),
     });
     type FormValues = z.output<typeof schema>;
 
@@ -58,63 +62,80 @@ const AddCard = () => {
         } catch (error) {
             alertApiError(error, 'No se cargaron las lecciones. Intente de nuevo.');
         }
-    }
+    };
 
     useEffect(() => {
         loadLessons();
-    }, [])
+    }, []);
 
     // shows the validation error of the inputs
-    const errorValidator = (messageError: string | undefined) => (
-        <p style={{ color: '#ff0000' }}>{messageError}</p>
-    )
+    const errorValidator = (messageError: string | undefined) => <p style={{ color: '#ff0000' }}>{messageError}</p>;
 
     // form structure
     const signInForm = () => (
         <form className='flex flex-col gap-6 justify-center items-center mb-4' onSubmit={handleSubmit(clickSubmit)}>
             <div className='w-full sm:w-2/5 flex flex-col'>
                 <label>Pregunta</label>
-                <input type="text" {...register('question')} className='dark:bg-gray-800' data-testid='inputQuestion' />
+                <input type='text' {...register('question')} className='dark:bg-gray-800' data-testid='inputQuestion' />
                 {errors.question && errorValidator(errors.question.message)}
             </div>
             <div className='w-full sm:w-2/5 flex flex-col'>
                 <label>Lección</label>
-                <select {...register('lesson')} className='dark:bg-gray-800' >
+                <select {...register('lesson')} className='dark:bg-gray-800'>
                     <option value=''>Selecciona una Lección</option>
-                    {lessons && lessons.map((c, i) => (
-                        <option key={i} value={c._id}>{c.name}</option>
-                    ))}
+                    {lessons &&
+                        lessons.map((c, i) => (
+                            <option key={i} value={c._id}>
+                                {c.name}
+                            </option>
+                        ))}
                 </select>
                 {errors.lesson && errorValidator(errors.lesson.message)}
             </div>
             <div className='w-full sm:w-2/5 flex flex-col'>
                 <label>Restpuesta correcta</label>
-                <input type="text" {...register('correctAnswer')} className='dark:bg-gray-800' data-testid='inputCorrectAnswer' />
+                <input
+                    type='text'
+                    {...register('correctAnswer')}
+                    className='dark:bg-gray-800'
+                    data-testid='inputCorrectAnswer'
+                />
                 {errors.correctAnswer && errorValidator(errors.correctAnswer.message)}
             </div>
             <div className='w-full sm:w-2/5 flex flex-col'>
                 <label>Respuesta incorrecta</label>
-                <input type="text" {...register('wrongAnswer')} className='dark:bg-gray-800' data-testid='inputWrongAnswer' />
+                <input
+                    type='text'
+                    {...register('wrongAnswer')}
+                    className='dark:bg-gray-800'
+                    data-testid='inputWrongAnswer'
+                />
                 {errors.wrongAnswer && errorValidator(errors.wrongAnswer.message)}
             </div>
             <div className='w-full sm:w-2/5 flex flex-col'>
-                <label htmlFor="gifFile">Gif
-                </label>
-                <input type='file' accept={IMAGE_ACCEPT} {...register('gif')} id='gifFile' className='dark:bg-gray-800' />
+                <label htmlFor='gifFile'>Gif</label>
+                <input
+                    type='file'
+                    accept={IMAGE_ACCEPT}
+                    {...register('gif')}
+                    id='gifFile'
+                    className='dark:bg-gray-800'
+                />
                 {errors.gif && errorValidator(errors.gif.message)}
             </div>
             {/* <NavLink to='/admin/dashboard'>
                 <button type='button' className="btn btn-danger ms-4 me-4">Regresar</button>
             </NavLink> */}
-            <input type='submit' className="w-36 p-3 rounded-xl bg-bookmark-cyan-500 hover:bg-bookmark-cyan-400 text-white font-bold cursor-pointer" value='Crear' />
+            <input
+                type='submit'
+                className='w-36 p-3 rounded-xl bg-bookmark-cyan-500 hover:bg-bookmark-cyan-400 text-white font-bold cursor-pointer'
+                value='Crear'
+            />
         </form>
-    )
+    );
 
     // shows loading when submit is executing
-    const showLoading = () =>
-        loading && (
-            <Spinner />
-        )
+    const showLoading = () => loading && <Spinner />;
 
     return (
         <LayoutAdmin>
@@ -128,7 +149,7 @@ const AddCard = () => {
                 </div>
             </div>
         </LayoutAdmin>
-    )
-}
+    );
+};
 
 export default AddCard;

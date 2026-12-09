@@ -1,9 +1,7 @@
-import "./loaderImage.css";
+import './loaderImage.css';
 
 const LoaderImage = () => {
-    return (
-        <span className="loaderImage"></span>
-    );
-}
+    return <span className='loaderImage'></span>;
+};
 
 export default LoaderImage;

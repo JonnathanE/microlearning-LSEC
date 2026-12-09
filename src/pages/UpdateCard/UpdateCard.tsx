@@ -12,7 +12,6 @@ import UpdateGifCard from '../../components/UpdateGifCard/UpdateGifCard';
 import LayoutAdmin from '../LayoutAdmin/LayoutAdmin';
 
 const UpdateCard = () => {
-
     const [lessons, setLessons] = useState<Lesson<Module>[]>([]);
     const [singleLesson, setSingleLeson] = useState<Lesson | null>(null);
     const [card, setCard] = useState<Card<Lesson> | null>(null);
@@ -30,8 +29,12 @@ const UpdateCard = () => {
     });
 
     // initialize the React Hook Form methods
-    const { register, handleSubmit, formState: { errors } } = useForm({
-        resolver: zodResolver(schema)
+    const {
+        register,
+        handleSubmit,
+        formState: { errors },
+    } = useForm({
+        resolver: zodResolver(schema),
     });
     type FormValues = z.output<typeof schema>;
 
@@ -48,7 +51,7 @@ const UpdateCard = () => {
             setLoading(false);
             alertApiError(error, 'Hubo un error al actualizar los datos. Intente de nuevo.');
         }
-    }
+    };
 
     const allLesons = async () => {
         try {
@@ -57,87 +60,108 @@ const UpdateCard = () => {
         } catch (error) {
             alertApiError(error, 'Hubo un error al cargar las lecciones. Intente de nuevo.');
         }
-    }
+    };
 
     const loadSingleCard = async (cardId: string) => {
         try {
-            const res = await getCardById(cardId)
+            const res = await getCardById(cardId);
             setCard(res);
             setSingleLeson(res.lesson);
         } catch (error) {
             alertApiError(error, 'Hubo un error al cargar los datos. Intente de nuevo.');
         }
-    }
+    };
 
     useEffect(() => {
         allLesons();
         loadSingleCard(cardId!);
-    }, [])
+    }, []);
 
     // shows the validation error of the inputs
-    const errorValidator = (messageError: string | undefined) => (
-        <p style={{ color: '#ff0000' }}>{messageError}</p>
-    )
+    const errorValidator = (messageError: string | undefined) => <p style={{ color: '#ff0000' }}>{messageError}</p>;
 
     // form structure
     const cardForm = () => (
-        <form className='flex flex-col gap-6 justify-center items-center mb-4 sm:px-9' onSubmit={handleSubmit(clickSubmit)}>
+        <form
+            className='flex flex-col gap-6 justify-center items-center mb-4 sm:px-9'
+            onSubmit={handleSubmit(clickSubmit)}
+        >
             <div className='w-full lg:w-5/6 flex flex-col'>
                 <label>Pregunta</label>
-                <input type="text" {...register('question')} defaultValue={card?.question} className='dark:bg-gray-800' data-testid='inputQuestion' />
+                <input
+                    type='text'
+                    {...register('question')}
+                    defaultValue={card?.question}
+                    className='dark:bg-gray-800'
+                    data-testid='inputQuestion'
+                />
                 {errors.question && errorValidator(errors.question.message)}
             </div>
             <div className='w-full lg:w-5/6 flex flex-col'>
                 <label>Lección</label>
-                <select {...register('lesson')} className='dark:bg-gray-800' >
+                <select {...register('lesson')} className='dark:bg-gray-800'>
                     <option value={singleLesson?._id ?? ''}>{singleLesson?.name ?? 'Seleccione un módulo'}</option>
-                    {lessons && lessons.map((c, i) => (
-                        <option key={i} value={c._id}>{c.name}</option>
-                    ))}
+                    {lessons &&
+                        lessons.map((c, i) => (
+                            <option key={i} value={c._id}>
+                                {c.name}
+                            </option>
+                        ))}
                 </select>
                 {errors.lesson && errorValidator(errors.lesson.message)}
             </div>
             <div className='w-full lg:w-5/6 flex flex-col'>
                 <label>Restpuesta correcta</label>
-                <input type="text" {...register('correctAnswer')} defaultValue={card?.correctAnswer} className='dark:bg-gray-800' data-testid='inputCorrectAnswer' />
+                <input
+                    type='text'
+                    {...register('correctAnswer')}
+                    defaultValue={card?.correctAnswer}
+                    className='dark:bg-gray-800'
+                    data-testid='inputCorrectAnswer'
+                />
                 {errors.correctAnswer && errorValidator(errors.correctAnswer.message)}
             </div>
             <div className='w-full lg:w-5/6 flex flex-col'>
                 <label>Respuesta incorrecta</label>
-                <input type="text" {...register('wrongAnswer')} defaultValue={card?.wrongAnswer} className='dark:bg-gray-800' data-testid='inputWrongAnswer' />
+                <input
+                    type='text'
+                    {...register('wrongAnswer')}
+                    defaultValue={card?.wrongAnswer}
+                    className='dark:bg-gray-800'
+                    data-testid='inputWrongAnswer'
+                />
                 {errors.wrongAnswer && errorValidator(errors.wrongAnswer.message)}
             </div>
             {/* <NavLink to='/admin/dashboard'>
                 <button type='button' className="btn btn-danger ms-4 me-4">Regresar</button>
             </NavLink> */}
-            <input type='submit' className="w-36 p-3 rounded-xl bg-bookmark-cyan-500 hover:bg-bookmark-cyan-400 text-white font-bold cursor-pointer" value='Actualizar' />
+            <input
+                type='submit'
+                className='w-36 p-3 rounded-xl bg-bookmark-cyan-500 hover:bg-bookmark-cyan-400 text-white font-bold cursor-pointer'
+                value='Actualizar'
+            />
         </form>
-    )
+    );
 
     // shows loading when submit is executing
-    const showLoading = () =>
-        loading && (
-            <Spinner />
-        )
+    const showLoading = () => loading && <Spinner />;
 
     return (
         <LayoutAdmin>
             <div className='p-5 flex flex-col items-center gap-5'>
                 <div className='w-full p-3 bg-white dark:bg-gray-800 drop-shadow-lg'>
-                    <h2 className='font-bold text-xl text-gray-600 dark:text-gray-400 text-start'>Actualizar Tarjeta de Aprendizaje</h2>
+                    <h2 className='font-bold text-xl text-gray-600 dark:text-gray-400 text-start'>
+                        Actualizar Tarjeta de Aprendizaje
+                    </h2>
                 </div>
                 <div className='w-full p-3 bg-white dark:bg-gray-800 drop-shadow-lg dark:text-white flex flex-col sm:flex-row gap-2'>
                     {showLoading()}
-                    <div className='flex-1 flex-col'>
-                        {card && <UpdateGifCard content={card} />}
-                    </div>
-                    <div className='flex-1 border p-2'>
-                        {cardForm()}
-                    </div>
+                    <div className='flex-1 flex-col'>{card && <UpdateGifCard content={card} />}</div>
+                    <div className='flex-1 border p-2'>{cardForm()}</div>
                 </div>
             </div>
         </LayoutAdmin>
-    )
-}
+    );
+};
 
 export default UpdateCard;

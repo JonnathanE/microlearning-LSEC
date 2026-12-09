@@ -16,17 +16,21 @@ interface UpdateIconProps {
 }
 
 const UpdateIcon = ({ lesson, onUpdated }: UpdateIconProps) => {
-
     const [loading, setLoading] = useState(false);
 
     // zod schema to validate inputs
     const schema = z.object({
-        icon: imageFile('el ícono', MAX_ICON_SIZE)
+        icon: imageFile('el ícono', MAX_ICON_SIZE),
     });
 
     // initialize the React Hook Form methods
-    const { register, handleSubmit, reset, formState: { errors } } = useForm({
-        resolver: zodResolver(schema)
+    const {
+        register,
+        handleSubmit,
+        reset,
+        formState: { errors },
+    } = useForm({
+        resolver: zodResolver(schema),
     });
     type FormValues = z.output<typeof schema>;
 
@@ -37,7 +41,7 @@ const UpdateIcon = ({ lesson, onUpdated }: UpdateIconProps) => {
         if (!(await confirmSave())) return;
         setLoading(true);
         try {
-            await updateLessonIcon(lesson._id, formData)
+            await updateLessonIcon(lesson._id, formData);
             setLoading(false);
             alertSuccess('¡El icono se actualizó correctamente!');
             reset();
@@ -49,27 +53,25 @@ const UpdateIcon = ({ lesson, onUpdated }: UpdateIconProps) => {
     };
 
     // shows the validation error of the inputs
-    const errorValidator = (messageError: string | undefined) => (
-        <p style={{ color: '#ff0000' }}>{messageError}</p>
-    )
+    const errorValidator = (messageError: string | undefined) => <p style={{ color: '#ff0000' }}>{messageError}</p>;
 
     const iconForm = () => (
         <form className='flex flex-col gap-6 justify-center items-center mb-4' onSubmit={handleSubmit(clickSubmitIcon)}>
             <div className='w-full flex flex-col'>
-                <label htmlFor="iconFile">Actualizar icono
-                </label>
+                <label htmlFor='iconFile'>Actualizar icono</label>
                 <input type='file' accept={IMAGE_ACCEPT} {...register('icon')} id='iconFile' className='form-control' />
                 {errors.icon && errorValidator(errors.icon.message)}
             </div>
-            <input type='submit' className="w-40 p-3 rounded-xl bg-bookmark-cyan-500 hover:bg-bookmark-cyan-400 text-white font-bold cursor-pointer" value="Actualizar Icono" />
+            <input
+                type='submit'
+                className='w-40 p-3 rounded-xl bg-bookmark-cyan-500 hover:bg-bookmark-cyan-400 text-white font-bold cursor-pointer'
+                value='Actualizar Icono'
+            />
         </form>
-    )
+    );
 
     // shows loading when submit is executing
-    const showLoading = () =>
-        loading && (
-            <Spinner />
-        )
+    const showLoading = () => loading && <Spinner />;
 
     return (
         <div className='w-full flex flex-col items-center'>
@@ -79,7 +81,7 @@ const UpdateIcon = ({ lesson, onUpdated }: UpdateIconProps) => {
             </div>
             {iconForm()}
         </div>
-    )
-}
+    );
+};
 
 export default UpdateIcon;

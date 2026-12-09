@@ -13,9 +13,12 @@ const ProgressBar = ({ value }: { value: number }) => {
             aria-valuemax={100}
             aria-valuenow={Math.round(percent)}
         >
-            <div className='h-full rounded-[5px] bg-[#1a90ff] transition-[width] duration-400 ease-linear' style={{ width: `${percent}%` }} />
+            <div
+                className='h-full rounded-[5px] bg-[#1a90ff] transition-[width] duration-400 ease-linear'
+                style={{ width: `${percent}%` }}
+            />
         </div>
     );
-}
+};
 
 export default ProgressBar;

@@ -10,7 +10,6 @@ import LayoutAdmin from '../LayoutAdmin/LayoutAdmin';
 import Spinner from '../../components/Spinner/Spinner';
 
 const AddModule = () => {
-
     const [loading, setLoading] = useState(false);
 
     // zod schema to validate inputs
@@ -20,8 +19,12 @@ const AddModule = () => {
     });
 
     // initialize the React Hook Form methods
-    const { register, handleSubmit, formState: { errors } } = useForm({
-        resolver: zodResolver(schema)
+    const {
+        register,
+        handleSubmit,
+        formState: { errors },
+    } = useForm({
+        resolver: zodResolver(schema),
     });
     type FormValues = z.output<typeof schema>;
 
@@ -42,35 +45,45 @@ const AddModule = () => {
     };
 
     // shows the validation error of the inputs
-    const errorValidator = (messageError: string | undefined) => (
-        <p style={{ color: '#ff0000' }}>{messageError}</p>
-    )
+    const errorValidator = (messageError: string | undefined) => <p style={{ color: '#ff0000' }}>{messageError}</p>;
 
     // form structure
     const signInForm = () => (
-        <form className="flex flex-col gap-13 justify-center items-center mb-4" onSubmit={handleSubmit(clickSubmit)}>
-            <div className="w-full sm:w-2/5 flex flex-col">
-                <label className="">Número de módulo</label>
-                <input type="number" {...register('number')} className='w-full border-t-0 border-r-0 border-l-0 border-b-2 border-b-gray-400 dark:bg-gray-800' min={0} aria-label='numero del modulo' />
+        <form className='flex flex-col gap-13 justify-center items-center mb-4' onSubmit={handleSubmit(clickSubmit)}>
+            <div className='w-full sm:w-2/5 flex flex-col'>
+                <label className=''>Número de módulo</label>
+                <input
+                    type='number'
+                    {...register('number')}
+                    className='w-full border-t-0 border-r-0 border-l-0 border-b-2 border-b-gray-400 dark:bg-gray-800'
+                    min={0}
+                    aria-label='numero del modulo'
+                />
                 {errors.number && errorValidator(errors.number.message)}
             </div>
-            <div className="w-full sm:w-2/5 flex flex-col">
-                <label className="">Nombre</label>
-                <input type="text" {...register('name')} className='w-full border-t-0 border-r-0 border-l-0 border-b-2 border-b-gray-400 dark:bg-gray-800' aria-label='nombre del modulo' />
+            <div className='w-full sm:w-2/5 flex flex-col'>
+                <label className=''>Nombre</label>
+                <input
+                    type='text'
+                    {...register('name')}
+                    className='w-full border-t-0 border-r-0 border-l-0 border-b-2 border-b-gray-400 dark:bg-gray-800'
+                    aria-label='nombre del modulo'
+                />
                 {errors.name && errorValidator(errors.name.message)}
             </div>
             {/* <NavLink to='/admin/dashboard'>
                 <button type='button' className="btn btn-danger ms-4 me-4">Regresar</button>
             </NavLink> */}
-            <input type='submit' className="w-36 p-3 rounded-xl bg-bookmark-cyan-500 hover:bg-bookmark-cyan-400 text-white font-bold cursor-pointer" value="Crear" />
+            <input
+                type='submit'
+                className='w-36 p-3 rounded-xl bg-bookmark-cyan-500 hover:bg-bookmark-cyan-400 text-white font-bold cursor-pointer'
+                value='Crear'
+            />
         </form>
-    )
+    );
 
     // shows loading when submit is executing
-    const showLoading = () =>
-        loading && (
-            <Spinner />
-        )
+    const showLoading = () => loading && <Spinner />;
 
     return (
         <LayoutAdmin>
@@ -84,7 +97,7 @@ const AddModule = () => {
                 </div>
             </div>
         </LayoutAdmin>
-    )
-}
+    );
+};
 
 export default AddModule;

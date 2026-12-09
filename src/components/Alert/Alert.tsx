@@ -1,8 +1,8 @@
-import type { ReactNode } from "react";
-import { IconContext } from "react-icons";
-import { MdInfoOutline, MdErrorOutline } from "react-icons/md";
-import { IoMdCheckmarkCircleOutline } from "react-icons/io";
-import { AiOutlineWarning } from "react-icons/ai";
+import type { ReactNode } from 'react';
+import { IconContext } from 'react-icons';
+import { MdInfoOutline, MdErrorOutline } from 'react-icons/md';
+import { IoMdCheckmarkCircleOutline } from 'react-icons/io';
+import { AiOutlineWarning } from 'react-icons/ai';
 
 export type Severity = 'info' | 'error' | 'success' | 'warning' | 'dark';
 
@@ -17,7 +17,7 @@ const SEVERITY_STYLES: Record<Severity, string> = {
 const Alert = ({ severity = 'info', children }: { severity?: Severity; children: ReactNode }) => {
     return (
         <div className={`flex p-4 mb-4 text-sm rounded-lg ${SEVERITY_STYLES[severity]}`}>
-            <IconContext.Provider value={{ className: "inline shrink-0 mr-3 w-5 h-5" }}>
+            <IconContext.Provider value={{ className: 'inline shrink-0 mr-3 w-5 h-5' }}>
                 {severity === 'info' && <MdInfoOutline />}
                 {severity === 'error' && <MdErrorOutline />}
                 {severity === 'success' && <IoMdCheckmarkCircleOutline />}
@@ -27,6 +27,6 @@ const Alert = ({ severity = 'info', children }: { severity?: Severity; children:
             </IconContext.Provider>
         </div>
     );
-}
+};
 
 export default Alert;

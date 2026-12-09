@@ -13,7 +13,6 @@ import UpdateImage from '../../components/UpdateImage/UpdateImage';
 import UpdateGif from '../../components/UpdateGif/UpdateGif';
 
 const UpdateMicrolearning = () => {
-
     const [lessons, setLessons] = useState<Lesson<Module>[]>([]);
     const [singleLesson, setSingleLeson] = useState<Lesson | null>(null);
     const [microlearning, setMicrolearning] = useState<Microlearning<Lesson> | null>(null);
@@ -29,8 +28,12 @@ const UpdateMicrolearning = () => {
     });
 
     // initialize the React Hook Form methods
-    const { register, handleSubmit, formState: { errors } } = useForm({
-        resolver: zodResolver(schema)
+    const {
+        register,
+        handleSubmit,
+        formState: { errors },
+    } = useForm({
+        resolver: zodResolver(schema),
     });
     type FormValues = z.output<typeof schema>;
 
@@ -47,7 +50,7 @@ const UpdateMicrolearning = () => {
             setLoading(false);
             alertApiError(error, 'Hubo un error al actualizar los datos. Intente de nuevo.');
         }
-    }
+    };
 
     const allLesons = async () => {
         try {
@@ -56,65 +59,77 @@ const UpdateMicrolearning = () => {
         } catch (error) {
             alertApiError(error, 'Hubo un error al actualizar los datos. Intente de nuevo.');
         }
-    }
+    };
 
     const loadSingleMicrolearning = async (microId: string) => {
         try {
-            const res = await getMicrolearningById(microId)
+            const res = await getMicrolearningById(microId);
             setMicrolearning(res);
             setSingleLeson(res.lesson);
         } catch (error) {
             alertApiError(error, 'Hubo un error al cargar los datos. Intente de nuevo');
-
         }
-    }
+    };
 
     useEffect(() => {
         allLesons();
         loadSingleMicrolearning(microId!);
-    }, [])
+    }, []);
 
     // shows the validation error of the inputs
-    const errorValidator = (messageError: string | undefined) => (
-        <p style={{ color: '#ff0000' }}>{messageError}</p>
-    )
+    const errorValidator = (messageError: string | undefined) => <p style={{ color: '#ff0000' }}>{messageError}</p>;
 
     // form structure
     const lessonForm = () => (
-        <form className='flex flex-col gap-6 justify-center items-center mb-4 sm:px-9' onSubmit={handleSubmit(clickSubmit)}>
+        <form
+            className='flex flex-col gap-6 justify-center items-center mb-4 sm:px-9'
+            onSubmit={handleSubmit(clickSubmit)}
+        >
             <div className='w-full lg:w-5/6 flex flex-col'>
                 <label>Título del Microcontenio</label>
-                <input type="text" {...register('title')} defaultValue={microlearning?.title} className='dark:bg-gray-800' data-testid='inputTitle' />
+                <input
+                    type='text'
+                    {...register('title')}
+                    defaultValue={microlearning?.title}
+                    className='dark:bg-gray-800'
+                    data-testid='inputTitle'
+                />
                 {errors.title && errorValidator(errors.title.message)}
             </div>
             <div className='w-full lg:w-5/6 flex flex-col'>
                 <label>Lección</label>
-                <select {...register('lesson')} className='dark:bg-gray-800' >
+                <select {...register('lesson')} className='dark:bg-gray-800'>
                     <option value={singleLesson?._id ?? ''}>{singleLesson?.name ?? 'Seleccione un módulo'}</option>
-                    {lessons && lessons.map((c, i) => (
-                        <option key={i} value={c._id}>{c.name}</option>
-                    ))}
+                    {lessons &&
+                        lessons.map((c, i) => (
+                            <option key={i} value={c._id}>
+                                {c.name}
+                            </option>
+                        ))}
                 </select>
                 {errors.lesson && errorValidator(errors.lesson.message)}
             </div>
             {/* <NavLink to='/admin/dashboard'>
                 <button type='button' className="btn btn-danger ms-4 me-4">Regresar</button>
             </NavLink> */}
-            <input type='submit' className="w-36 p-3 rounded-xl bg-bookmark-cyan-500 hover:bg-bookmark-cyan-400 text-white font-bold cursor-pointer" value='Actualizar' />
+            <input
+                type='submit'
+                className='w-36 p-3 rounded-xl bg-bookmark-cyan-500 hover:bg-bookmark-cyan-400 text-white font-bold cursor-pointer'
+                value='Actualizar'
+            />
         </form>
-    )
+    );
 
     // shows loading when submit is executing
-    const showLoading = () =>
-        loading && (
-            <Spinner />
-        )
+    const showLoading = () => loading && <Spinner />;
 
     return (
         <LayoutAdmin>
             <div className='p-5 flex flex-col items-center gap-5'>
                 <div className='w-full p-3 bg-white dark:bg-gray-800 drop-shadow-lg'>
-                    <h2 className='font-bold text-xl text-gray-600 dark:text-gray-400 text-start'>Actualizar Cápsula: <span className='text-bookmark-cyan-500'>{microlearning?.title}</span></h2>
+                    <h2 className='font-bold text-xl text-gray-600 dark:text-gray-400 text-start'>
+                        Actualizar Cápsula: <span className='text-bookmark-cyan-500'>{microlearning?.title}</span>
+                    </h2>
                 </div>
                 <div className='w-full p-3 bg-white dark:bg-gray-800 drop-shadow-lg dark:text-white flex flex-col sm:flex-row gap-2'>
                     {showLoading()}
@@ -122,13 +137,11 @@ const UpdateMicrolearning = () => {
                         {microlearning && <UpdateImage content={microlearning} />}
                         {microlearning && <UpdateGif content={microlearning} />}
                     </div>
-                    <div className='flex-1 border p-2'>
-                        {lessonForm()}
-                    </div>
+                    <div className='flex-1 border p-2'>{lessonForm()}</div>
                 </div>
             </div>
         </LayoutAdmin>
-    )
-}
+    );
+};
 
 export default UpdateMicrolearning;

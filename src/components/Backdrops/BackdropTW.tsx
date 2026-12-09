@@ -7,6 +7,6 @@ const BackdropTW = () => {
             <Loader />
         </Modal>
     );
-}
+};
 
 export default BackdropTW;

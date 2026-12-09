@@ -8,6 +8,6 @@ const PrivateRouteStudent = ({ children }: { children: ReactNode }) => {
     const location = useLocation();
 
     return auth.isLogged() ? children : <Navigate to='/signin' state={{ from: location }} replace />;
-}
+};
 
 export default PrivateRouteStudent;

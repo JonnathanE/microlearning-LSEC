@@ -4,7 +4,13 @@ import { alertApiError, alertSuccess, confirmDelete, confirmSave } from './alert
 
 const apiError = (message: string) => {
     const config = { headers: new AxiosHeaders() };
-    const response: AxiosResponse = { status: 409, statusText: '', data: { error: message, code: 'CONFLICT' }, headers: {}, config };
+    const response: AxiosResponse = {
+        status: 409,
+        statusText: '',
+        data: { error: message, code: 'CONFLICT' },
+        headers: {},
+        config,
+    };
     return new AxiosError('Request failed', undefined, config, null, response);
 };
 

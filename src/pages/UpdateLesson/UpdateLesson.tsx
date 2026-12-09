@@ -12,7 +12,6 @@ import Spinner from '../../components/Spinner/Spinner';
 import UpdateIcon from '../../components/UpdateIcon/UpdateIcon';
 
 const UpdateLesson = () => {
-
     const [modules, setModules] = useState<Module[]>([]);
     const [singleModule, setSingleModule] = useState<Module | null>(null);
     const [lesson, setLesson] = useState<Lesson<Module> | null>(null);
@@ -28,8 +27,12 @@ const UpdateLesson = () => {
     });
 
     // initialize the React Hook Form methods
-    const { register, handleSubmit, formState: { errors } } = useForm({
-        resolver: zodResolver(schema)
+    const {
+        register,
+        handleSubmit,
+        formState: { errors },
+    } = useForm({
+        resolver: zodResolver(schema),
     });
     type FormValues = z.output<typeof schema>;
 
@@ -46,7 +49,7 @@ const UpdateLesson = () => {
             setLoading(false);
             alertApiError(error, 'Hubo un error al actualizar los datos. Intente de nuevo.');
         }
-    }
+    };
 
     const allModules = async () => {
         try {
@@ -55,7 +58,7 @@ const UpdateLesson = () => {
         } catch (error) {
             alertApiError(error, 'Hubo un error al cargar los módulos. Intente de nuevo.');
         }
-    }
+    };
 
     const loadSingleLesson = async (lessonId: string) => {
         try {
@@ -65,67 +68,78 @@ const UpdateLesson = () => {
         } catch (error) {
             alertApiError(error, 'No se cargaron los datos. Intente de nuevo.');
         }
-    }
+    };
 
     useEffect(() => {
         allModules();
         loadSingleLesson(lessonId!);
-    }, [])
+    }, []);
 
     // shows the validation error of the inputs
-    const errorValidator = (messageError: string | undefined) => (
-        <p style={{ color: '#ff0000' }}>{messageError}</p>
-    )
+    const errorValidator = (messageError: string | undefined) => <p style={{ color: '#ff0000' }}>{messageError}</p>;
 
     // form structure
     const lessonForm = () => (
-        <form className='flex flex-col gap-6 justify-center items-center mb-4 sm:px-9' onSubmit={handleSubmit(clickSubmit)}>
+        <form
+            className='flex flex-col gap-6 justify-center items-center mb-4 sm:px-9'
+            onSubmit={handleSubmit(clickSubmit)}
+        >
             <div className='w-full lg:w-5/6 flex flex-col'>
                 <label>Nombre de la lección</label>
-                <input type="text" {...register('name')} defaultValue={lesson?.name} className='dark:bg-gray-800' data-testid='inputName' />
+                <input
+                    type='text'
+                    {...register('name')}
+                    defaultValue={lesson?.name}
+                    className='dark:bg-gray-800'
+                    data-testid='inputName'
+                />
                 {errors.name && errorValidator(errors.name.message)}
             </div>
             <div className='w-full lg:w-5/6 flex flex-col'>
                 <label>Módulo</label>
-                <select {...register('module')} className='dark:bg-gray-800' >
+                <select {...register('module')} className='dark:bg-gray-800'>
                     <option value={singleModule?._id ?? ''}>{singleModule?.name ?? 'Seleccione un módulo'}</option>
-                    {modules && modules.map((c, i) => (
-                        <option key={i} value={c._id}>{c.name}</option>
-                    ))}
+                    {modules &&
+                        modules.map((c, i) => (
+                            <option key={i} value={c._id}>
+                                {c.name}
+                            </option>
+                        ))}
                 </select>
                 {errors.module && errorValidator(errors.module.message)}
             </div>
             {/* <NavLink to='/admin/dashboard'>
                 <button type='button' className="btn btn-danger ms-4 me-4">Regresar</button>
             </NavLink> */}
-            <input type='submit' className="w-36 p-3 rounded-xl bg-bookmark-cyan-500 hover:bg-bookmark-cyan-400 text-white font-bold cursor-pointer" value="Actualizar" />
+            <input
+                type='submit'
+                className='w-36 p-3 rounded-xl bg-bookmark-cyan-500 hover:bg-bookmark-cyan-400 text-white font-bold cursor-pointer'
+                value='Actualizar'
+            />
         </form>
-    )
+    );
 
     // shows loading when submit is executing
-    const showLoading = () =>
-        loading && (
-            <Spinner />
-        )
+    const showLoading = () => loading && <Spinner />;
 
     return (
         <LayoutAdmin>
             <div className='p-5 flex flex-col items-center gap-5'>
                 <div className='w-full p-3 bg-white dark:bg-gray-800 drop-shadow-lg'>
-                    <h2 className='font-bold text-xl text-gray-600 dark:text-gray-400 text-start'>Actualizar lección: <span className='text-bookmark-cyan-500'>{lesson?.name}</span></h2>
+                    <h2 className='font-bold text-xl text-gray-600 dark:text-gray-400 text-start'>
+                        Actualizar lección: <span className='text-bookmark-cyan-500'>{lesson?.name}</span>
+                    </h2>
                 </div>
                 <div className='w-full p-3 bg-white dark:bg-gray-800 drop-shadow-lg dark:text-white flex flex-col sm:flex-row gap-2'>
                     {showLoading()}
                     <div className='flex-1 border p-2'>
                         {lesson && <UpdateIcon lesson={lesson} onUpdated={() => loadSingleLesson(lessonId!)} />}
                     </div>
-                    <div className='flex-1 border p-2'>
-                        {lessonForm()}
-                    </div>
+                    <div className='flex-1 border p-2'>{lessonForm()}</div>
                 </div>
             </div>
         </LayoutAdmin>
-    )
-}
+    );
+};
 
 export default UpdateLesson;

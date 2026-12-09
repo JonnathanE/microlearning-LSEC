@@ -16,7 +16,8 @@ export const requiredEmail = (required: string, invalid: string) => requiredStri
  */
 export const positiveInteger = (required: string) =>
     requiredString(required).pipe(
-        z.coerce.number<string>()
+        z.coerce
+            .number<string>()
             .int('Debe ingresar un número entero')
-            .positive('Debe ingresar un número mayor que cero')
+            .positive('Debe ingresar un número mayor que cero'),
     );

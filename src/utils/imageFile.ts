@@ -15,12 +15,16 @@ export const imageFile = (label: string, maxSize = MAX_IMAGE_SIZE) => {
     const subject = label.charAt(0).toUpperCase() + label.slice(1);
     const limit = maxSize === MAX_ICON_SIZE ? '1 MB' : '10 MB';
     // the value of a file input: a FileList, or an array of files in the tests
-    return z.custom<FileList | File[] | undefined>()
-        .refine(files => !!files?.length, `Debe seleccionar ${label}`)
-        .refine(files => !files?.[0] || IMAGE_TYPES.includes(files[0].type),
-            `${subject} debe ser PNG, JPEG, GIF o WEBP`)
-        .refine(files => !files?.[0] || files[0].size <= maxSize,
-            `${subject} debe pesar ${limit} como máximo`)
-        // after the checks there is always a file
-        .transform(files => files?.[0] as File);
+    return (
+        z
+            .custom<FileList | File[] | undefined>()
+            .refine((files) => !!files?.length, `Debe seleccionar ${label}`)
+            .refine(
+                (files) => !files?.[0] || IMAGE_TYPES.includes(files[0].type),
+                `${subject} debe ser PNG, JPEG, GIF o WEBP`,
+            )
+            .refine((files) => !files?.[0] || files[0].size <= maxSize, `${subject} debe pesar ${limit} como máximo`)
+            // after the checks there is always a file
+            .transform((files) => files?.[0] as File)
+    );
 };

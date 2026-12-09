@@ -12,6 +12,6 @@ const LayoutAdmin = ({ children }: { children: ReactNode }) => {
             </div>
         </div>
     );
-}
+};
 
 export default LayoutAdmin;

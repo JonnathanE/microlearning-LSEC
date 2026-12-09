@@ -1,4 +1,14 @@
-import type { Card, Credentials, Learn, Lesson, Message, Microlearning, Module, Session, SignupData } from '../types/api';
+import type {
+    Card,
+    Credentials,
+    Learn,
+    Lesson,
+    Message,
+    Microlearning,
+    Module,
+    Session,
+    SignupData,
+} from '../types/api';
 import { apiClient } from './requestMethods';
 
 // sign in a student

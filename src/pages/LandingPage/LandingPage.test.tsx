@@ -1,22 +1,20 @@
-import '@testing-library/jest-dom'
+import '@testing-library/jest-dom';
 import { render, type RenderResult } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import LandingPage from './LandingPage';
 
-let component: RenderResult
+let component: RenderResult;
 
 beforeEach(() => {
     component = render(
         <MemoryRouter>
             <LandingPage />
-        </MemoryRouter>
-    )
-})
+        </MemoryRouter>,
+    );
+});
 
 describe('<LandingPage />', () => {
-
     test('CP46 renders content', () => {
-        component.getByText('Ahora de aprender algo nuevo')
+        component.getByText('Ahora de aprender algo nuevo');
     });
-
 });

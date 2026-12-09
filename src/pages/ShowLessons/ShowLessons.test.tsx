@@ -1,13 +1,10 @@
-import '@testing-library/jest-dom'
+import '@testing-library/jest-dom';
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
-import {
-    QueryClient,
-    QueryClientProvider,
-} from '@tanstack/react-query';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import ShowLessons from './ShowLessons';
 
-const queryClient = new QueryClient()
+const queryClient = new QueryClient();
 
 beforeEach(() => {
     render(
@@ -15,14 +12,12 @@ beforeEach(() => {
             <MemoryRouter>
                 <ShowLessons />
             </MemoryRouter>
-        </QueryClientProvider>
-    )
-})
+        </QueryClientProvider>,
+    );
+});
 
 describe('<ShowLessons />', () => {
-
     test('CP19 render show lessons', () => {
-        screen.getByText('Crear Módulo')
+        screen.getByText('Crear Módulo');
     });
-
 });
