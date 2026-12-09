@@ -1,0 +1,30 @@
+{
+    "$schema": "https://biomejs.dev/schemas/2.6.4/schema.json",
+    "files": {
+        "includes": ["src/**", "cypress/**", "*.ts", "!cypress/fixtures", "!src/animation"]
+    },
+    "formatter": {
+        "indentStyle": "space",
+        "indentWidth": 4,
+        "lineWidth": 120
+    },
+    "javascript": {
+        "formatter": {
+            "quoteStyle": "single",
+            "jsxQuoteStyle": "single"
+        }
+    },
+    "css": {
+        "parser": {
+            "tailwindDirectives": true
+        }
+    },
+    "linter": {
+        "rules": {
+            "preset": "recommended",
+            "correctness": {
+                "noUnusedFunctionParameters": "off"
+            }
+        }
+    }
+}
