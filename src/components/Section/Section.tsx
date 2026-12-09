@@ -11,6 +11,7 @@ interface SectionProps {
 
 const Section = ({ moduleId, completeLesson }: SectionProps) => {
     const [lessons, setLessons] = useState<Lesson[] | null>(null);
+    const [loadError, setLoadError] = useState(false);
 
     const navigate = useNavigate();
     const location = useLocation();
@@ -20,8 +21,8 @@ const Section = ({ moduleId, completeLesson }: SectionProps) => {
         try {
             const res = await getLessonsHome(moduleId);
             setLessons(res);
-        } catch (error) {
-            console.log(error);
+        } catch {
+            setLoadError(true);
         }
     }, [moduleId]);
 
@@ -39,6 +40,7 @@ const Section = ({ moduleId, completeLesson }: SectionProps) => {
 
     return (
         <div className='flex flex-row flex-wrap justify-around'>
+            {loadError && <p className='dark:text-white'>No se cargaron las lecciones de este módulo.</p>}
             {lessons?.map((lesson) => (
                 <div key={lesson._id} className='w-32 mb-10 flex flex-col items-center gap-1'>
                     <button

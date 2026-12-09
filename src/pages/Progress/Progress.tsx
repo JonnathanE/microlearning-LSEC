@@ -4,8 +4,10 @@ import { Doughnut } from 'react-chartjs-2';
 import { FaCheckCircle, FaTimesCircle } from 'react-icons/fa';
 import { getLessons } from '../../api/apiCallsAdmin';
 import { getCompleteLearn } from '../../api/apiCallsUser';
+import { errorStatus } from '../../api/errors';
 import Navbar from '../../components/Navbar/Navbar';
 import type { Lesson, Module } from '../../types/api';
+import { alertApiError } from '../../utils/alerts';
 
 // Chart.js 4 only bundles the parts that are registered
 ChartJS.register(ArcElement, Legend, Title, Tooltip);
@@ -21,7 +23,10 @@ const Progress = () => {
                 setLessons(res);
                 loadCompleteLearn();
             } catch (error) {
-                console.log(error);
+                // an expired session (401) is handled by the API client
+                if (errorStatus(error) !== 401) {
+                    alertApiError(error, 'No se cargaron las lecciones. Intente de nuevo.');
+                }
             }
         };
 
