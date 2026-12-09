@@ -258,13 +258,27 @@ En el frontend se puede migrar por partes, con `allowJs` activo durante la trans
 
 ## Fase 7 — Calidad y release
 
-- [ ] Biome con la misma configuración que la API (`pnpm lint`, `pnpm format`).
-- [ ] CI en GitHub Actions: lint, `typecheck`, build y tests. Cypress necesita la API y MongoDB; evaluar si corre en cada PR o solo en `develop`.
-- [ ] Carga diferida de las rutas de administración con `React.lazy`, para reducir el bundle inicial.
-- [ ] Quitar los `console.log` que quedan (5 archivos).
-- [ ] Corregir nombres con errores: `UpsateLesson.test.js`, `UserDropsown.jsx`, etc.
-- [ ] README: requisitos, Docker, pnpm y variables. Sección "About this version" con enlaces a `master-legacy` y `v-tesis`. **Quitar el enlace a la demo**, igual que en la API.
+- [x] Biome con la misma configuración que la API (`pnpm lint`, `pnpm format`).
+- [x] CI en GitHub Actions: lint, `typecheck`, build y tests. Cypress necesita la API y MongoDB; evaluar si corre en cada PR o solo en `develop`.
+- [x] Carga diferida de las rutas de administración con `React.lazy`, para reducir el bundle inicial.
+- [x] Quitar los `console.log` que quedan (5 archivos).
+- [x] Corregir nombres con errores: `UpsateLesson.test.js`, `UserDropsown.jsx`, etc.
+- [x] README: requisitos, Docker, pnpm y variables. Sección "About this version" con enlaces a `master-legacy` y `v-tesis`. **Quitar el enlace a la demo**, igual que en la API.
 - [ ] `release/4.0.0`, tag `v4.0.0` y GitHub Releases para `v4.0.0` y `v-tesis`.
+
+### Resultado
+- **Biome 2.6.4** con la configuración de la API, más `jsxQuoteStyle: single` (el JSX ya usaba comillas simples), las directivas de Tailwind en el CSS y `noConsole`. Excluye las animaciones de Lottie y los SVG de `src/img`. El formateo y el orden de los imports van en commits propios.
+- Los ~130 avisos del lint se corrigieron en el código en lugar de desactivar reglas:
+  - `type='button'` en los 24 botones que no están en un formulario, y cada `<label>` asociada a su campo con `htmlFor` e `id`.
+  - Los efectos que cargan datos declaran sus dependencias: los loaders usan `useCallback` y leen el id de la ruta, en lugar de recibirlo con `!`. Si el id de la URL cambia, la página vuelve a cargar los datos.
+  - Las listas usan `_id` como `key` en lugar del índice.
+  - El interruptor de tema y la casilla de cada lección en `/learn` pasan de `div` con `onClick` a `button`, accesibles con teclado. Se comparó el estilo computado contra `develop`: misma posición y tamaño; ahora muestran el cursor de enlace.
+- Los dos `console.log` que quedaban muestran el error: `Progress` con un aviso (salvo un 401, que maneja el cliente) y `Section` con un mensaje en el módulo.
+- Renombrados: `UserDropsown` → `UserDropdown`, `UpsateLesson.test` → `UpdateLesson.test`, `Signup` → `SignUp`, y las carpetas `AddModules` → `AddModule`, `LearningCapsuleAll` → `LearningCapsule` y `PracticeAll` → `Practice` (las versiones sin "All" se borraron en la fase 1). También identificadores (`previusObjectUrl`, `clicKLesson`, `setCopleteLesson`, `allLesons`...) y textos visibles: "Restpuesta", "Correo electrótrico", "Título del Microcontenio" y "Título de la Cápsulas".
+- **Carga diferida de todas las páginas** menos la landing, con el loader como `fallback`. Así también salen del bundle inicial las animaciones de Lottie y Chart.js. Bundle inicial: de 1.533 kB (403 kB comprimido) a 458 kB (143 kB), y desaparece el aviso de Vite por tamaño.
+- **Tests de la línea base:** los 18 que fallaban se actualizaron a la UI actual. Buscaban botones "Regresar" que estaban comentados desde el rediseño (se borró ese código muerto), textos que cambiaron (`Email` → `Correo electrónico`) y textos de `UpdateIcon`/`UpdateGif`/`UpdateImage`, que solo aparecen con datos y tienen sus propios tests. `lottie-react` se simula en `setupTests.ts`, porque jsdom no tiene `canvas`. CP07 escribía en el campo del correo en vez del de la contraseña. **72 de 72 pasan**, también sin la API.
+- **CI** (`.github/workflows/ci.yml`): un job `quality` (lint, `typecheck`, build y Vitest, sin descargar Cypress) y un job `e2e` que corre en cada push y PR, porque tarda unos 2 minutos. Levanta MongoDB como servicio, clona la API en `develop` (la ruta `/api/testing/admin` todavía no está en una release), la arranca con `NODE_ENV=test` y corre Cypress contra `pnpm preview`. Los pasos se probaron en local: 58 de 58. Cuando la API publique una versión con el modo de test, conviene fijar esa versión en lugar de `develop`.
+- `pnpm audit`: sin vulnerabilidades.
 
 ## Decisiones a confirmar
 
