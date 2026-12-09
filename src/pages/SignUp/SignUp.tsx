@@ -19,7 +19,7 @@ import emailIcon from '../../img/email.svg';
 import lockIcon from '../../img/lock.svg';
 import backgroundLsec from '../../img/logo_lsec.png';
 
-const Signup = () => {
+const SignUp = () => {
     // state
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState('');
@@ -27,7 +27,7 @@ const Signup = () => {
     const auth = useAuth();
     const navigate = useNavigate();
     const location = useLocation();
-    const previusObjectUrl = location.state?.from;
+    const previousUrl = location.state?.from;
 
     // zod schema to validate inputs
     const schema = z.object({
@@ -63,7 +63,7 @@ const Signup = () => {
         try {
             const res = await signupUser(data);
             auth.login(res);
-            navigate(previusObjectUrl || '/learn');
+            navigate(previousUrl || '/learn');
         } catch (error) {
             setError(apiErrorMessage(error, 'No se pudo conectar con el servidor. Intente de nuevo.'));
             setLoading(false);
@@ -212,4 +212,4 @@ const Signup = () => {
     );
 };
 
-export default Signup;
+export default SignUp;

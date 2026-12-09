@@ -33,7 +33,7 @@ const UpdateModule = () => {
     });
     type FormValues = z.output<typeof schema>;
 
-    // load moduel for API
+    // load the module from the API
     const loadSingleModule = useCallback(async () => {
         if (!moduleId) return;
         try {

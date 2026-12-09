@@ -98,7 +98,7 @@ const AddCard = () => {
                 {errors.lesson && errorValidator(errors.lesson.message)}
             </div>
             <div className='w-full sm:w-2/5 flex flex-col'>
-                <label htmlFor='correctAnswer'>Restpuesta correcta</label>
+                <label htmlFor='correctAnswer'>Respuesta correcta</label>
                 <input
                     type='text'
                     id='correctAnswer'

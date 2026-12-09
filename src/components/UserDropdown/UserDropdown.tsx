@@ -8,7 +8,7 @@ import ToggleDarkMode from '../ToggleDarkMode/ToggleDarkMode';
 
 // import { BsGear } from "react-icons/bs";
 
-const UserDropsown = () => {
+const UserDropdown = () => {
     const [showOptions, setShowOptions] = useState(false);
 
     const auth = useAuth();
@@ -91,4 +91,4 @@ const UserDropsown = () => {
     );
 };
 
-export default UserDropsown;
+export default UserDropdown;

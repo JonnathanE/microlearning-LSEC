@@ -21,7 +21,7 @@ const LoginAdmin = () => {
     const auth = useAuth();
     const navigate = useNavigate();
     const location = useLocation();
-    const previusObjectUrl = location.state?.from;
+    const previousUrl = location.state?.from;
 
     // zod schema to validate inputs
     const schema = z.object({
@@ -51,7 +51,7 @@ const LoginAdmin = () => {
             const res = await loginAdmin(data);
             setLoading(false);
             auth.loginAdmin(res);
-            navigate(previusObjectUrl || '/admin/dashboard');
+            navigate(previousUrl || '/admin/dashboard');
         } catch (error) {
             setLoading(false);
             setError(apiErrorMessage(error, 'No se pudo iniciar sesión. Intente de nuevo.'));

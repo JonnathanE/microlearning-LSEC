@@ -13,7 +13,7 @@ beforeEach(() => {
     );
 });
 
-describe('<AddModules />', () => {
+describe('<AddModule />', () => {
     test('CP08 renders content', () => {
         component.getByText('Crear nuevo módulo');
         component.getByText('Número de módulo');

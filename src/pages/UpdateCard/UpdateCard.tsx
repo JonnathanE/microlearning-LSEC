@@ -13,7 +13,7 @@ import LayoutAdmin from '../LayoutAdmin/LayoutAdmin';
 
 const UpdateCard = () => {
     const [lessons, setLessons] = useState<Lesson<Module>[]>([]);
-    const [singleLesson, setSingleLeson] = useState<Lesson | null>(null);
+    const [singleLesson, setSingleLesson] = useState<Lesson | null>(null);
     const [card, setCard] = useState<Card<Lesson> | null>(null);
     const [loading, setLoading] = useState(false);
 
@@ -53,7 +53,7 @@ const UpdateCard = () => {
         }
     };
 
-    const allLesons = useCallback(async () => {
+    const allLessons = useCallback(async () => {
         try {
             const res = await getLessons();
             setLessons(res);
@@ -67,16 +67,16 @@ const UpdateCard = () => {
         try {
             const res = await getCardById(cardId);
             setCard(res);
-            setSingleLeson(res.lesson);
+            setSingleLesson(res.lesson);
         } catch (error) {
             alertApiError(error, 'Hubo un error al cargar los datos. Intente de nuevo.');
         }
     }, [cardId]);
 
     useEffect(() => {
-        allLesons();
+        allLessons();
         loadSingleCard();
-    }, [allLesons, loadSingleCard]);
+    }, [allLessons, loadSingleCard]);
 
     // shows the validation error of the inputs
     const errorValidator = (messageError: string | undefined) => <p style={{ color: '#ff0000' }}>{messageError}</p>;
@@ -112,7 +112,7 @@ const UpdateCard = () => {
                 {errors.lesson && errorValidator(errors.lesson.message)}
             </div>
             <div className='w-full lg:w-5/6 flex flex-col'>
-                <label htmlFor='correctAnswer'>Restpuesta correcta</label>
+                <label htmlFor='correctAnswer'>Respuesta correcta</label>
                 <input
                     type='text'
                     id='correctAnswer'

@@ -13,7 +13,7 @@ beforeEach(() => {
     );
 });
 
-describe('<AddModules />', () => {
+describe('<UpdateModule />', () => {
     test('CP20 renders content', () => {
         component.getByText('Modificar el módulo');
         component.getByText('Número de módulo');

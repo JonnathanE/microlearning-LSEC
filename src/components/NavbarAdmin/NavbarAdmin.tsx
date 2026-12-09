@@ -1,5 +1,5 @@
 import ToggleDarkMode from '../ToggleDarkMode/ToggleDarkMode';
-import UserDropdown from '../UserDropdown/UserDropsown';
+import UserDropdown from '../UserDropdown/UserDropdown';
 
 const NavbarAdmin = () => {
     return (

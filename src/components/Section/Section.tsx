@@ -15,7 +15,7 @@ const Section = ({ moduleId, completeLesson }: SectionProps) => {
 
     const navigate = useNavigate();
     const location = useLocation();
-    const previusObjectUrl = (location.state as { from?: string } | null)?.from;
+    const previousUrl = (location.state as { from?: string } | null)?.from;
 
     const loadLessons = useCallback(async () => {
         try {
@@ -26,12 +26,12 @@ const Section = ({ moduleId, completeLesson }: SectionProps) => {
         }
     }, [moduleId]);
 
-    const clicKLesson = (lessonId: string) => {
-        navigate(previusObjectUrl || `/learn/${lessonId}`);
+    const clickLesson = (lessonId: string) => {
+        navigate(previousUrl || `/learn/${lessonId}`);
     };
 
-    const clicKPractice = (lessonId: string) => {
-        navigate(previusObjectUrl || `/learn/practice/${lessonId}`);
+    const clickPractice = (lessonId: string) => {
+        navigate(previousUrl || `/learn/practice/${lessonId}`);
     };
 
     useEffect(() => {
@@ -46,7 +46,7 @@ const Section = ({ moduleId, completeLesson }: SectionProps) => {
                     <button
                         type='button'
                         className='w-28 h-32 flex flex-col items-center justify-center'
-                        onClick={() => clicKLesson(lesson._id)}
+                        onClick={() => clickLesson(lesson._id)}
                     >
                         <span
                             className={`w-[72px] h-[72px] flex items-center justify-center rounded-full overflow-hidden object-cover ${completeLesson.includes(lesson._id) ? 'bg-green-600' : 'bg-gray-400'}`}
@@ -61,7 +61,7 @@ const Section = ({ moduleId, completeLesson }: SectionProps) => {
                     <button
                         type='button'
                         className='px-2 py-1 rounded-2xl text-white font-bold bg-bookmark-cyan-500 hover:bg-bookmark-cyan-400'
-                        onClick={() => clicKLesson(lesson._id)}
+                        onClick={() => clickLesson(lesson._id)}
                         data-testid='btn-user-learn'
                     >
                         Aprender
@@ -73,7 +73,7 @@ const Section = ({ moduleId, completeLesson }: SectionProps) => {
                                 ? `px-2 py-1 rounded-2xl text-white font-bold bg-green-600 hover:bg-green-500`
                                 : `px-2 py-1 rounded-2xl text-white font-bold bg-bookmark-cyan-500 hover:bg-bookmark-cyan-400`
                         }
-                        onClick={() => clicKPractice(lesson._id)}
+                        onClick={() => clickPractice(lesson._id)}
                         data-testid='btn-user-practice'
                     >
                         Practicar

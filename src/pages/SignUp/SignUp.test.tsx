@@ -1,17 +1,17 @@
 import '@testing-library/jest-dom';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
-import Signup from './Signup';
+import SignUp from './SignUp';
 
 beforeEach(() => {
     render(
         <MemoryRouter>
-            <Signup />
+            <SignUp />
         </MemoryRouter>,
     );
 });
 
-describe('<Signup />', () => {
+describe('<SignUp />', () => {
     test('CP01 render signup user', () => {
         screen.getByText('Email');
         screen.getByText('Password');

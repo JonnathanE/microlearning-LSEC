@@ -27,7 +27,7 @@ const LoginUser = () => {
     const auth = useAuth();
     const navigate = useNavigate();
     const location = useLocation();
-    const previusObjectUrl = location.state?.from;
+    const previousUrl = location.state?.from;
 
     // zod schema to validate inputs
     const schema = z.object({
@@ -55,7 +55,7 @@ const LoginUser = () => {
         try {
             const res = await loginUser(data);
             auth.login(res);
-            navigate(previusObjectUrl || '/learn');
+            navigate(previousUrl || '/learn');
         } catch (error) {
             setError(apiErrorMessage(error, 'No se pudo conectar con el servidor. Intente de nuevo.'));
             setLoading(false);

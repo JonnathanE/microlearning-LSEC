@@ -14,7 +14,7 @@ import LayoutAdmin from '../LayoutAdmin/LayoutAdmin';
 
 const UpdateMicrolearning = () => {
     const [lessons, setLessons] = useState<Lesson<Module>[]>([]);
-    const [singleLesson, setSingleLeson] = useState<Lesson | null>(null);
+    const [singleLesson, setSingleLesson] = useState<Lesson | null>(null);
     const [microlearning, setMicrolearning] = useState<Microlearning<Lesson> | null>(null);
     const [loading, setLoading] = useState(false);
 
@@ -52,7 +52,7 @@ const UpdateMicrolearning = () => {
         }
     };
 
-    const allLesons = useCallback(async () => {
+    const allLessons = useCallback(async () => {
         try {
             const res = await getLessons();
             setLessons(res);
@@ -66,16 +66,16 @@ const UpdateMicrolearning = () => {
         try {
             const res = await getMicrolearningById(microId);
             setMicrolearning(res);
-            setSingleLeson(res.lesson);
+            setSingleLesson(res.lesson);
         } catch (error) {
             alertApiError(error, 'Hubo un error al cargar los datos. Intente de nuevo');
         }
     }, [microId]);
 
     useEffect(() => {
-        allLesons();
+        allLessons();
         loadSingleMicrolearning();
-    }, [allLesons, loadSingleMicrolearning]);
+    }, [allLessons, loadSingleMicrolearning]);
 
     // shows the validation error of the inputs
     const errorValidator = (messageError: string | undefined) => <p style={{ color: '#ff0000' }}>{messageError}</p>;

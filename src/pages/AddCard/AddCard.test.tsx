@@ -18,7 +18,7 @@ describe('<AddCard />', () => {
         component.getByText('Pregunta');
         component.getByText('Lección');
         component.getByText('Selecciona una Lección');
-        component.getByText('Restpuesta correcta');
+        component.getByText('Respuesta correcta');
         component.getByText('Respuesta incorrecta');
         component.getByText('Gif');
         component.getByText('Regresar');

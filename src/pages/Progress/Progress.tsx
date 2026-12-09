@@ -14,7 +14,7 @@ ChartJS.register(ArcElement, Legend, Title, Tooltip);
 
 const Progress = () => {
     const [lessons, setLessons] = useState<Lesson<Module>[]>([]);
-    const [completeLesson, setCopleteLesson] = useState<string[]>([]);
+    const [completeLesson, setCompleteLesson] = useState<string[]>([]);
 
     useEffect(() => {
         const loadLessons = async () => {
@@ -33,7 +33,7 @@ const Progress = () => {
         const loadCompleteLearn = async () => {
             try {
                 const res = await getCompleteLearn();
-                setCopleteLesson(res.lesson);
+                setCompleteLesson(res.lesson);
             } catch {
                 // an expired session (401) is handled by the API client
             }

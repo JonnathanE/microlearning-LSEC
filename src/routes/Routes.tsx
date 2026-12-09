@@ -2,23 +2,23 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router';
 import AddCard from '../pages/AddCard/AddCard';
 import AddLesson from '../pages/AddLesson/AddLesson';
 import AddMicrolearning from '../pages/AddMicrolearning/AddMicrolearning';
-import AddModule from '../pages/AddModules/AddModule';
+import AddModule from '../pages/AddModule/AddModule';
 import DashBoard from '../pages/DashBoard/DashBoard';
 import Home from '../pages/Home/Home';
 // view components
 import LandingPage from '../pages/LandingPage/LandingPage';
-import LearningCapsule from '../pages/LearningCapsuleAll/LearningCapsule';
+import LearningCapsule from '../pages/LearningCapsule/LearningCapsule';
 import LoginAdmin from '../pages/LoginAdmin/LoginAdmin';
 import LoginUser from '../pages/LoginUser/LoginUser';
 import NotFoundPage from '../pages/NotFoundPage/NotFoundPage';
-import Practice from '../pages/PracticeAll/Practice';
+import Practice from '../pages/Practice/Practice';
 import Progress from '../pages/Progress/Progress';
 import ShowCards from '../pages/ShowCards/ShowCards';
 import ShowLessons from '../pages/ShowLessons/ShowLessons';
 import ShowMicrolearning from '../pages/ShowMicrolearning/ShowMicrolearning';
 import ShowModules from '../pages/ShowModules/ShowModules';
 import ShowUsers from '../pages/ShowUsers/ShowUsers';
-import Signup from '../pages/SignUp/Signup';
+import SignUp from '../pages/SignUp/SignUp';
 import UpdateCard from '../pages/UpdateCard/UpdateCard';
 import UpdateLesson from '../pages/UpdateLesson/UpdateLesson';
 import UpdateMicrolearning from '../pages/UpdateMicrolearning/UpdateMicrolearning';
@@ -52,7 +52,7 @@ const AppRoutes = () => {
                     path='/signup'
                     element={
                         <PublicRouteStudent>
-                            <Signup />
+                            <SignUp />
                         </PublicRouteStudent>
                     }
                 />

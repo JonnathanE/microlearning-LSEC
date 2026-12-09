@@ -17,7 +17,7 @@ describe('<UpdateCard />', () => {
     test('CP53 renders content', () => {
         component.getByText('Pregunta');
         component.getByText('Lección');
-        component.getByText('Restpuesta correcta');
+        component.getByText('Respuesta correcta');
         component.getByText('Respuesta incorrecta');
         component.getByText('Gif de la lengua de señas');
         component.getByText('Regresar');

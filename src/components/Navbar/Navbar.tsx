@@ -4,7 +4,7 @@ import { Link, NavLink } from 'react-router';
 import useAuth from '../../auth/useAuth';
 import avatar from '../../img/user-avatar.png';
 import ToggleDarkMode from '../ToggleDarkMode/ToggleDarkMode';
-import UserDropdown from '../UserDropdown/UserDropsown';
+import UserDropdown from '../UserDropdown/UserDropdown';
 
 /**
  * TODO: Crear la funcionalidad de obtener datos del usuario desde la API

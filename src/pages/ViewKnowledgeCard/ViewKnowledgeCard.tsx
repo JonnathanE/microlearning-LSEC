@@ -38,11 +38,11 @@ const ViewKnowledgeCard = () => {
                 <div className='p-5 border rounded-xl flex flex-col gap-3'>
                     <h3 className='font-bold text-bookmark-cyan-500 text-center'>{card.question}</h3>
                     <div>
-                        <p className='font-bold'>Restpuesta correcta:</p>
+                        <p className='font-bold'>Respuesta correcta:</p>
                         <p>{card.correctAnswer}</p>
                     </div>
                     <div>
-                        <p className='font-bold'>Restpuesta incorrecta:</p>
+                        <p className='font-bold'>Respuesta incorrecta:</p>
                         <p>{card.wrongAnswer}</p>
                     </div>
                     <div>
