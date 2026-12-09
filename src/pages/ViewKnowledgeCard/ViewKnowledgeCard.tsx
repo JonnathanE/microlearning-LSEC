@@ -49,7 +49,10 @@ const ViewKnowledgeCard = () => {
                         <p>{lesson?.name ?? 'No asignado'}</p>
                     </div>
                     <NavLink to={`/admin/card/update/${card._id}`}>
-                        <button className='w-52 p-3 rounded-xl bg-bookmark-cyan-500 hover:bg-bookmark-cyan-400 text-white font-bold cursor-pointer'>
+                        <button
+                            type='button'
+                            className='w-52 p-3 rounded-xl bg-bookmark-cyan-500 hover:bg-bookmark-cyan-400 text-white font-bold cursor-pointer'
+                        >
                             Modificar Prueba
                         </button>
                     </NavLink>

@@ -126,7 +126,11 @@ const Navbar = ({ activeMenu = 'Home' }: { activeMenu?: Menu }) => {
                     </>
                 )}
             </div>
-            <button onClick={() => setSidebarOpen(!sidebarOpen)} className='block md:hidden relative z-30'>
+            <button
+                type='button'
+                onClick={() => setSidebarOpen(!sidebarOpen)}
+                className='block md:hidden relative z-30'
+            >
                 <svg
                     viewBox='0 0 24 24'
                     fill='none'

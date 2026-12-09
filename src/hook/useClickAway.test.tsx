@@ -6,9 +6,9 @@ const Box = ({ onClickAway }: { onClickAway: () => void }) => {
     return (
         <>
             <div ref={ref}>
-                <button>dentro</button>
+                <button type='button'>dentro</button>
             </div>
-            <button>fuera</button>
+            <button type='button'>fuera</button>
         </>
     );
 };

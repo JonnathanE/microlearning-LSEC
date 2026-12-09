@@ -165,6 +165,7 @@ const LearningCapsule = () => {
                 <div className='w-full h-full relative flex flex-col sm:flex-row gap-2 items-center justify-between'>
                     {currentSlide !== 0 && (
                         <button
+                            type='button'
                             className='flex justify-center items-center gap-2 w-full sm:w-44 h-13 px-8 bg-bookmark-cyan-500 font-medium text-white rounded-xl whitespace-nowrap hover:shadow-primary transition-shadow duration-300'
                             onClick={() => backContent()}
                         >
@@ -183,6 +184,7 @@ const LearningCapsule = () => {
 
                     {currentSlide < items.length - 1 && (
                         <button
+                            type='button'
                             className='flex justify-center items-center gap-2 w-full sm:w-44 h-13 px-8 bg-bookmark-cyan-500 font-medium text-white rounded-xl whitespace-nowrap hover:shadow-primary transition-shadow duration-300'
                             onClick={() => nextContent()}
                         >
@@ -191,6 +193,7 @@ const LearningCapsule = () => {
                     )}
                     {currentSlide === items.length - 1 && (
                         <button
+                            type='button'
                             onClick={() => redirectLearnFinal()}
                             className='flex justify-center items-center gap-2 w-full sm:w-56 h-13 px-8 bg-green-600 font-medium text-white rounded-xl whitespace-nowrap hover:shadow-primary transition-shadow duration-300'
                         >

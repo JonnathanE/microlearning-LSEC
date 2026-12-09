@@ -57,6 +57,7 @@ const Section = ({ moduleId, completeLesson }: SectionProps) => {
                         <p className='wrap-break-word font-bold text-center dark:text-white'>{lesson.name}</p>
                     </div>
                     <button
+                        type='button'
                         className='px-2 py-1 rounded-2xl text-white font-bold bg-bookmark-cyan-500 hover:bg-bookmark-cyan-400'
                         onClick={() => clicKLesson(lesson._id)}
                         data-testid='btn-user-learn'
@@ -64,6 +65,7 @@ const Section = ({ moduleId, completeLesson }: SectionProps) => {
                         Aprender
                     </button>
                     <button
+                        type='button'
                         className={
                             completeLesson.includes(lesson._id)
                                 ? `px-2 py-1 rounded-2xl text-white font-bold bg-green-600 hover:bg-green-500`

@@ -67,18 +67,25 @@ const ShowMicrolearning = () => {
                                     <td className='py-4 px-6'>{micro.lesson ? micro.lesson.name : 'No asignado'}</td>
                                     <td className='py-4 px-6 flex flex-row gap-2'>
                                         <button
+                                            type='button'
                                             onClick={() => btndeleteMicrolearning(micro._id)}
                                             className='px-2 py-2 text-red-700 bg-red-100 dark:bg-red-200 hover:bg-red-200 dark:hover:bg-red-300 dark:text-red-800 dark:hover:text-red-900 rounded-lg cursor-pointer'
                                         >
                                             Eliminar
                                         </button>
                                         <NavLink to={`/admin/micro/${micro._id}`} className='me-1'>
-                                            <button className='px-2 py-2 text-blue-700 bg-green-100 hover:bg-blue-200 rounded-lg dark:bg-blue-200 dark:hover:bg-blue-300 dark:text-blue-800 dark:hover:text-blue-900 cursor-pointer'>
+                                            <button
+                                                type='button'
+                                                className='px-2 py-2 text-blue-700 bg-green-100 hover:bg-blue-200 rounded-lg dark:bg-blue-200 dark:hover:bg-blue-300 dark:text-blue-800 dark:hover:text-blue-900 cursor-pointer'
+                                            >
                                                 Ver más
                                             </button>
                                         </NavLink>
                                         <NavLink to={`/admin/micro/update/${micro._id}`}>
-                                            <button className='px-2 py-2 text-green-700 bg-green-100 hover:bg-green-200 rounded-lg dark:bg-green-200 dark:hover:bg-green-300 dark:text-green-800 dark:hover:text-green-900 cursor-pointer'>
+                                            <button
+                                                type='button'
+                                                className='px-2 py-2 text-green-700 bg-green-100 hover:bg-green-200 rounded-lg dark:bg-green-200 dark:hover:bg-green-300 dark:text-green-800 dark:hover:text-green-900 cursor-pointer'
+                                            >
                                                 Modificar
                                             </button>
                                         </NavLink>

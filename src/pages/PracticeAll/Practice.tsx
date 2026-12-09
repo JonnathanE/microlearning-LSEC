@@ -242,6 +242,7 @@ const Practice = () => {
                         <div className='w-full h-full flex flex-col sm:flex-row gap-2 items-center justify-end'>
                             {changeSlider ? (
                                 <button
+                                    type='button'
                                     className={buttonCheckClass(isSelected)}
                                     disabled={!isSelected}
                                     onClick={() => onChangeSlide()}
@@ -250,6 +251,7 @@ const Practice = () => {
                                 </button>
                             ) : (
                                 <button
+                                    type='button'
                                     className={buttonCheckClass(isSelected)}
                                     disabled={!isSelected}
                                     onClick={() => nextContent()}
