@@ -40,7 +40,7 @@ pnpm build && pnpm preview   # in another terminal
 pnpm cypress:run
 ```
 
-Run them against `pnpm preview`, not `pnpm dev`: with the dev server the browser stops loading pages after about 10 tests in the same spec. Shared commands (`setupAdmin`, `createLesson`, `createContent`...) are in `cypress/support/commands.ts`; `apiUrl` is read with `Cypress.expose()` (Cypress 16 removed `Cypress.env()`).
+Run them against `pnpm preview`, not `pnpm dev`: with the dev server the browser stops loading pages after about 10 tests in the same spec. Shared commands (`setupAdmin`, `createLesson`, `createContent`...) are in `cypress/support/commands.ts`; they create the data through the API, not the forms (each form has its own spec), which keeps the specs fast; `apiUrl` is read with `Cypress.expose()` (Cypress 16 removed `Cypress.env()`).
 
 The API runs from its own repository. Its local `.env` uses `PORT=3000`, which clashes with the frontend: start it with `PORT=5000 docker compose up -d`.
 

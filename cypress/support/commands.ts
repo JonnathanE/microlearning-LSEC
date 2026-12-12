@@ -1,4 +1,4 @@
-import type { Credentials, ModuleInput, Session, SignupData } from '../../src/types/api';
+import type { Credentials, Lesson, Module, ModuleInput, Session, SignupData } from '../../src/types/api';
 
 const api = (path: string) => `${Cypress.expose('apiUrl')}${path}`;
 
@@ -43,52 +43,68 @@ Cypress.Commands.add('setupAdmin', () => {
     cy.loginAdmin();
 });
 
+const token = () => (JSON.parse(window.localStorage.getItem('user') ?? '{}') as Session).token;
+
 Cypress.Commands.add('createModule', ({ number, name }: ModuleInput) => {
-    const { token } = JSON.parse(window.localStorage.getItem('user') ?? '{}') as Session;
-    cy.request({
+    cy.request<Module>({
         method: 'POST',
         url: api('/module'),
-        headers: { Authorization: `Bearer ${token}` },
+        headers: { Authorization: `Bearer ${token()}` },
         body: { number, name },
-    });
+    }).its('body');
 });
+
+const MIME: Record<string, string> = { png: 'image/png', jpg: 'image/jpeg', gif: 'image/gif' };
+
+// Sends a multipart form to the API, as the admin forms do. files maps each field to a fixture.
+const postForm = <T>(path: string, fields: Record<string, string>, files: Record<string, string>) => {
+    const form = new FormData();
+    for (const [field, value] of Object.entries(fields)) form.append(field, value);
+    for (const [field, fixture] of Object.entries(files)) {
+        cy.fixture(fixture, null).then((content: ArrayBuffer) => {
+            const type = MIME[fixture.split('.').pop() ?? ''];
+            form.append(field, new Blob([content], { type }), fixture);
+        });
+    }
+    return cy.then(async () => {
+        const res = await fetch(api(path), {
+            method: 'POST',
+            headers: { Authorization: `Bearer ${token()}` },
+            body: form,
+        });
+        if (!res.ok) throw new Error(`POST ${path} failed with ${res.status}: ${await res.text()}`);
+        return (await res.json()) as T;
+    });
+};
+
+// the first lesson, which is the one the admin forms select with select(1)
+const firstLessonId = () =>
+    cy.request<Lesson[]>({ url: api('/lesson'), headers: { Authorization: `Bearer ${token()}` } }).then(({ body }) => {
+        const [lesson] = body;
+        if (!lesson) throw new Error('createMicro and createCard need a lesson: call createLesson first');
+        return lesson._id;
+    });
+
+// The content is created through the API, which is much faster than filling in the forms.
+// The forms themselves are tested in CP21 (lesson), CP29 (learning capsule) and CP40 (card).
 
 Cypress.Commands.add('createLesson', ({ nameLesson }) => {
     cy.setupAdmin();
-    cy.createModule({ number: 1, name: 'Modulo Dos' });
-    cy.visit('/admin/lesson/create');
-    cy.get('input[type=file]').selectFile('cypress/fixtures/icon.png');
-    cy.get('[data-testid="inputName"]').type(nameLesson);
-    cy.get('select').select(1);
-    cy.get('input[value="Crear"]').click();
-    cy.get('.swal2-success');
-    cy.contains('¡Lección creado con éxito!');
-    cy.visit('/admin/dashboard');
+    cy.createModule({ number: 1, name: 'Modulo Dos' }).then((module) =>
+        postForm('/lesson', { name: nameLesson, module: module._id }, { icon: 'icon.png' }),
+    );
 });
 
 Cypress.Commands.add('createMicro', ({ titleMicro }) => {
-    cy.visit('/admin/micro/create');
-    cy.get('input[id="imageFile"]').selectFile('cypress/fixtures/apple.jpg');
-    cy.get('input[id="gifFile"]').selectFile('cypress/fixtures/Manzana.gif');
-    cy.get('[data-testid="inputTitle"]').type(titleMicro);
-    cy.get('select').select(1);
-    cy.get('input[value="Crear"]').click();
-    cy.get('.swal2-success');
-    cy.contains('¡Microcontenido creado con éxito!');
-    cy.visit('/admin/dashboard');
+    firstLessonId().then((lesson) =>
+        postForm('/micro', { title: titleMicro, lesson }, { image: 'apple.jpg', gif: 'Manzana.gif' }),
+    );
 });
 
 Cypress.Commands.add('createCard', ({ question, correctAnswer, wrongAnswer }) => {
-    cy.visit('/admin/card/create');
-    cy.get('input[id="gifFile"]').selectFile('cypress/fixtures/Manzana.gif');
-    cy.get('[data-testid="inputQuestion"]').type(question);
-    cy.get('[data-testid="inputCorrectAnswer"]').type(correctAnswer);
-    cy.get('[data-testid="inputWrongAnswer"]').type(wrongAnswer);
-    cy.get('select').select(1);
-    cy.get('input[value="Crear"]').click();
-    cy.get('.swal2-success');
-    cy.contains('¡Tarjeta creada con éxito!');
-    cy.visit('/admin/dashboard');
+    firstLessonId().then((lesson) =>
+        postForm('/card', { question, lesson, correctAnswer, wrongAnswer }, { gif: 'Manzana.gif' }),
+    );
 });
 
 // a lesson with one learning capsule and one card
@@ -110,10 +126,12 @@ declare global {
             /** fresh database with an admin signed in */
             setupAdmin(): Chainable<void>;
             /** needs an admin signed in */
-            createModule(module: ModuleInput): Chainable<void>;
+            createModule(module: ModuleInput): Chainable<Module>;
             /** fresh database, an admin, a module and this lesson */
             createLesson(lesson: { nameLesson: string }): Chainable<void>;
+            /** needs a lesson; adds the capsule to the first one */
             createMicro(micro: { titleMicro: string }): Chainable<void>;
+            /** needs a lesson; adds the card to the first one */
             createCard(card: { question: string; correctAnswer: string; wrongAnswer: string }): Chainable<void>;
             /** a lesson with one learning capsule and one card */
             createContent(content: { nameLesson: string }): Chainable<void>;
