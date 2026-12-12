@@ -1,0 +1,145 @@
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useCallback, useEffect, useState } from 'react';
+import { useForm } from 'react-hook-form';
+import { useParams } from 'react-router';
+import { z } from 'zod';
+import { getLessons, getMicrolearningById, updateMicrolearning } from '../../api/apiCallsAdmin';
+import Spinner from '../../components/Spinner/Spinner';
+import UpdateGif from '../../components/UpdateGif/UpdateGif';
+import UpdateImage from '../../components/UpdateImage/UpdateImage';
+import type { Lesson, Microlearning, Module } from '../../types/api';
+import { alertApiError, alertSuccess, confirmSave } from '../../utils/alerts';
+import { requiredString } from '../../utils/validation';
+import LayoutAdmin from '../LayoutAdmin/LayoutAdmin';
+
+const UpdateMicrolearning = () => {
+    const [lessons, setLessons] = useState<Lesson<Module>[]>([]);
+    const [singleLesson, setSingleLesson] = useState<Lesson | null>(null);
+    const [microlearning, setMicrolearning] = useState<Microlearning<Lesson> | null>(null);
+    const [loading, setLoading] = useState(false);
+
+    // get param moduleId for url
+    const { microId } = useParams();
+
+    // zod schema to validate inputs
+    const schema = z.object({
+        title: requiredString('El nombre de la lección es requerido'),
+        lesson: requiredString('Debe de elegir un módulo'),
+    });
+
+    // initialize the React Hook Form methods
+    const {
+        register,
+        handleSubmit,
+        formState: { errors },
+    } = useForm({
+        resolver: zodResolver(schema),
+    });
+    type FormValues = z.output<typeof schema>;
+
+    // submit method
+    const clickSubmit = async (data: FormValues) => {
+        if (!(await confirmSave())) return;
+        setLoading(true);
+        try {
+            if (!microlearning) return;
+            await updateMicrolearning(microlearning._id, data);
+            setLoading(false);
+            alertSuccess('¡El Microcontenido se actualizó correctamente!');
+        } catch (error) {
+            setLoading(false);
+            alertApiError(error, 'Hubo un error al actualizar los datos. Intente de nuevo.');
+        }
+    };
+
+    const allLessons = useCallback(async () => {
+        try {
+            const res = await getLessons();
+            setLessons(res);
+        } catch (error) {
+            alertApiError(error, 'Hubo un error al actualizar los datos. Intente de nuevo.');
+        }
+    }, []);
+
+    const loadSingleMicrolearning = useCallback(async () => {
+        if (!microId) return;
+        try {
+            const res = await getMicrolearningById(microId);
+            setMicrolearning(res);
+            setSingleLesson(res.lesson);
+        } catch (error) {
+            alertApiError(error, 'Hubo un error al cargar los datos. Intente de nuevo');
+        }
+    }, [microId]);
+
+    useEffect(() => {
+        allLessons();
+        loadSingleMicrolearning();
+    }, [allLessons, loadSingleMicrolearning]);
+
+    // shows the validation error of the inputs
+    const errorValidator = (messageError: string | undefined) => <p style={{ color: '#ff0000' }}>{messageError}</p>;
+
+    // form structure
+    const lessonForm = () => (
+        <form
+            className='flex flex-col gap-6 justify-center items-center mb-4 sm:px-9'
+            onSubmit={handleSubmit(clickSubmit)}
+        >
+            <div className='w-full lg:w-5/6 flex flex-col'>
+                <label htmlFor='title'>Título de la Cápsula de Aprendizaje</label>
+                <input
+                    type='text'
+                    id='title'
+                    {...register('title')}
+                    defaultValue={microlearning?.title}
+                    className='dark:bg-gray-800'
+                    data-testid='inputTitle'
+                />
+                {errors.title && errorValidator(errors.title.message)}
+            </div>
+            <div className='w-full lg:w-5/6 flex flex-col'>
+                <label htmlFor='lesson'>Lección</label>
+                <select id='lesson' {...register('lesson')} className='dark:bg-gray-800'>
+                    <option value={singleLesson?._id ?? ''}>{singleLesson?.name ?? 'Seleccione un módulo'}</option>
+                    {lessons?.map((c) => (
+                        <option key={c._id} value={c._id}>
+                            {c.name}
+                        </option>
+                    ))}
+                </select>
+                {errors.lesson && errorValidator(errors.lesson.message)}
+            </div>
+            <input
+                type='submit'
+                className='w-36 p-3 rounded-xl bg-bookmark-cyan-500 hover:bg-bookmark-cyan-400 text-white font-bold cursor-pointer'
+                value='Actualizar'
+            />
+        </form>
+    );
+
+    // shows loading when submit is executing
+    const showLoading = () => loading && <Spinner />;
+
+    return (
+        <LayoutAdmin>
+            <div className='p-5 flex flex-col items-center gap-5'>
+                <div className='w-full p-3 bg-white dark:bg-gray-800 drop-shadow-lg'>
+                    <h2 className='font-bold text-xl text-gray-600 dark:text-gray-400 text-start'>
+                        Actualizar Cápsula: <span className='text-bookmark-cyan-500'>{microlearning?.title}</span>
+                    </h2>
+                </div>
+                <div className='w-full p-3 bg-white dark:bg-gray-800 drop-shadow-lg dark:text-white flex flex-col sm:flex-row gap-2'>
+                    {showLoading()}
+                    <div className='flex-1 flex-col'>
+                        {microlearning && <UpdateImage content={microlearning} />}
+                        {microlearning && <UpdateGif content={microlearning} />}
+                    </div>
+                    <div className='flex-1 border p-2'>{lessonForm()}</div>
+                </div>
+            </div>
+        </LayoutAdmin>
+    );
+};
+
+export default UpdateMicrolearning;

@@ -1,0 +1,31 @@
+import '@testing-library/jest-dom';
+import { fireEvent, type RenderResult, render } from '@testing-library/react';
+import { MemoryRouter } from 'react-router';
+import AddLesson from './AddLesson';
+
+let component: RenderResult;
+
+beforeEach(() => {
+    component = render(
+        <MemoryRouter>
+            <AddLesson />
+        </MemoryRouter>,
+    );
+});
+
+describe('<AddLesson />', () => {
+    test('CP12 renders content', () => {
+        component.getByText('Icono');
+        component.getByText('Nombre de la lección');
+        component.getByText('Módulo');
+        component.getByText('Selecciona Módulo');
+        component.getByText('Crear');
+    });
+
+    test('CP13 input lesson name change', () => {
+        const inputName = component.getByTestId('inputName') as HTMLInputElement;
+        expect(inputName.value).toBe('');
+        fireEvent.change(inputName, { target: { value: 'Name' } });
+        expect(inputName.value).toBe('Name');
+    });
+});

@@ -1,0 +1,25 @@
+# The API runs from its own repository and must be reachable at http://localhost:5000
+services:
+  web:
+    build:
+      context: .
+      target: dev
+    environment:
+      VITE_API_URL: ${VITE_API_URL:-http://localhost:5000/api}
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./src:/app/src
+      - ./public:/app/public
+      - ./index.html:/app/index.html
+
+  # Production image: docker compose --profile prod up --build web-prod
+  web-prod:
+    profiles: [prod]
+    build:
+      context: .
+      target: prod
+      args:
+        VITE_API_URL: ${VITE_API_URL:-http://localhost:5000/api}
+    ports:
+      - "8080:8080"

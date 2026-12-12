@@ -1,102 +1,117 @@
 # Microlearning LSEC
 
-The following project is a web application dedicated to teaching Ecuadorian sign language through microlearning.
+A web application to teach Ecuadorian Sign Language (LSEC) through microlearning.
 
-The project is built in React. The API are below:
+The project is built with React and TypeScript. The API is in its own repository:
 
 - API: https://github.com/JonnathanE/api-microlearning-LSEC
-- DEMO: https://learn-lsec.herokuapp.com/
 
-## Screenshot
+## About this version
 
-![FireShot Capture 016 - LSEC App - react-web-jede herokuapp com](https://user-images.githubusercontent.com/33469147/184988559-4c83d403-7fc6-4ccb-974b-2333bca5ff79.png)
+This is a new, modernized version of the project, which was originally built as a university thesis.
 
-![image](https://user-images.githubusercontent.com/33469147/184989020-80b9cb5c-4f47-4453-a26f-dbb858644e79.png)
+The original thesis version is preserved unchanged in the [`master-legacy`](https://github.com/JonnathanE/microlearning-LSEC/tree/master-legacy) branch and the [`v-tesis`](https://github.com/JonnathanE/microlearning-LSEC/tree/v-tesis) tag.
 
-![image](https://user-images.githubusercontent.com/33469147/184989122-dff64906-d2dc-45f7-8409-163aac31c627.png)
+## Screenshots
 
+![Landing page](https://user-images.githubusercontent.com/33469147/184988559-4c83d403-7fc6-4ccb-974b-2333bca5ff79.png)
 
+![Lessons of a student](https://user-images.githubusercontent.com/33469147/184989020-80b9cb5c-4f47-4453-a26f-dbb858644e79.png)
+
+![Administration dashboard](https://user-images.githubusercontent.com/33469147/184989122-dff64906-d2dc-45f7-8409-163aac31c627.png)
 
 ## Tech Stack
 
-**Client:** React, Tailwind
+**Client:** React 19, TypeScript, Vite, React Router, TanStack Query, Tailwind CSS 4, react-hook-form + zod
 
-**Server:** Node, Express, MongoDB
+**Server:** Node 26, TypeScript, Express 5, MongoDB (see the API repository)
 
+**Tooling:** pnpm, Vitest + Testing Library, Cypress, Biome, Docker
+
+## Requirements
+
+- Node.js 26 (see `.nvmrc`)
+- pnpm 12 (`npm install -g pnpm@12`)
+- Docker with Docker Compose, to run the app or the API in containers
+- The [API](https://github.com/JonnathanE/api-microlearning-LSEC), running on `http://localhost:5000`
 
 ## Environment Variables
 
-To run this project, you will need to add the following environment variables to your .env file
+Copy `.env.example` to `.env`:
 
-`REACT_APP_API_URL` = (the backend server url: serverURL/api)
-    
+```bash
+cp .env.example .env
+```
+
+| Variable | Description |
+|---|---|
+| `VITE_API_URL` | URL of the API, ending in `/api` (e.g. `http://localhost:5000/api`) |
+
+Vite embeds the value in the code at build time: changing it requires a new build.
+
+The API must allow the frontend's origin in its `CORS_ORIGINS` (`http://localhost:3000` by default).
 
 ## Run Locally
 
-Clone the project
-
 ```bash
-  git clone https://github.com/JonnathanE/microlearning-LSEC.git
+git clone https://github.com/JonnathanE/microlearning-LSEC.git
+cd microlearning-LSEC
+pnpm install
+pnpm dev        # http://localhost:3000
 ```
 
-Go to the project directory
+Set `CYPRESS_INSTALL_BINARY=0` before `pnpm install` to skip downloading Cypress.
+
+The API runs from its own repository. Start it on port 5000 so that it does not clash with the frontend:
 
 ```bash
-  cd microlearning-LSEC
+# in the API repository
+PORT=5000 docker compose up -d
 ```
 
-Install dependencies
+## Run with Docker
 
 ```bash
-  npm install
+# Development server with hot reload on http://localhost:3000
+docker compose up --build web
+
+# Production image (nginx) on http://localhost:8080
+docker compose --profile prod up --build web-prod
 ```
 
-Start the server
+`VITE_API_URL` defaults to `http://localhost:5000/api`. For the production image it is a build argument (`--build-arg VITE_API_URL=...`), so changing it requires rebuilding.
+
+## Running Tests
+
+Unit and component tests (Vitest):
 
 ```bash
-  npm run start
+pnpm test        # watch mode
+pnpm test:run    # single run
 ```
-  
 
+End-to-end tests (Cypress) need the API in test mode, which exposes `/api/testing` and does not upload files to Cloudinary, and the production build of the frontend:
 
-## Available Scripts
+```bash
+# in the API repository
+NODE_ENV=test PORT=5000 docker compose up -d
 
-In the project directory, you can run:
+# here
+pnpm build
+pnpm preview          # in another terminal, on http://localhost:3000
+pnpm cypress:run      # or pnpm cypress:open for the interactive runner
+```
 
-### `npm run start`
+Run them against `pnpm preview` rather than `pnpm dev`: with the dev server, the browser stops loading pages after about ten tests in the same spec.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+## Lint, Types and Build
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+```bash
+pnpm lint        # Biome: lint and format check
+pnpm format      # Biome: apply the fixes and formatting
+pnpm typecheck   # TypeScript, for src/ and cypress/
+pnpm build       # production build into dist/
+pnpm preview     # serve dist/ on http://localhost:3000
+```
 
-### `npm test`
-
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
-
-### `npm run build`
-
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm cypress:open`
-
-Open Cypress to perform e2e testing. to do this you must execute `npm run start`.
-
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
-
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
-
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+GitHub Actions runs the lint, the type check, the build and the Vitest suite on every push and pull request, and the Cypress specs against the API's `develop` branch.

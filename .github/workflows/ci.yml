@@ -1,0 +1,98 @@
+name: CI
+
+on:
+  push:
+    branches: [master, develop]
+  pull_request:
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    env:
+      # this job does not run Cypress
+      CYPRESS_INSTALL_BINARY: 0
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm build
+      - run: pnpm test:run
+
+  e2e:
+    runs-on: ubuntu-latest
+    services:
+      mongo:
+        image: mongo:8
+        env:
+          # MongoDB refuses to start on Linux 6.19+ without this (SERVER-121912)
+          GLIBC_TUNABLES: glibc.pthread.rseq=1
+        ports:
+          - 27017:27017
+        options: >-
+          --health-cmd "mongosh --quiet --eval 'db.adminCommand(\"ping\").ok'"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v7
+      # The specs need the API's test mode (/api/testing/admin and fake Cloudinary uploads),
+      # which is in its develop branch and not yet in a release
+      - uses: actions/checkout@v7
+        with:
+          repository: JonnathanE/api-microlearning-LSEC
+          ref: develop
+          path: api
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+          cache-dependency-path: |
+            pnpm-lock.yaml
+            api/pnpm-lock.yaml
+
+      - name: Start the API in test mode
+        working-directory: api
+        env:
+          NODE_ENV: test
+          PORT: 5000
+          CORS_ORIGINS: http://localhost:3000
+          DATABASE_TEST: mongodb://localhost:27017/lsec_test
+          JWT_SECRET: ci-only-secret-with-at-least-32-characters
+          LOG_LEVEL: warn
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm exec tsx src/server.ts > ../api.log 2>&1 &
+          for i in $(seq 1 30); do
+            curl -fs http://localhost:5000/health && exit 0
+            sleep 2
+          done
+          cat ../api.log
+          exit 1
+
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+        env:
+          VITE_API_URL: http://localhost:5000/api
+      - uses: cypress-io/github-action@v7
+        with:
+          install: false
+          start: pnpm preview --strictPort
+          wait-on: http://localhost:3000
+
+      - name: Upload the screenshots of the failed specs
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: cypress-screenshots
+          path: cypress/screenshots
+          if-no-files-found: ignore
+      - name: Show the API log
+        if: failure()
+        run: cat api.log

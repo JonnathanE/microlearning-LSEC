@@ -1,0 +1,106 @@
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useState } from 'react';
+import { useForm } from 'react-hook-form';
+import { z } from 'zod';
+// import { NavLink } from 'react-router';
+import { addModule } from '../../api/apiCallsAdmin';
+import Spinner from '../../components/Spinner/Spinner';
+import { alertApiError, alertSuccess, confirmAction } from '../../utils/alerts';
+import { positiveInteger, requiredString } from '../../utils/validation';
+import LayoutAdmin from '../LayoutAdmin/LayoutAdmin';
+
+const AddModule = () => {
+    const [loading, setLoading] = useState(false);
+
+    // zod schema to validate inputs
+    const schema = z.object({
+        number: positiveInteger('Requiere que ingrese un número para el módulo'),
+        name: requiredString('Requiere que ingrese un nombre para el módulo'),
+    });
+
+    // initialize the React Hook Form methods
+    const {
+        register,
+        handleSubmit,
+        formState: { errors },
+    } = useForm({
+        resolver: zodResolver(schema),
+    });
+    type FormValues = z.output<typeof schema>;
+
+    // submit method
+    const clickSubmit = async (data: FormValues) => {
+        setLoading(false);
+        if (!(await confirmAction({ title: '¿Quieres Crear el nuevo módulo?', confirmButtonText: 'Crear' }))) return;
+        setLoading(true);
+        try {
+            await addModule(data);
+            setLoading(false);
+            alertSuccess('¡Módulo creado con éxito!');
+        } catch (error) {
+            setLoading(false);
+            // a duplicated number or name answers 409 with its own message
+            alertApiError(error, 'Hubo un error al crear el módulo. Intente de nuevo.');
+        }
+    };
+
+    // shows the validation error of the inputs
+    const errorValidator = (messageError: string | undefined) => <p style={{ color: '#ff0000' }}>{messageError}</p>;
+
+    // form structure
+    const signInForm = () => (
+        <form className='flex flex-col gap-13 justify-center items-center mb-4' onSubmit={handleSubmit(clickSubmit)}>
+            <div className='w-full sm:w-2/5 flex flex-col'>
+                <label htmlFor='number' className=''>
+                    Número de módulo
+                </label>
+                <input
+                    type='number'
+                    id='number'
+                    {...register('number')}
+                    className='w-full border-t-0 border-r-0 border-l-0 border-b-2 border-b-gray-400 dark:bg-gray-800'
+                    min={0}
+                    aria-label='numero del modulo'
+                />
+                {errors.number && errorValidator(errors.number.message)}
+            </div>
+            <div className='w-full sm:w-2/5 flex flex-col'>
+                <label htmlFor='name' className=''>
+                    Nombre
+                </label>
+                <input
+                    type='text'
+                    id='name'
+                    {...register('name')}
+                    className='w-full border-t-0 border-r-0 border-l-0 border-b-2 border-b-gray-400 dark:bg-gray-800'
+                    aria-label='nombre del modulo'
+                />
+                {errors.name && errorValidator(errors.name.message)}
+            </div>
+            <input
+                type='submit'
+                className='w-36 p-3 rounded-xl bg-bookmark-cyan-500 hover:bg-bookmark-cyan-400 text-white font-bold cursor-pointer'
+                value='Crear'
+            />
+        </form>
+    );
+
+    // shows loading when submit is executing
+    const showLoading = () => loading && <Spinner />;
+
+    return (
+        <LayoutAdmin>
+            <div className='p-5 flex flex-col items-center gap-5'>
+                <div className='w-full p-3 bg-white dark:bg-gray-800 drop-shadow-lg'>
+                    <h2 className='font-bold text-xl text-start text-gray-400'>Crear nuevo módulo</h2>
+                </div>
+                <div className='w-full p-3 bg-white dark:bg-gray-800 drop-shadow-lg dark:text-white'>
+                    {showLoading()}
+                    {signInForm()}
+                </div>
+            </div>
+        </LayoutAdmin>
+    );
+};
+
+export default AddModule;
